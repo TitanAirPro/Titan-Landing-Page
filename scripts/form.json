@@ -1,4 +1,4 @@
 {
-  "_note": "Call-back form on the LIVE builds. 'endpoint' is the address the form posts to (a form service or your own system). Leave it empty and the live builds have NO form (a form that goes nowhere would lose leads). The previews always show the form, marked as not connected.",
-  "endpoint": ""
+  "_note": "Booking requests on the LIVE builds post here. Now: FormSubmit emails them to the owner's inbox (activate once: the first request sends an activation email; click it). Later: swap in the CRM app's endpoint. Empty = no booking section on the live builds.",
+  "endpoint": "https://formsubmit.co/ajax/info@titanairpro.com"
 }

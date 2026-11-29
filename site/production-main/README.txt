@@ -35,6 +35,10 @@ GOOGLE ADS
   The page then shows "Chimney & Fireplace Service in Kent" (or whichever of our
   60 cities the click is from). Anyone else sees "Seattle-Area Chimney &
   Fireplace Service". Test: open the page with ?city=Kent at the end of the address.
+- Online booking: requests are emailed to the owner through FormSubmit
+  (formsubmit.co). The very first request sends an ACTIVATION email to that
+  inbox; click "Activate Form", then send one more test request. Until it is
+  activated, nothing is delivered.
 - Ad schedule: Sun-Fri 7:30 AM - 10:30 PM only. Closed Saturday.
 - Location: people IN or regularly in the area, Marysville area to Tacoma area
   (60 cities in Snohomish, King and Pierce counties, listed on the page).

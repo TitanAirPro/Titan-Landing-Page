@@ -41,6 +41,7 @@
 <div class="hero-cta">
 <a class="btn btn-call btn-big" href="tel:+14254934140"><span class="l1"><svg class="ico"><use href="#i-phone"/></svg>Call (425) 493-4140</span><span class="l2">Call now to get scheduled</span></a>
 <p class="cta-note"><span class="live" data-live="long">Sun–Fri 7:30 AM – 10:30 PM</span><span>Free visual inspection</span><span>A real person answers</span></p>
+<a class="cb-link" href="#book">Prefer to book online? Pick a time</a>
 </div>
 <figure class="hero-proof"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>&ldquo;They found nothing wrong and didn't even charge us. Integrity like this is rare.&rdquo; <cite>— Jessica B.</cite></blockquote></figure>
 </div>
@@ -128,8 +129,40 @@
 <p class="hours"><span class="live" data-live="short" hidden></span>Sun–Fri, 7:30 AM – 10:30 PM</p>
 <div class="tip"><svg class="ico"><use href="#i-users"/></svg><span><b>Make the visit count:</b> if someone else in the home helps decide, have them there or on the phone. You'll get every answer in one visit.</span></div>
 <div class="tip"><svg class="ico"><use href="#i-flame"/></svg><span><b>Helpful, not required:</b> the brand name. It's usually on a sticker behind the lower grille.</span></div>
+<a class="cb-link bk-link" href="#book">Prefer to book online? Pick a time</a>
 </div>
 </div>
+</div>
+</section>
+<section class="sec book" id="book">
+<div class="wrap">
+<div class="sec-head"><h2>Book Online</h2><p>Pick a service and a time that works for you. We'll call to confirm your appointment.</p></div>
+<form class="bk" id="callback" data-endpoint="https://formsubmit.co/ajax/info@titanairpro.com" novalidate>
+<ol class="bk-steps"><li class="on"><i></i><span>Service</span></li><li><i></i><span>Schedule</span></li><li><i></i><span>Details</span></li><li><i></i><span>Summary</span></li></ol>
+<div class="bk-panel is-on" data-step="0"><h3>What do you need?</h3><div class="bk-svcs"><button type="button" class="bk-svc" data-v="Gas fireplace inspection"><span class="bk-ic"><svg class="ico"><use href="#i-flame"/></svg></span><span><b>Gas fireplace inspection</b><small>A visual check of your gas fireplace</small></span><svg class="ico bk-go"><use href="#i-arrow"/></svg></button><button type="button" class="bk-svc" data-v="Wood fireplace inspection"><span class="bk-ic"><svg class="ico"><use href="#i-home"/></svg></span><span><b>Wood fireplace inspection</b><small>A visual check of your wood fireplace and chimney</small></span><svg class="ico bk-go"><use href="#i-arrow"/></svg></button><button type="button" class="bk-svc" data-v="Chimney sweep"><span class="bk-ic"><svg class="ico"><use href="#i-wrench"/></svg></span><span><b>Chimney sweep</b><small>Soot and buildup cleaned out, floor protected</small></span><svg class="ico bk-go"><use href="#i-arrow"/></svg></button><button type="button" class="bk-svc" data-v="Chimney repair"><span class="bk-ic"><svg class="ico"><use href="#i-shield"/></svg></span><span><b>Chimney repair</b><small>Crown, flashing, brickwork, caps, and more</small></span><svg class="ico bk-go"><use href="#i-arrow"/></svg></button></div></div>
+<div class="bk-panel" data-step="1"><h3>When works best for you?</h3>
+<div class="bk-cal"><div class="bk-cal-h"><b class="bk-month"></b><span><button type="button" class="bk-nav bk-prev" aria-label="Earlier days">&#8249;</button><button type="button" class="bk-nav bk-next" aria-label="Later days">&#8250;</button></span></div>
+<div class="bk-days"></div><p class="bk-small">Closed Saturdays. Pick your preferred time, and we'll call to confirm the exact time.</p>
+<h4>Preferred time</h4><div class="bk-wins"><button type="button" class="bk-win" data-v="8 AM – 11 AM">8 AM – 11 AM</button><button type="button" class="bk-win" data-v="11 AM – 2 PM">11 AM – 2 PM</button><button type="button" class="bk-win" data-v="2 PM – 5 PM">2 PM – 5 PM</button><button type="button" class="bk-win" data-v="5 PM – 8 PM">5 PM – 8 PM</button></div></div>
+<div class="bk-nav-row"><button type="button" class="bk-back">Back</button><button type="button" class="btn bk-next-step" disabled>Continue</button></div></div>
+<div class="bk-panel" data-step="2"><h3>Your details</h3>
+<div class="bk-grid">
+<label><span>Name</span><input name="name" autocomplete="name" required></label>
+<label><span>Phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+<label><span>Email <i>(optional)</i></span><input name="email" type="email" autocomplete="email"></label>
+<label><span>Street address</span><input name="address" autocomplete="street-address" required></label>
+<label><span>City</span><input name="city" autocomplete="address-level2" required></label>
+<label><span>ZIP code</span><input name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required></label>
+<label class="bk-wide"><span>Anything we should know? <i>(optional)</i></span><textarea name="message" rows="3"></textarea></label>
+</div>
+<input class="cb-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="bk-err" role="alert" hidden></p>
+<div class="bk-nav-row"><button type="button" class="bk-back">Back</button><button type="button" class="btn bk-next-step">Continue</button></div></div>
+<div class="bk-panel" data-step="3"><h3>Check your request</h3><dl class="bk-sum"></dl>
+<p class="bk-err" role="alert" hidden></p>
+<div class="bk-nav-row"><button type="button" class="bk-back">Back</button><button type="submit" class="btn bk-send">Request Appointment</button></div></div>
+<div class="bk-done" hidden><span class="bk-check">&#10003;</span><h3>Request received</h3><p class="bk-done-p"></p></div>
+</form>
 </div>
 </section>
 <section class="sec vid" id="video">
@@ -586,12 +619,12 @@ f.querySelector('.bk-sum').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</
 f.addEventListener('submit',function(e){e.preventDefault();if(st.step!==3)return;if(f.elements.company.value)return;
 var ep=f.getAttribute('data-endpoint');if(!ep){err(3,'Preview only: online booking is not connected yet.');return;}
 var d=new FormData();d.append('service',st.service);d.append('preferred_day',dayText());d.append('preferred_time',st.win);
-['name','phone','email','address','city','zip','message'].forEach(function(n){d.append(n,val(n));});d.append('state','WA');d.append('page',document.title);if(window.__TITAN_CITY)d.append('ad_city',window.__TITAN_CITY.c);
+['name','phone','email','address','city','zip','message'].forEach(function(n){d.append(n,val(n));});d.append('state','WA');d.append('page',document.title);d.append('_subject','New booking request: '+st.service+' ('+dayText()+', '+st.win+')');d.append('_template','table');d.append('_captcha','false');if(window.__TITAN_CITY)d.append('ad_city',window.__TITAN_CITY.c);
 var b=f.querySelector('.bk-send');b.disabled=true;b.textContent='Sending...';
-fetch(ep,{method:'POST',headers:{'Accept':'application/json'},body:d}).then(function(r){if(!r.ok)throw 0;
+fetch(ep,{method:'POST',headers:{'Accept':'application/json'},body:d}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||j.success===false||j.success==='false')throw 0;
 f.classList.add('sent');var dn=f.querySelector('.bk-done');dn.hidden=false;
 dn.querySelector('.bk-done-p').textContent='Thanks, '+val('name')+'. We got your request for '+st.service.toLowerCase()+' on '+dayText()+', '+st.win+'. We will call you at '+val('phone')+' to confirm your appointment.';
-}).catch(function(){b.disabled=false;b.textContent='Request Appointment';err(3,'That did not go through. Please call (425) 493-4140.');});});
+});}).catch(function(){b.disabled=false;b.textContent='Request Appointment';err(3,'That did not go through. Please call (425) 493-4140.');});});
 })();</script>
 <script>(function(){
 var r=document.querySelector('.rsl');if(!r)return;

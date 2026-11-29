@@ -59,7 +59,7 @@ Last updated: Nov 12, 2026. Ads are approved, launch is close. The goal now is a
 
 ## 3b. Both Titan pages, Nov 30
 - **Reviews:** one slideshow ("What Our Customers Say"), right after the problem cards, one card at a time with a fixed height, arrows, dots, swipe, auto-advance every 6 s. Reviews appear nowhere else (Jessica's short quote in the hero stays).
-- **Online booking** (`scripts/booking.py`): its own "Book Online" section after the steps. Service (gas fireplace inspection / wood fireplace inspection / chimney sweep / chimney repair) -> day (next 4 weeks from tomorrow, no Saturdays) and preferred time window -> name, phone, optional email, address, city, ZIP, optional note -> summary -> "Request Appointment". A request only: we call to confirm. No prices. Links: "Prefer to book online? Pick a time" under the hero button and in the booking box. Live builds include it only when `scripts/form.json` has an endpoint.
+- **Online booking** (`scripts/booking.py`): its own "Book Online" section after the steps. Service (gas fireplace inspection / wood fireplace inspection / chimney sweep / chimney repair) -> day (next 4 weeks from tomorrow, no Saturdays) and preferred time window -> name, phone, optional email, address, city, ZIP, optional note -> summary -> "Request Appointment". A request only: we call to confirm. No prices. Links: "Prefer to book online? Pick a time" under the hero button and in the booking box. Live builds include it only when `scripts/form.json` has an endpoint. Since Nov 30 the endpoint is FormSubmit, which emails requests to the owner's inbox (one-time activation email on the first request). Later: the owner's CRM app endpoint replaces it.
 
 ## 4. Decisions already made
 

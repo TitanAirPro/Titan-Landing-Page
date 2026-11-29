@@ -771,12 +771,12 @@ f.querySelector('.bk-sum').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</
 f.addEventListener('submit',function(e){e.preventDefault();if(st.step!==3)return;if(f.elements.company.value)return;
 var ep=f.getAttribute('data-endpoint');if(!ep){err(3,'Preview only: online booking is not connected yet.');return;}
 var d=new FormData();d.append('service',st.service);d.append('preferred_day',dayText());d.append('preferred_time',st.win);
-['name','phone','email','address','city','zip','message'].forEach(function(n){d.append(n,val(n));});d.append('state','WA');d.append('page',document.title);if(window.__TITAN_CITY)d.append('ad_city',window.__TITAN_CITY.c);
+['name','phone','email','address','city','zip','message'].forEach(function(n){d.append(n,val(n));});d.append('state','WA');d.append('page',document.title);d.append('_subject','New booking request: '+st.service+' ('+dayText()+', '+st.win+')');d.append('_template','table');d.append('_captcha','false');if(window.__TITAN_CITY)d.append('ad_city',window.__TITAN_CITY.c);
 var b=f.querySelector('.bk-send');b.disabled=true;b.textContent='Sending...';
-fetch(ep,{method:'POST',headers:{'Accept':'application/json'},body:d}).then(function(r){if(!r.ok)throw 0;
+fetch(ep,{method:'POST',headers:{'Accept':'application/json'},body:d}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||j.success===false||j.success==='false')throw 0;
 f.classList.add('sent');var dn=f.querySelector('.bk-done');dn.hidden=false;
 dn.querySelector('.bk-done-p').textContent='Thanks, '+val('name')+'. We got your request for '+st.service.toLowerCase()+' on '+dayText()+', '+st.win+'. We will call you at '+val('phone')+' to confirm your appointment.';
-}).catch(function(){b.disabled=false;b.textContent='Request Appointment';err(3,'That did not go through. Please call (425) 493-4140.');});});
+});}).catch(function(){b.disabled=false;b.textContent='Request Appointment';err(3,'That did not go through. Please call (425) 493-4140.');});});
 })();</script>
 <script>(function(){
 var r=document.querySelector('.rsl');if(!r)return;
