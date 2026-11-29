@@ -50,13 +50,16 @@ assert k == 1
 
 # 5. map code to an external deferred file
 scripts = list(re.finditer(r'<script>(/\* @preserve\n \* Leaflet.*?)</script>\s*<script>(window\.__TITAN_MAPDATA__=.*?)</script>\s*<script>(\(function\(\)\{\nvar f=document\.querySelector\(\'\.area-mapw\'\).*?)</script>', s, re.S))
-assert len(scripts) == 1, len(scripts)
-m = scripts[0]
-os.makedirs(os.path.join(OUT, 'js'), exist_ok=True)
-js = m.group(1) + '\n;\n' + m.group(2) + '\n;\n' + m.group(3) + '\n'
-# the map code waits for DOMContentLoaded only if needed; with defer the DOM is parsed already
-open(os.path.join(OUT, 'js', 'map.js'), 'w', encoding='utf-8').write(js)
-s = s[:m.start()] + '<script src="js/map.js" defer></script>' + s[m.end():]
+assert len(scripts) <= 1, len(scripts)
+js = ''
+if scripts:
+    m = scripts[0]
+    os.makedirs(os.path.join(OUT, 'js'), exist_ok=True)
+    js = m.group(1) + '\n;\n' + m.group(2) + '\n;\n' + m.group(3) + '\n'
+    open(os.path.join(OUT, 'js', 'map.js'), 'w', encoding='utf-8').write(js)
+    s = s[:m.start()] + '<script src="js/map.js" defer></script>' + s[m.end():]
+elif os.path.isdir(os.path.join(OUT, 'js')):
+    shutil.rmtree(os.path.join(OUT, 'js'))   # no map on this page any more
 
 # 6. Google tag + "Calls from website" number swap (from tracking.json), else a marked spot for it
 import json

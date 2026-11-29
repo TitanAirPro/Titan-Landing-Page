@@ -43,7 +43,7 @@ cut(r'<script type="application/ld\+json">.*?</script>\s*')
 
 # ---------- scripts tied to Titan's data: city personalization, job map ----------
 cut(r'<script>\(function\(\)\{var C=\{.*?\}\)\(\);</script>')
-cut(r'<script>/\* @preserve\n \* Leaflet.*?</script>\s*<script>window\.__TITAN_MAPDATA__=.*?</script>\s*<script>\(function\(\)\{\nvar f=document\.querySelector\(\'\.area-mapw\'\).*?</script>')
+# (gone from the main page since Dec 1) cut(r'<script>/\* @preserve\n \* Leaflet
 
 # ---------- phone, hours ----------
 h = h.replace('href="tel:+14254934140"', 'href="#top"')
@@ -123,10 +123,9 @@ cut(r'<section class="sec revsec" id="reviews">.*?</section>\s*')
 cut(r'<section class="sec vid" id="video">.*?</section>\s*')
 # (repair strip gone from the main page)
 cut(r'<section class="split">.*?</section>\s*')
-cut(r'<figure class="area-mapw">.*?</figure>\s*')
-cut(r'<details class="cities">.*?</details>\s*')
-i = h.index('<div class="wrap owner">'); a = h.rfind('<section', 0, i); b = h.index('</section>', i) + len('</section>')
-h = h[:a] + h[b:]
+# (gone from the main page since Dec 1) cut(r'<figure class="area-mapw">.*?</fig
+# (gone from the main page since Dec 1) cut(r'<details class="cities">.*?</detai
+# (owner section gone from the main page since Dec 1)
 cut(r'<div class="signwrap"><figure class="photo sign-photo"><img src="img/sign\.jpg"[^>]*></figure></div>\s*')
 h = re.sub(r'<div class="bas">.*?</figure></div>', '', h, count=1, flags=re.S)  # Titan's before/after photos
 assert 'img/' not in h, re.findall(r'img/[a-z0-9-]+\.[a-z0-9]+', h)[:5]
@@ -157,9 +156,7 @@ for n, (t1, p1, b1) in enumerate(CARDS):
     seg, k = re.subn(r'</svg>[^<]*</a>$', lambda _: '</svg>%s</a>' % b1, seg); assert k == 1, n
     h = h[:i] + seg + h[j:]
 
-# ---------- where we work ----------
-h, k = re.subn(r'<h2><span data-city="[^"]*">Your Local Chimney &amp; Fireplace Team</span>\.</h2>\s*<p data-city="[^"]*" hidden></p>\s*<p>The technician who comes to your home works for Titan\. One phone number, one team\.</p>',
-               '<h2>Your Local Roofing Team.</h2>\n<p>The crew that works on your roof works for us. One phone number, one team.</p>\n<p>[Service area: list the cities or counties you cover]</p>', h); assert k == 1
+# (Where We Work section gone from the main page since Dec 1; the service area is in the FAQ and footer)
 
 # ---------- FAQ ----------
 a = h.index('<div class="faq">'); b = h.index('</div>\n</div>\n</section>', a)

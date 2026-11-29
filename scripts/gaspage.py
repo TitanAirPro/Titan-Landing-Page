@@ -74,5 +74,7 @@ for q in ('How do I get scheduled?', 'Are you really a local company?', 'Do you 
 assert h.count('<details><summary>') == 7, h.count('<details><summary>')
 assert 'I smell gas. What should I do?' in h
 
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); import dropsections
+h = dropsections.drop(h)  # owner + map sections removed (owner, Dec 1)
 open(out, 'w', encoding='utf-8').write(h)
 print('gas page: %d bytes' % len(h))

@@ -259,6 +259,8 @@ _btn = dict(re.findall(r'(<button type="button" class="bk-svc" data-v="([^"]*)".
 assert len(_btn) == 4, _btn.keys()
 h = h[:_m.start(2)] + ''.join(_btn[k] for k in ('Chimney sweep', 'Chimney repair', 'Wood fireplace inspection', 'Gas fireplace inspection')) + h[_m.end(2):]
 
+sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); import dropsections
+h = dropsections.drop(h)  # owner + map sections removed (owner, Dec 1)
 assert 'Gas Fireplace Service &amp; Repair' not in h
 open(out, 'w', encoding='utf-8').write(h)
 print('main page: %d bytes' % len(h))
