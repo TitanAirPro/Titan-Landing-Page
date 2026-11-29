@@ -400,6 +400,13 @@ rep('</body>', """<script>
 </script>
 </body>""")
 
+# ---------- gas page before/after (owner, Nov 30): plain side-by-side, above the service cards ----------
+import baviews
+_gba = baviews.pairs('gas_pairs', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', 'variant-src', 'img'))
+if _gba:
+    rep('<div class="cards">', '<h3 class="bas-h">Our Work, Before and After</h3>\n' + baviews.html(_gba) + '\n<div class="cards">')
+    rep('\n/* footer */', baviews.CSS + '.bas-h{margin:6px 0 16px;text-align:center;font:700 1.25rem/1.2 var(--display);color:var(--navy)}\n' + '\n/* footer */')
+
 # ---------- one font pair only: Zilla Slab headlines + Public Sans body (owner's pick, Nov 12) ----------
 import re as _re
 h, _k = _re.subn(r' <label style="margin-left:10px">Font: <select onchange="document.documentElement.dataset.font=this.value">.*?</select></label>', '', h, flags=_re.S)

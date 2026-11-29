@@ -62,6 +62,8 @@ Last updated: Nov 12, 2026. Ads are approved, launch is close. The goal now is a
 - **Reviews:** one slideshow ("What Our Customers Say"), right after the problem cards, one card at a time with a fixed height, arrows, dots, swipe, auto-advance every 6 s. Reviews appear nowhere else (Jessica's short quote in the hero stays).
 - **Online booking** (`scripts/booking.py`): its own "Book Online" section after the steps. Service (gas fireplace inspection / wood fireplace inspection / chimney sweep / chimney repair) -> day (next 4 weeks from tomorrow, no Saturdays) and preferred time window -> name, phone, optional email, address, city, ZIP, optional note -> summary -> "Request Appointment". A request only: we call to confirm. No prices. Links: "Prefer to book online? Pick a time" under the hero button and in the booking box. Live builds include it only when `scripts/form.json` has an endpoint. Since Nov 30 the endpoint is FormSubmit, which emails requests to the owner's inbox (one-time activation email on the first request). Later: the owner's CRM app endpoint replaces it.
 
+- **Before/after photos** (`scripts/baviews.py`, data `scripts/beforeafter.json`): plain side by side, nothing to drag. Main page: chase cover, sweep, flashing, crown. Gas page (Nov 30, above its service cards, "Our Work, Before and After"): gas log set cleaning & repair, gas fireplace cleaning & repair. Each photo keeps its full width (never trimmed); the pair's columns follow the photos' widths.
+
 ## 4. Decisions already made
 
 - **No pellet stoves anywhere** (owner, Nov 30): don't mention them on any page, not even to say we don't do them. The map's service mix shows chimney 54% and gas fireplace 42% only.

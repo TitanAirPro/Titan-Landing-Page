@@ -187,8 +187,8 @@ rep('<span class="eyebrow">Gas Fireplace Service</span>', '<span class="eyebrow"
 # Replaces the 6 big service cards and the repair strip, which repeated the problem cards.
 # Before/after pairs come from scripts/beforeafter.json (files in site/variant-src/img/); with none listed, the gallery is left out.
 import json as _json
-_BA = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'beforeafter.json'), encoding='utf-8'))['pairs']
-_BA = [p for p in _BA if os.path.exists(os.path.join(IMG, p['before'])) and os.path.exists(os.path.join(IMG, p['after']))]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import baviews
+_BA = baviews.pairs('pairs', IMG)
 SVC = [('Chimney sweep &amp; cleaning', 'Soot and creosote cleaned out, floor protected', 'wrench'),
        ('Chimney inspection', 'Free visual inspection, written price for anything more', 'search'),
        ('Chimney repair', 'Crowns, flashing, brickwork, tuckpointing', 'shield'),
@@ -198,14 +198,7 @@ SVC = [('Chimney sweep &amp; cleaning', 'Soot and creosote cleaned out, floor pr
        ('Wood fireplace service &amp; repair', 'Cleaning, safety check, and repairs', 'flame'),
        ('New installations &amp; wood-to-gas', 'Permits, plans, parts, and the full install', 'box'),
        ('Gas fireplaces too', "Won't light, pilot goes out, or needs service", 'spark')]
-_ba_html = ''
-if _BA:
-    _ba_html = ('<div class="bas">' + ''.join(
-        '<figure class="bas-job"><div class="bas-pair" style="--r:%s">'
-        '<div class="bas-ph"><img src="img/%s" alt="%s, before" loading="lazy"><span class="ba-tag ba-tb">Before</span></div>'
-        '<div class="bas-ph"><img src="img/%s" alt="%s, after" loading="lazy"><span class="ba-tag ba-ta">After</span></div>'
-        '</div><figcaption>%s</figcaption></figure>' % (p.get('ratio', '4/3'), p['before'], p['label'], p['after'], p['label'], p['label'])
-        for p in _BA) + '</div>')
+_ba_html = baviews.html(_BA) if _BA else ''
 _svc_html = '<div class="svl">' + ('<h3>Services we do</h3>' if _BA else '') + '<div class="svl-grid">' + ''.join(
     '<a class="svl-i" href="tel:+14254934140"><span class="svl-ic"><svg class="ico"><use href="#i-%s"/></svg></span><span><b>%s</b><small>%s</small></span><svg class="ico svl-ph"><use href="#i-phone"/></svg></a>' % (ic, t, d)
     for t, d, ic in SVC) + '</div><p class="svl-more">Don\'t see it? <a href="tel:+14254934140">Call (425) 493-4140</a> and ask.</p></div>'
@@ -213,19 +206,12 @@ i = h.index('<h2>Wood-Burning Chimneys and Fireplaces Are What We Do.</h2>'); a0
 h = h[:a0] + ('<section class="sec svc2" id="work">\n<div class="wrap">\n<div class="sec-head"><h2>%s</h2><p>%s</p></div>\n%s\n%s\n</div>\n</section>'
               % ('Our Work' if _BA else 'Services We Do', 'Real jobs from our crew, before and after.' if _BA else 'Tap any service to call us about it.', _ba_html, _svc_html)) + h[b0:]
 _e = h.rindex('</style>'); h = h[:_e] + """
-.svc2 .sec-head{margin-bottom:22px}
+.svc2 .sec-head{margin-bottom:22px}""" + baviews.CSS + """
 .ba-frame{position:relative;aspect-ratio:var(--r);border-radius:14px;overflow:hidden;background:#0c1528;--p:50%;box-shadow:0 22px 44px -30px rgba(29,49,87,.55)}
 .ba-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .ba-frame::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4);pointer-events:none}
 .ba-tag{position:absolute;top:10px;font:700 .72rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(16,28,51,.7);padding:6px 9px;border-radius:6px;pointer-events:none}
-.bas{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 26px;max-width:1000px;margin:0 auto 38px}
-.bas-job{margin:0}
-.bas-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.bas-ph{position:relative;aspect-ratio:var(--r);border-radius:12px;overflow:hidden;background:#0c1528}
-.bas-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.bas-job figcaption{margin-top:9px;text-align:center;font:700 1rem/1.3 var(--display);color:var(--navy)}
-@media (max-width:640px){.bas{grid-template-columns:1fr;gap:20px}}
 .bav{max-width:440px;margin:0 auto 38px}
 .bav-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
 .bav-tab{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 14px;font:600 .88rem/1 var(--body);cursor:pointer}
