@@ -1,4 +1,29 @@
 {
   "_note": "Before/after pairs for the main page 'Our Work' section. Put both photos in site/variant-src/img/ (same spot, same angle). ratio = the photos' shape, e.g. 4/3 or 16/9. A pair whose files are missing is skipped; with no pairs the gallery is left out.",
-  "pairs": []
+  "pairs": [
+    {
+      "before": "ba-chase-before.jpg",
+      "after": "ba-chase-after.jpg",
+      "label": "Chase cover replacement",
+      "ratio": "634/816"
+    },
+    {
+      "before": "ba-sweep-before.jpg",
+      "after": "ba-sweep-after.jpg",
+      "label": "Chimney sweep",
+      "ratio": "649/816"
+    },
+    {
+      "before": "ba-flash-before.jpg",
+      "after": "ba-flash-after.jpg",
+      "label": "Flashing replacement",
+      "ratio": "645/816"
+    },
+    {
+      "before": "ba-crown-before.jpg",
+      "after": "ba-crown-after.jpg",
+      "label": "Crown rebuild",
+      "ratio": "651/816"
+    }
+  ]
 }

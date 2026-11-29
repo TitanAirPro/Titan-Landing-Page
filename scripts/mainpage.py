@@ -200,11 +200,16 @@ SVC = [('Chimney sweep &amp; cleaning', 'Soot and creosote cleaned out, floor pr
        ('Gas fireplaces too', "Won't light, pilot goes out, or needs service", 'spark')]
 _ba_html = ''
 if _BA:
-    _ba_html = '<div class="ba-grid">' + ''.join(
-        '<figure class="ba" style="--r:%s"><div class="ba-frame"><img class="ba-after" src="img/%s" alt="%s after" loading="lazy">'
-        '<div class="ba-before"><img src="img/%s" alt="%s before" loading="lazy"></div><span class="ba-tag ba-tb">Before</span><span class="ba-tag ba-ta">After</span>'
-        '<input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after: %s"></div><figcaption>%s</figcaption></figure>'
-        % (p.get('ratio', '4/3'), p['after'], p['label'], p['before'], p['label'], p['label'], p['label']) for p in _BA) + '</div>'
+    _ba_html = ('<div class="bav"><div class="bav-tabs" role="tablist">'
+        + ''.join('<button type="button" role="tab" class="bav-tab%s" data-i="%d">%s</button>' % (' on' if k == 0 else '', k, p['label']) for k, p in enumerate(_BA))
+        + '</div><div class="bav-stage">'
+        + ''.join('<figure class="bav-pair%s" style="--r:%s" data-i="%d"%s><div class="ba-frame"><img src="img/%s" alt="%s, after" loading="lazy" draggable="false">'
+                  '<div class="ba-before"><img src="img/%s" alt="%s, before" loading="lazy" draggable="false"></div>'
+                  '<span class="ba-tag ba-tb">Before</span><span class="ba-tag ba-ta">After</span>'
+                  '<span class="ba-knob" role="slider" tabindex="0" aria-label="Drag to compare before and after: %s" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" fill="none" stroke="#1d3157" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></figure>'
+                  % (' is-on' if k == 0 else '', p.get('ratio', '4/3'), k, '' if k == 0 else ' hidden', p['after'], p['label'], p['before'], p['label'], p['label'])
+                  for k, p in enumerate(_BA))
+        + '</div><p class="bav-hint">Drag the handle to compare.</p></div>')
 _svc_html = '<div class="svl">' + ('<h3>Services we do</h3>' if _BA else '') + '<div class="svl-grid">' + ''.join(
     '<a class="svl-i" href="tel:+14254934140"><span class="svl-ic"><svg class="ico"><use href="#i-%s"/></svg></span><span><b>%s</b><small>%s</small></span><svg class="ico svl-ph"><use href="#i-phone"/></svg></a>' % (ic, t, d)
     for t, d, ic in SVC) + '</div><p class="svl-more">Don\'t see it? <a href="tel:+14254934140">Call (425) 493-4140</a> and ask.</p></div>'
@@ -213,14 +218,20 @@ h = h[:a0] + ('<section class="sec svc2" id="work">\n<div class="wrap">\n<div cl
               % ('Our Work' if _BA else 'Services We Do', 'Real jobs from our crew. Drag the line to compare before and after.' if _BA else 'Tap any service to call us about it.', _ba_html, _svc_html)) + h[b0:]
 _e = h.rindex('</style>'); h = h[:_e] + """
 .svc2 .sec-head{margin-bottom:22px}
-.ba-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:34px}
-.ba{margin:0}.ba figcaption{margin-top:8px;font:700 .95rem/1.3 var(--display);color:var(--navy);text-align:center}
 .ba-frame{position:relative;aspect-ratio:var(--r);border-radius:14px;overflow:hidden;background:#0c1528;--p:50%;box-shadow:0 22px 44px -30px rgba(29,49,87,.55)}
 .ba-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .ba-frame::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4);pointer-events:none}
-.ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .ba-tag{position:absolute;top:10px;font:700 .72rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(16,28,51,.7);padding:6px 9px;border-radius:6px;pointer-events:none}
+.bav{max-width:440px;margin:0 auto 38px}
+.bav-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
+.bav-tab{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 14px;font:600 .88rem/1 var(--body);cursor:pointer}
+.bav-tab.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.bav-pair{margin:0}.bav-pair[hidden]{display:none}
+.ba-frame{touch-action:pan-y;user-select:none;cursor:ew-resize}
+.ba-knob{position:absolute;top:50%;left:var(--p);width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.35);display:grid;place-items:center;z-index:2}
+.ba-knob:focus-visible{outline:3px solid var(--orange)}
+.bav-hint{margin:10px 0 0;text-align:center;font-size:.85rem;color:var(--muted)}
 .ba-tb{left:10px}.ba-ta{right:10px;background:rgba(255,122,28,.9)}
 .svl h3{margin:0 0 14px;font:700 1.2rem/1.2 var(--display);color:var(--navy);text-align:center}
 .svl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -233,11 +244,27 @@ _e = h.rindex('</style>'); h = h[:_e] + """
 .svl-ph{width:18px;height:18px;flex:none;color:var(--orange)}
 .svl-more{margin:16px 0 0;text-align:center;font-size:.95rem;color:var(--muted)}.svl-more a{color:var(--navy);font-weight:700}
 @media (max-width:860px){.svl-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.ba-grid{grid-template-columns:1fr}.svl-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.svl-grid{grid-template-columns:1fr}}
 """ + h[_e:]
 if _BA:
     rep('</body>', """<script>
-[].forEach.call(document.querySelectorAll('.ba-range'),function(r){var f=r.parentNode;function u(){f.style.setProperty('--p',r.value+'%');}r.addEventListener('input',u);u();});
+(function(){
+  var v=document.querySelector('.bav');if(!v)return;
+  [].forEach.call(v.querySelectorAll('.ba-frame'),function(f){
+    var k=f.querySelector('.ba-knob'),drag=false;
+    function set(p){p=Math.max(0,Math.min(100,p));f.style.setProperty('--p',p+'%');k.setAttribute('aria-valuenow',Math.round(p));}
+    function at(x){var r=f.getBoundingClientRect();set((x-r.left)/r.width*100);}
+    f.addEventListener('pointerdown',function(e){drag=true;f.setPointerCapture(e.pointerId);at(e.clientX);});
+    f.addEventListener('pointermove',function(e){if(drag)at(e.clientX);});
+    f.addEventListener('pointerup',function(){drag=false;});f.addEventListener('pointercancel',function(){drag=false;});
+    k.addEventListener('keydown',function(e){var p=parseFloat(f.style.getPropertyValue('--p'))||50;if(e.key==='ArrowLeft'){set(p-5);e.preventDefault();}if(e.key==='ArrowRight'){set(p+5);e.preventDefault();}});
+    set(50);
+  });
+  var tabs=v.querySelectorAll('.bav-tab'),pairs=v.querySelectorAll('.bav-pair');
+  [].forEach.call(tabs,function(t,i){t.addEventListener('click',function(){
+    [].forEach.call(tabs,function(x,j){x.classList.toggle('on',j===i);});
+    [].forEach.call(pairs,function(x,j){x.hidden=j!==i;x.classList.toggle('is-on',j===i);});});});
+})();
 </script>
 </body>""")
 

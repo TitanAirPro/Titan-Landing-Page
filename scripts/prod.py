@@ -100,7 +100,7 @@ def _photo(m):
     if 'decoding=' not in tag: tag = tag.replace('<img ', '<img decoding="async" ', 1)
     srcset = 'img/%s-640.webp 640w, img/%s.webp %dw' % (name, name, w)
     return tag.replace('<img ', '<img srcset="%s" sizes="(max-width:860px) 100vw, 600px" ' % srcset, 1)
-s, k = re.subn(r'<img [^>]*src="img/((?:w\d\d|c\d\d|storefront|sign))\.jpg"[^>]*>', _photo, s)
+s, k = re.subn(r'<img [^>]*src="img/((?:w\d\d|c\d\d|ba-[a-z]+-(?:before|after)|storefront|sign))\.jpg"[^>]*>', _photo, s)
 assert (k >= 7) if MAIN else (k == 15), k   # main page: its own chimney photos + owner + sign
 # slideshow's blurred backdrop: small WebP copies, set only when the slideshow gets near the screen
 OLD_BG = "s.forEach(function(f){var im=f.querySelector('img');if(im)f.style.setProperty('--bg','url(\"'+im.getAttribute('src')+'\")');});"
