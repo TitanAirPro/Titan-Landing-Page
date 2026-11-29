@@ -5,7 +5,7 @@ Last updated: Nov 12, 2026. Ads are approved, launch is close. The goal now is a
 ## 1. Where things are
 
 - **Variation B preview (latest, version 35):** https://claude.ai/artifact/WJaoKgT5RbftBo6TeX39Lg
-- **Main page preview (chimney & fireplace: wood, gas, pellet), built Nov 15:** https://claude.ai/artifact/1QdrGwQS8t4ifzv4LB2w7n
+- **Main page preview (chimney & fireplace: wood-burning focus, gas too), built Nov 15:** https://claude.ai/artifact/1QdrGwQS8t4ifzv4LB2w7n
   - made by `scripts/mainpage.py` from the finished gas page (same design, map, city personalization; own headline, problems, services, FAQ)
   - files: `site/main-src/` (img is a link to `variant-src/img`), `site/main-built/index.html` (preview), `site/production-main/` (live build)
   - Nov 20: refocused on wood-burning chimneys and fireplaces (sweeps, inspections, repairs). Gas appears only in a few spots (one problem card, one service card, one FAQ, the conversion card). No gas brand strip, no 'I smell gas' question, no pellet card.
@@ -13,6 +13,7 @@ Last updated: Nov 12, 2026. Ads are approved, launch is close. The goal now is a
   - Nov 20: headline is "Chimney Problems? Get It Swept, Inspected, and Fixed Without a Surprise Bill." The steps section says "Here's Exactly What Happens When You Call." (owner: don't shout 'free' on this page; it attracts price shoppers).
   - Crew slideshow (Nov 29): ONLY the owner's own chimney photos c01..c10 (`site/variant-src/img/c*.jpg`, alt texts in `scripts/mainpage.py`); the old gas photos are off this page. Nov 30: c01-c05, c08 (phone inspection), c09 (liner + cap), c10 (roofing crew, owner said include it), c11 (company van with a homeowner) are in; c06 (chase cover pipe sealing) and c07 (brick waterproofing) still need their files. Frame is the wide photos' shape (1200x670). Fixed 4:3 frame for every photo (owner, Nov 30: a frame that changes size looked sloppy); photos show in full, leftover space is a soft blur of the same photo.
   - Nov 30: problems subtitle and 'Helpful' tip removed. Problems subtitle and the 'Helpful, not required' tip are removed (owner: not needed).
+  - Nov 30: the 6 big service cards and the repair strip are replaced by a "Services We Do" section (id work): 9 compact tap-to-call rows. A before/after gallery (drag slider) appears above it, retitled "Our Work", once real pairs are listed in `scripts/beforeafter.json` with files in `site/variant-src/img/`. FAQ cut to 7: inspection free, area, how often to clean, smoke back, water leaks, gas too, price first.
   - CONFIRMED by the owner Nov 20: the inspection is free for chimneys and wood fireplaces too. Reviews and photos on it are still the gas page's.
 - **Roofing page DRAFT (a separate roofing company in Washington), built Nov 15:** https://claude.ai/artifact/Vtkv9jxP92K7hMBU4SRFJv
   - made by `scripts/roofpage.py` from the main page; output `site/roofing-built/index.html` (no live build yet)
@@ -62,6 +63,8 @@ Last updated: Nov 12, 2026. Ads are approved, launch is close. The goal now is a
 - **Online booking** (`scripts/booking.py`): its own "Book Online" section after the steps. Service (gas fireplace inspection / wood fireplace inspection / chimney sweep / chimney repair) -> day (next 4 weeks from tomorrow, no Saturdays) and preferred time window -> name, phone, optional email, address, city, ZIP, optional note -> summary -> "Request Appointment". A request only: we call to confirm. No prices. Links: "Prefer to book online? Pick a time" under the hero button and in the booking box. Live builds include it only when `scripts/form.json` has an endpoint. Since Nov 30 the endpoint is FormSubmit, which emails requests to the owner's inbox (one-time activation email on the first request). Later: the owner's CRM app endpoint replaces it.
 
 ## 4. Decisions already made
+
+- **No pellet stoves anywhere** (owner, Nov 30): don't mention them on any page, not even to say we don't do them. The map's service mix shows chimney 54% and gas fireplace 42% only.
 
 - **Two landing pages only** (Nov 12; replaces the old six-service-page plan). Same name on both: Titan Chimney & Fireplace.
   1. **Main page: chimney & fireplace.** Focus on chimneys and wood fireplaces, but also covers gas fireplaces, because many gas owners search "fireplace service near me", "chimney service near me" and similar.

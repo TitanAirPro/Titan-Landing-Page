@@ -2,7 +2,7 @@ TITAN CHIMNEY & FIREPLACE - MAIN LANDING PAGE (live version)
 ==================================================
 
 WHAT THIS IS
-The finished main landing page (chimney + wood, gas and pellet fireplaces) for Titan Chimney & Fireplace.
+The finished main landing page (chimneys + wood and gas fireplaces) for Titan Chimney & Fireplace.
 Upload the whole folder exactly as it is. index.html, the "img" folder
 and the "js" folder must stay together in the same place.
 
@@ -53,6 +53,6 @@ RULES FOR THIS PAGE (from the owner - don't change these)
 - Any change to the page goes through the owner first.
 
 TWO PAGES
-This is the MAIN page: chimney sweeping, inspections, and wood, gas and pellet
+This is the MAIN page: chimney sweeping, inspections, repairs, and wood and gas
 fireplaces. Point chimney, fireplace and general "near me" ad groups here.
 Gas-fireplace-only ad groups go to the gas fireplace page (separate zip).

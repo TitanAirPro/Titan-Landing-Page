@@ -144,7 +144,7 @@ im.resize((800, round(im.height * 800 / im.width)), Image.LANCZOS).save(os.path.
 readme = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prod_README.txt'), encoding='utf-8').read()
 if MAIN:
     for a, b in (('TITAN GAS FIREPLACE - LANDING PAGE (live version)', 'TITAN CHIMNEY & FIREPLACE - MAIN LANDING PAGE (live version)'),
-                 ('The finished gas fireplace landing page for Titan Chimney & Fireplace.', 'The finished main landing page (chimney + wood, gas and pellet fireplaces) for Titan Chimney & Fireplace.'),
+                 ('The finished gas fireplace landing page for Titan Chimney & Fireplace.', 'The finished main landing page (chimneys + wood and gas fireplaces) for Titan Chimney & Fireplace.'),
                  ('https://YOURDOMAIN.com/gas-fireplace/', 'https://YOURDOMAIN.com/chimney-fireplace/'),
                  ('(in this example: gas-fireplace)', '(in this example: chimney-fireplace)'),
                  ('Gas Fireplace Repair in Kent', 'Chimney & Fireplace Service in Kent'),
@@ -153,7 +153,7 @@ if MAIN:
         readme = readme.replace(a, b)
     i = readme.index('TWO PAGES')
     readme = readme[:i] + '''TWO PAGES
-This is the MAIN page: chimney sweeping, inspections, and wood, gas and pellet
+This is the MAIN page: chimney sweeping, inspections, repairs, and wood and gas
 fireplaces. Point chimney, fireplace and general "near me" ad groups here.
 Gas-fireplace-only ad groups go to the gas fireplace page (separate zip).
 '''

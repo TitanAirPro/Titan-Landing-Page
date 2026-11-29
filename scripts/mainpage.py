@@ -1,4 +1,4 @@
-"""Main landing page: chimney & fireplace (wood, gas, pellet), made from the finished gas page.
+"""Main landing page: chimney & fireplace (wood-burning focus, gas too), made from the finished gas page.
 
 Usage: python3 mainpage.py site/variant-src/index.html site/main-src/index.html
 
@@ -7,7 +7,7 @@ Only the words change: headline, problems, services, FAQ, titles. No preview bar
 keyword-swap script on this page.
 
 Offer (owner, Nov 20): only the basic visual inspection is free, for chimneys and fireplaces alike; diagnostics and repairs are priced in writing first.
-Services named here are only ones the job mix shows (chimney, gas fireplace, pellet stove)
+Services named here are only ones the job mix shows (chimney, gas fireplace); owner Nov 30: never mention pellet stoves
 plus what the gas page already says (conversions, inserts).
 """
 import re, sys
@@ -179,13 +179,74 @@ for q in ('Do you work on condo and townhome fireplaces?', "Why won't my gas fir
 
 # gas-only pieces that stay on the gas page: the gas brand strip and the 'I smell gas' question
 # the gas brand strip becomes the list of chimney repairs (owner's list, Nov 20)
-REPAIRS = ['Crown repair', 'Flashing', 'Brickwork', 'Tuckpointing', 'Waterproofing', 'Damper installation', 'Cap replacement',
-           'Chase covers', 'Storm collars', 'Pipe replacement', 'New installations', 'and more']
-h, k = re.subn(r'<div class="brands">.*?</p></div>', lambda m: '<div class="brands"><span>Chimney repairs we do</span><p>' + ''.join('<b>%s</b>' % x for x in REPAIRS) + '</p></div>', h, flags=re.S)
-assert k == 1
 cut(r'<details><summary>I smell gas\. What should I do\?</summary>.*?</details>\s*')
 
 rep('<span class="eyebrow">Gas Fireplace Service</span>', '<span class="eyebrow">Chimney &amp; Fireplace Service</span>')
+
+# ---------- "Our Work" section (owner, Nov 30): before & after photos + a compact list of services to call about ----------
+# Replaces the 6 big service cards and the repair strip, which repeated the problem cards.
+# Before/after pairs come from scripts/beforeafter.json (files in site/variant-src/img/); with none listed, the gallery is left out.
+import json as _json
+_BA = _json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'beforeafter.json'), encoding='utf-8'))['pairs']
+_BA = [p for p in _BA if os.path.exists(os.path.join(IMG, p['before'])) and os.path.exists(os.path.join(IMG, p['after']))]
+SVC = [('Chimney sweep &amp; cleaning', 'Soot and creosote cleaned out, floor protected', 'wrench'),
+       ('Chimney inspection', 'Free visual inspection, written price for anything more', 'search'),
+       ('Chimney repair', 'Crowns, flashing, brickwork, tuckpointing', 'shield'),
+       ('Waterproofing', 'Stops water from soaking into the brick', 'cloud'),
+       ('Caps, chase covers &amp; storm collars', 'Keeps rain, birds, and debris out', 'home'),
+       ('Dampers &amp; pipe replacement', 'Damper installation and new chimney pipe', 'gear'),
+       ('Wood fireplace service &amp; repair', 'Cleaning, safety check, and repairs', 'flame'),
+       ('New installations &amp; wood-to-gas', 'Permits, plans, parts, and the full install', 'box'),
+       ('Gas fireplaces too', "Won't light, pilot goes out, or needs service", 'spark')]
+_ba_html = ''
+if _BA:
+    _ba_html = '<div class="ba-grid">' + ''.join(
+        '<figure class="ba" style="--r:%s"><div class="ba-frame"><img class="ba-after" src="img/%s" alt="%s after" loading="lazy">'
+        '<div class="ba-before"><img src="img/%s" alt="%s before" loading="lazy"></div><span class="ba-tag ba-tb">Before</span><span class="ba-tag ba-ta">After</span>'
+        '<input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after: %s"></div><figcaption>%s</figcaption></figure>'
+        % (p.get('ratio', '4/3'), p['after'], p['label'], p['before'], p['label'], p['label'], p['label']) for p in _BA) + '</div>'
+_svc_html = '<div class="svl">' + ('<h3>Services we do</h3>' if _BA else '') + '<div class="svl-grid">' + ''.join(
+    '<a class="svl-i" href="tel:+14254934140"><span class="svl-ic"><svg class="ico"><use href="#i-%s"/></svg></span><span><b>%s</b><small>%s</small></span><svg class="ico svl-ph"><use href="#i-phone"/></svg></a>' % (ic, t, d)
+    for t, d, ic in SVC) + '</div><p class="svl-more">Don\'t see it? <a href="tel:+14254934140">Call (425) 493-4140</a> and ask.</p></div>'
+i = h.index('<h2>Wood-Burning Chimneys and Fireplaces Are What We Do.</h2>'); a0 = h.rfind('<section', 0, i); b0 = h.index('</section>', i) + len('</section>')
+h = h[:a0] + ('<section class="sec svc2" id="work">\n<div class="wrap">\n<div class="sec-head"><h2>%s</h2><p>%s</p></div>\n%s\n%s\n</div>\n</section>'
+              % ('Our Work' if _BA else 'Services We Do', 'Real jobs from our crew. Drag the line to compare before and after.' if _BA else 'Tap any service to call us about it.', _ba_html, _svc_html)) + h[b0:]
+_e = h.rindex('</style>'); h = h[:_e] + """
+.svc2 .sec-head{margin-bottom:22px}
+.ba-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:34px}
+.ba{margin:0}.ba figcaption{margin-top:8px;font:700 .95rem/1.3 var(--display);color:var(--navy);text-align:center}
+.ba-frame{position:relative;aspect-ratio:var(--r);border-radius:14px;overflow:hidden;background:#0c1528;--p:50%;box-shadow:0 22px 44px -30px rgba(29,49,87,.55)}
+.ba-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba-frame::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4);pointer-events:none}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.ba-tag{position:absolute;top:10px;font:700 .72rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(16,28,51,.7);padding:6px 9px;border-radius:6px;pointer-events:none}
+.ba-tb{left:10px}.ba-ta{right:10px;background:rgba(255,122,28,.9)}
+.svl h3{margin:0 0 14px;font:700 1.2rem/1.2 var(--display);color:var(--navy);text-align:center}
+.svl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.svl-i{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;color:var(--text);transition:border-color .15s,box-shadow .15s}
+.svl-i:hover{border-color:var(--orange);box-shadow:0 10px 22px -16px rgba(29,49,87,.45)}
+.svl-i>span:nth-child(2){flex:1;min-width:0}
+.svl-i b{display:block;font:700 .98rem/1.25 var(--display);color:var(--navy)}
+.svl-i small{display:block;margin-top:2px;font-size:.82rem;line-height:1.35;color:var(--muted)}
+.svl-ic{width:36px;height:36px;flex:none;border-radius:10px;background:#fff1e6;color:var(--orange);display:grid;place-items:center}.svl-ic .ico{width:19px;height:19px}
+.svl-ph{width:18px;height:18px;flex:none;color:var(--orange)}
+.svl-more{margin:16px 0 0;text-align:center;font-size:.95rem;color:var(--muted)}.svl-more a{color:var(--navy);font-weight:700}
+@media (max-width:860px){.svl-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.ba-grid{grid-template-columns:1fr}.svl-grid{grid-template-columns:1fr}}
+""" + h[_e:]
+if _BA:
+    rep('</body>', """<script>
+[].forEach.call(document.querySelectorAll('.ba-range'),function(r){var f=r.parentNode;function u(){f.style.setProperty('--p',r.value+'%');}r.addEventListener('input',u);u();});
+</script>
+</body>""")
+
+# ---------- FAQ: only the most relevant (owner, Nov 30) ----------
+for _q in ('How do I get scheduled?', 'Are you really a local company?', 'Who should be home for the visit?',
+           'What is creosote, and why does it matter?', 'Will the cleaning make a mess?',
+           'Is my old fireplace worth fixing?', 'Can you convert my wood fireplace to gas?'):
+    h, _k = re.subn(r'<details><summary>%s</summary>.*?</details>\s*' % re.escape(_q), '', h, count=1, flags=re.S)
+    assert _k == 1, _q
 
 # ---------- footer ----------
 rep('<div class="fname">Titan Chimney &amp; Fireplace<br>Gas Fireplace Service &amp; Repair</div>',

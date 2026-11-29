@@ -1,0 +1,4 @@
+{
+  "_note": "Before/after pairs for the main page 'Our Work' section. Put both photos in site/variant-src/img/ (same spot, same angle). ratio = the photos' shape, e.g. 4/3 or 16/9. A pair whose files are missing is skipped; with no pairs the gallery is left out.",
+  "pairs": []
+}

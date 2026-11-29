@@ -121,7 +121,7 @@ h = h[:_j] + '\n<div class="tip"><svg class="ico"><use href="#i-search"/></svg><
 # ---------- Titan's reviews, video, brands, photos, map, owner: out ----------
 cut(r'<section class="sec revsec" id="reviews">.*?</section>\s*')
 cut(r'<section class="sec vid" id="video">.*?</section>\s*')
-cut(r'<div class="brands">.*?</p></div>\s*')
+# (repair strip gone from the main page)
 cut(r'<section class="split">.*?</section>\s*')
 cut(r'<figure class="area-mapw">.*?</figure>\s*')
 cut(r'<details class="cities">.*?</details>\s*')
@@ -139,6 +139,8 @@ rep("<span>If a part has years left, you'll hear that from us.</span>", "<span>I
 rep('<span>Floor protection on every job. We leave it cleaner than we found it.</span>', '<span>We clean up the yard and haul away the old roofing.</span>')
 
 # ---------- services ----------
+h, _k = re.subn(r'<section class="sec svc2" id="work">.*?</section>', lambda m: '<section class="sec">\n<div class="wrap">\n<div class="sec-head sec-head-l2">\n<h2>x</h2>\n<p>x</p>\n</div>\n<div class="cards">' + ''.join('<article class="card%s" data-i="%d">%s<span class="icon-box"><svg class="ico"><use href="#i-wrench"/></svg></span><h3>x</h3><p>x</p><a class="btn btn-navy" href="#top"><svg class="ico"><use href="#i-phone"/></svg>x</a></article>' % (' pop' if n == 0 else '', n, '<span class="popular">Most Called For</span>' if n == 0 else '') for n in range(6)) + '</div>\n</div>\n</section>', h, flags=re.S)
+assert _k == 1
 sub(r'(?<=<div class="sec-head sec-head-l2">\n)<h2>[^<]*</h2>\n<p>[^<]*</p>', '<h2>Replace It, Repair It, or Keep It Going.</h2>\n<p>Roof replacements, repairs, and upkeep. It all starts with a free roof inspection.</p>')
 CARDS = [  # in page order (data-i 0..5)
     ('Roof Replacement', 'A full new roof when repairs no longer make sense. Old roofing removed, new roof installed, yard cleaned up.', 'Call About a New Roof'),
