@@ -116,6 +116,22 @@ CSS = '''
 .bk-check{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e8f7ee;color:#1f9d55;font:700 1.6rem/1 var(--body);margin-bottom:10px}
 .bk-done p{margin:6px auto 0;max-width:44ch;color:var(--text)}
 .bk.sent .bk-steps,.bk.sent .bk-panel{display:none}
+/* premium look (owner, Nov 30) */
+.book{background:radial-gradient(ellipse 55% 60% at 50% 0%,rgba(255,122,28,.2),rgba(255,122,28,0) 70%),linear-gradient(180deg,#14223f 0%,#1d3157 100%)}
+.book .sec-head h2{color:#fff}.book .sec-head p{color:#c9d2e3}
+.bk{position:relative;overflow:hidden;border:0;border-radius:22px;padding:32px 30px 30px;box-shadow:0 34px 70px -30px rgba(0,0,0,.6)}
+.bk::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#ff7a1c,#ffb15c)}
+.bk h3{font-size:1.45rem}
+.bk-svc{padding:18px 18px;border-radius:16px;box-shadow:0 6px 18px -14px rgba(29,49,87,.5)}
+.bk-svc:hover,.bk-svc:focus-visible{transform:translateY(-2px);box-shadow:0 16px 30px -18px rgba(255,122,28,.6)}
+.bk-ic{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#ff7a1c,#ff9d4a);color:#fff;box-shadow:0 8px 16px -8px rgba(255,122,28,.8)}
+.bk-ic .ico{width:24px;height:24px}
+.bk-svc b{font-size:1.12rem}
+.bk-day.sel{background:var(--orange);color:#fff;box-shadow:0 8px 16px -8px rgba(255,122,28,.8)}.bk-day.sel small{color:#ffe7d4}
+.bk-win.sel{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 8px 16px -8px rgba(255,122,28,.8)}
+.bk .btn.bk-next-step,.bk .btn.bk-send{box-shadow:0 12px 24px -12px rgba(255,122,28,.9)}
+.bk-steps li.on{color:var(--orange)}
+.bk-done .bk-check{background:linear-gradient(135deg,#ff7a1c,#ff9d4a);color:#fff}
 @media (max-width:640px){
   .bk{padding:20px 16px 22px;border-radius:16px}
   .bk-steps li{font-size:.7rem}
