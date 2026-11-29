@@ -80,8 +80,7 @@ assert 'tech-fireplace' not in h
 # no hero photo yet: close the gap it left on phones, mark the spot on desktop
 rep('</style>', '@media (max-width:640px){html .hero .wrap{padding-top:34px}}\n</style>', h.count('</style>'))
 # flame icon on the 'Helpful' tip -> magnifier
-i = h.index('<b>Helpful, not required:</b>'); j = h.rfind('#i-flame', 0, i); assert i - j < 200
-h = h[:j] + '#i-search' + h[j + len('#i-flame'):]
+# (the main page no longer has this tip; the roofing draft adds its own below)
 rep('<p class="kicker">Seattle-Area Chimney &amp; Fireplace Service</p>', '<p class="kicker">Washington State Roof Replacement &amp; Repair</p>')
 sub(r'<span class="h1a">.*?</span> <span class="h1b">.*?</span>', '<span class="h1a">Roof Leaking or Worn Out?</span> <span class="h1b">Get It Repaired or Replaced Without a Surprise Bill.</span>')
 sub(r'<p class="lede">.*?</p>', '<p class="lede">One call books your <b>free roof inspection</b>. We show you what we find and give you a written price before any work starts. No pressure.</p>')
@@ -90,7 +89,7 @@ sub(r'<p class="lede">.*?</p>', '<p class="lede">One call books your <b>free roo
 rep('<small data-city="{c} &amp; nearby">Our own technicians</small>', '<small>Our own crew</small>')
 
 # ---------- problems ----------
-sub(r'(?<=<div class="sec-head">\n)<h2>What\'s Going On[^<]*</h2>\n<p>[^<]*</p>', "<h2>What's Going On With Your Roof?</h2>\n<p>Washington rain finds every weak spot. Tap the one that sounds like yours.</p>")
+sub(r'(?<=<div class="sec-head">\n)<h2>What\'s Going On[^<]*</h2>(?:\n<p>[^<]*</p>)?', "<h2>What's Going On With Your Roof?</h2>")
 PROBS = [
     ('cloud', 'The roof is leaking', 'Water stains on the ceiling, or drips when it rains.'),
     ('alert', 'Shingles are missing or damaged', 'Some blew off, or they look cracked and curled.'),
@@ -115,11 +114,12 @@ sub(r"<p>Tell us what's going on with [^<]*</p>", "<p>Tell us what's going on wi
 rep('<h3>We book your visit</h3>', '<h3>We book your free roof inspection</h3>')
 rep('<p>Our technician checks it, walks you through it, and hands you a written price. If it\'s fine, we tell you it\'s fine.</p>',
     '<p>We check the roof, show you photos of what we find, and hand you a written price. If it\'s fine, we tell you it\'s fine.</p>')
-sub(r'<b>Helpful, not required:</b>[^<]*', '<b>Helpful, not required:</b> about how old the roof is, and where you see the problem.')
+_t = '<div class="tip"><svg class="ico"><use href="#i-users"/></svg>'
+_i = h.index(_t); _j = h.index('</div>', _i) + len('</div>')
+h = h[:_j] + '\n<div class="tip"><svg class="ico"><use href="#i-search"/></svg><span><b>Helpful, not required:</b> about how old the roof is, and where you see the problem.</span></div>' + h[_j:]
 
 # ---------- Titan's reviews, video, brands, photos, map, owner: out ----------
-cut(r'<div class="spot(?: spot-dark)?"><div class="rcard">.*?</div></div></div></div>', 2)
-cut(r'<div class="revs revs-tight">.*?</div></div></div></div>(?=\n</div>\n</section>)')
+cut(r'<section class="sec revsec" id="reviews">.*?</section>\s*')
 cut(r'<section class="sec vid" id="video">.*?</section>\s*')
 cut(r'<div class="brands">.*?</p></div>\s*')
 cut(r'<section class="split">.*?</section>\s*')

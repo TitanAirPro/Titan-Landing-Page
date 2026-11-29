@@ -49,8 +49,7 @@ h, k = re.subn(r'<p class="lede">.*?</p>', '<p class="lede">One call books your 
 
 # ---------- problems ----------
 rep('<h2>What Is Your Fireplace Doing?</h2>', "<h2>What's Going On With Your Chimney or Fireplace?</h2>")
-rep('<p>The first cold, wet nights of the season are when fireplaces act up. Tap the one that sounds like yours.</p>',
-    '<p>The first cold, wet nights of the season are when chimneys and fireplaces act up. Tap the one that sounds like yours.</p>')
+cut(r'\n?<p>The first cold, wet nights of the season are when fireplaces act up\. Tap the one that sounds like yours\.</p>')  # owner, Nov 30: not needed
 PROBS = [
     ('cal',   "It hasn't been cleaned in years", "We can't remember the last time the chimney was swept."),
     ('cloud', 'Smoke comes back into the room', 'When we light a fire, smoke comes out the front.'),
@@ -73,8 +72,7 @@ h = h[:a] + '<div class="probs">\n' + '\n'.join(cards) + '\n' + h[b:]
 
 rep('<p>Tell us what your fireplace is doing. We answer your questions right there on the phone.</p>',
     "<p>Tell us what's going on with your chimney or fireplace. We answer your questions right there on the phone.</p>")
-rep("<b>Helpful, not required:</b> the brand name. It's usually on a sticker behind the lower grille.",
-    '<b>Helpful, not required:</b> tell us when the chimney was last swept, and how often you use the fireplace.')
+cut(r'<div class="tip"><svg class="ico"><use href="#i-flame"/></svg><span><b>Helpful, not required:</b>[^<]*</span></div>\s*')  # owner, Nov 30: not needed
 
 # ---------- band ----------
 rep('<strong>Gas fireplace repair and service <span', '<strong>Chimney and fireplace service <span')
@@ -151,18 +149,7 @@ figs = re.findall(r'<figure class="slide(?: is-on)?"><img src="img/w\d\d\.jpg"[^
 assert len(figs) == 13
 a = h.index(figs[0]); b = h.index(figs[-1]) + len(figs[-1])
 h = h[:a] + '\n'.join('<figure class="slide%s"><img src="img/%s.jpg" alt="%s" width="%d" height="%d"></figure>' % (' is-on' if k == 0 else '', n, alt, w, ht) for k, (n, alt, w, ht) in enumerate(have)) + h[b:]
-# each photo fills its frame exactly: the frame takes the shape of the photo showing (no bars, no cropping)
-rep('</body>', """<script>
-(function(){
-  var t=document.querySelector('.slides-track');if(!t)return;
-  t.style.aspectRatio='auto';t.style.transition='height .45s ease';
-  function fit(){var i=t.querySelector('.slide.is-on img');if(!i||!t.clientWidth)return;
-    t.style.height=Math.round(t.clientWidth*(+i.getAttribute('height'))/(+i.getAttribute('width')))+'px';}
-  new MutationObserver(fit).observe(t,{subtree:true,attributes:true,attributeFilter:['class']});
-  addEventListener('resize',fit);fit();
-})();
-</script>
-</body>""")
+# fixed 4:3 frame for every photo (owner, Nov 30: changing size looked sloppy). Photos show in full; leftover space is a soft blur of the same photo.
 
 rep('</svg>Gas fireplace specialists</li>', '</svg>Chimney and wood fireplace specialists</li>')
 
@@ -203,6 +190,19 @@ rep('<div class="fname">Titan Chimney &amp; Fireplace<br>Gas Fireplace Service &
     '<div class="fname">Titan Chimney &amp; Fireplace<br>Sweep · Inspection · Repair</div>')
 rep('Gas fireplace inspection, repair, service, and conversions.</p>',
     'Sweeping, inspections, and repairs for wood-burning chimneys and fireplaces.</p>')
+
+# ---------- all reviews together, between the problem cards and the steps (owner, Nov 30) ----------
+cards = re.findall(r'<div class="rcard">.*?</small></div></div></div>', h, flags=re.S)
+assert len(cards) == 4, len(cards)
+cut(r'<div class="spot"><div class="rcard">.*?</small></div></div></div></div>\s*')
+cut(r'<div class="spot spot-dark"><div class="rcard">.*?</small></div></div></div></div>\s*')
+cut(r'<div class="revs revs-tight">.*?</small></div></div></div></div>\s*')
+assert '<div class="rcard">' not in h
+REVSEC = ('<section class="sec revsec" id="reviews">\n<div class="wrap">\n<div class="sec-head">\n'
+          '<h2>What Our Customers Say</h2>\n<p>4.9 stars from 849 reviews.</p>\n</div>\n'
+          '<div class="revs revs-all">' + ''.join(cards) + '</div>\n</div>\n</section>\n')
+rep('<section class="sec cream" id="call">', REVSEC + '<section class="sec cream" id="call">')
+_e = h.rindex('</style>'); h = h[:_e] + '.revsec{padding-top:8px}.revs-all{max-width:980px;margin:0 auto}' + h[_e:]
 
 assert 'Gas Fireplace Service &amp; Repair' not in h
 open(out, 'w', encoding='utf-8').write(h)
