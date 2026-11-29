@@ -24,11 +24,12 @@ def html(ps):
 CSS = '''
 .bas{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 26px;max-width:1000px;margin:0 auto 38px}
 .bas-job{margin:0}
+.bas-job:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 13px);justify-self:center}
 .bas-pair{display:grid;gap:6px}
 .bas-ph{position:relative;border-radius:12px;overflow:hidden;background:#0c1528}
 .bas-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ba-tag{position:absolute;top:10px;font:700 .72rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(16,28,51,.7);padding:6px 9px;border-radius:6px;pointer-events:none}
 .ba-tb{left:10px}.ba-ta{right:10px;background:rgba(255,122,28,.9)}
 .bas-job figcaption{margin-top:9px;text-align:center;font:700 1rem/1.3 var(--display);color:var(--navy)}
-@media (max-width:640px){.bas{grid-template-columns:1fr;gap:20px}}
+@media (max-width:640px){.bas{grid-template-columns:1fr;gap:20px}.bas-job:last-child:nth-child(odd){width:auto;justify-self:stretch}}
 '''

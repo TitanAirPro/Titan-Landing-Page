@@ -64,6 +64,9 @@ Last updated: Nov 12, 2026. Ads are approved, launch is close. The goal now is a
 
 - **Before/after photos** (`scripts/baviews.py`, data `scripts/beforeafter.json`): plain side by side, nothing to drag. Main page: chase cover, sweep, flashing, crown. Gas page (Nov 30, above its service cards, "Our Work, Before and After"): gas log set cleaning & repair, gas fireplace cleaning & repair. Each photo keeps its full width (never trimmed); the pair's columns follow the photos' widths.
 
+- **Gas page matches the chimney page** (owner, Nov 30), via `scripts/gaspage.py`, the LAST step for the gas page (the chimney page is made from the shared base `tmp/s3.html` before it): no problems subtitle, no 'Helpful' tip, "Our Work" before/after (wood-to-gas conversion, gas log set, gas fireplace cleaning) + 9 tap-to-call gas services + brands strip, FAQ cut to 7 (gas-smell answer always kept).
+- Chimney page before/after order (owner): chimney sweep, crown rebuild, chase cover replacement, flashing replacement, wood-to-gas conversion.
+
 ## 4. Decisions already made
 
 - **No pellet stoves anywhere** (owner, Nov 30): don't mention them on any page, not even to say we don't do them. The map's service mix shows chimney 54% and gas fireplace 42% only.

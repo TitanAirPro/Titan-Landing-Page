@@ -2,19 +2,27 @@
   "_note": "Before/after pairs. 'pairs' = main (chimney) page 'Our Work'; 'gas_pairs' = gas page. Files in site/variant-src/img/. bw/aw/h = pixel sizes of the before/after photos, so both show in full at the same height (never cropped). A pair with missing files is skipped.",
   "pairs": [
     {
-      "before": "ba-chase-before.jpg",
-      "after": "ba-chase-after.jpg",
-      "label": "Chase cover replacement",
-      "bw": 634,
-      "aw": 667,
-      "h": 816
-    },
-    {
       "before": "ba-sweep-before.jpg",
       "after": "ba-sweep-after.jpg",
       "label": "Chimney sweep",
       "bw": 649,
       "aw": 652,
+      "h": 816
+    },
+    {
+      "before": "ba-crown-before.jpg",
+      "after": "ba-crown-after.jpg",
+      "label": "Crown rebuild",
+      "bw": 651,
+      "aw": 651,
+      "h": 816
+    },
+    {
+      "before": "ba-chase-before.jpg",
+      "after": "ba-chase-after.jpg",
+      "label": "Chase cover replacement",
+      "bw": 634,
+      "aw": 667,
       "h": 816
     },
     {
@@ -26,15 +34,23 @@
       "h": 816
     },
     {
-      "before": "ba-crown-before.jpg",
-      "after": "ba-crown-after.jpg",
-      "label": "Crown rebuild",
-      "bw": 651,
-      "aw": 651,
+      "before": "ba-convert-before.jpg",
+      "after": "ba-convert-after.jpg",
+      "label": "Wood-to-gas conversion",
+      "bw": 659,
+      "aw": 647,
       "h": 816
     }
   ],
   "gas_pairs": [
+    {
+      "before": "ba-convert-before.jpg",
+      "after": "ba-convert-after.jpg",
+      "label": "Wood-to-gas conversion",
+      "bw": 659,
+      "aw": 647,
+      "h": 816
+    },
     {
       "before": "ba-logs-before.jpg",
       "after": "ba-logs-after.jpg",

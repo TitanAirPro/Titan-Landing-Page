@@ -131,7 +131,7 @@ for t0, p0, b0, t1, p1, b1 in CARDS:
 # ---------- crew slideshow: ONLY the owner's own chimney photos (Nov 29) ----------
 # c01..c10 in scripts order; a photo is used only once its file is in site/variant-src/img.
 import os
-IMG = os.path.join(os.path.dirname(os.path.abspath(src)), 'img')
+IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'site', 'variant-src', 'img')
 NEWC = [('c01', 'Two Titan technicians fitting a new chase cover on a chimney'),
         ('c02', 'Titan technician sealing a chimney crown on the roof'),
         ('c03', 'Chimney camera inspection set up at a fireplace'),
