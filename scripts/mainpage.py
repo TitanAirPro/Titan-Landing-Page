@@ -200,22 +200,18 @@ SVC = [('Chimney sweep &amp; cleaning', 'Soot and creosote cleaned out, floor pr
        ('Gas fireplaces too', "Won't light, pilot goes out, or needs service", 'spark')]
 _ba_html = ''
 if _BA:
-    _ba_html = ('<div class="bav"><div class="bav-tabs" role="tablist">'
-        + ''.join('<button type="button" role="tab" class="bav-tab%s" data-i="%d">%s</button>' % (' on' if k == 0 else '', k, p['label']) for k, p in enumerate(_BA))
-        + '</div><div class="bav-stage">'
-        + ''.join('<figure class="bav-pair%s" style="--r:%s" data-i="%d"%s><div class="ba-frame"><img src="img/%s" alt="%s, after" loading="lazy" draggable="false">'
-                  '<div class="ba-before"><img src="img/%s" alt="%s, before" loading="lazy" draggable="false"></div>'
-                  '<span class="ba-tag ba-tb">Before</span><span class="ba-tag ba-ta">After</span>'
-                  '<span class="ba-knob" role="slider" tabindex="0" aria-label="Drag to compare before and after: %s" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6" fill="none" stroke="#1d3157" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></figure>'
-                  % (' is-on' if k == 0 else '', p.get('ratio', '4/3'), k, '' if k == 0 else ' hidden', p['after'], p['label'], p['before'], p['label'], p['label'])
-                  for k, p in enumerate(_BA))
-        + '</div><p class="bav-hint">Drag the handle to compare.</p></div>')
+    _ba_html = ('<div class="bas">' + ''.join(
+        '<figure class="bas-job"><div class="bas-pair" style="--r:%s">'
+        '<div class="bas-ph"><img src="img/%s" alt="%s, before" loading="lazy"><span class="ba-tag ba-tb">Before</span></div>'
+        '<div class="bas-ph"><img src="img/%s" alt="%s, after" loading="lazy"><span class="ba-tag ba-ta">After</span></div>'
+        '</div><figcaption>%s</figcaption></figure>' % (p.get('ratio', '4/3'), p['before'], p['label'], p['after'], p['label'], p['label'])
+        for p in _BA) + '</div>')
 _svc_html = '<div class="svl">' + ('<h3>Services we do</h3>' if _BA else '') + '<div class="svl-grid">' + ''.join(
     '<a class="svl-i" href="tel:+14254934140"><span class="svl-ic"><svg class="ico"><use href="#i-%s"/></svg></span><span><b>%s</b><small>%s</small></span><svg class="ico svl-ph"><use href="#i-phone"/></svg></a>' % (ic, t, d)
     for t, d, ic in SVC) + '</div><p class="svl-more">Don\'t see it? <a href="tel:+14254934140">Call (425) 493-4140</a> and ask.</p></div>'
 i = h.index('<h2>Wood-Burning Chimneys and Fireplaces Are What We Do.</h2>'); a0 = h.rfind('<section', 0, i); b0 = h.index('</section>', i) + len('</section>')
 h = h[:a0] + ('<section class="sec svc2" id="work">\n<div class="wrap">\n<div class="sec-head"><h2>%s</h2><p>%s</p></div>\n%s\n%s\n</div>\n</section>'
-              % ('Our Work' if _BA else 'Services We Do', 'Real jobs from our crew. Drag the line to compare before and after.' if _BA else 'Tap any service to call us about it.', _ba_html, _svc_html)) + h[b0:]
+              % ('Our Work' if _BA else 'Services We Do', 'Real jobs from our crew, before and after.' if _BA else 'Tap any service to call us about it.', _ba_html, _svc_html)) + h[b0:]
 _e = h.rindex('</style>'); h = h[:_e] + """
 .svc2 .sec-head{margin-bottom:22px}
 .ba-frame{position:relative;aspect-ratio:var(--r);border-radius:14px;overflow:hidden;background:#0c1528;--p:50%;box-shadow:0 22px 44px -30px rgba(29,49,87,.55)}
@@ -223,6 +219,13 @@ _e = h.rindex('</style>'); h = h[:_e] + """
 .ba-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
 .ba-frame::after{content:"";position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.4);pointer-events:none}
 .ba-tag{position:absolute;top:10px;font:700 .72rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(16,28,51,.7);padding:6px 9px;border-radius:6px;pointer-events:none}
+.bas{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 26px;max-width:1000px;margin:0 auto 38px}
+.bas-job{margin:0}
+.bas-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bas-ph{position:relative;aspect-ratio:var(--r);border-radius:12px;overflow:hidden;background:#0c1528}
+.bas-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bas-job figcaption{margin-top:9px;text-align:center;font:700 1rem/1.3 var(--display);color:var(--navy)}
+@media (max-width:640px){.bas{grid-template-columns:1fr;gap:20px}}
 .bav{max-width:440px;margin:0 auto 38px}
 .bav-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px}
 .bav-tab{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:9px 14px;font:600 .88rem/1 var(--body);cursor:pointer}
@@ -248,23 +251,6 @@ _e = h.rindex('</style>'); h = h[:_e] + """
 """ + h[_e:]
 if _BA:
     rep('</body>', """<script>
-(function(){
-  var v=document.querySelector('.bav');if(!v)return;
-  [].forEach.call(v.querySelectorAll('.ba-frame'),function(f){
-    var k=f.querySelector('.ba-knob'),drag=false;
-    function set(p){p=Math.max(0,Math.min(100,p));f.style.setProperty('--p',p+'%');k.setAttribute('aria-valuenow',Math.round(p));}
-    function at(x){var r=f.getBoundingClientRect();set((x-r.left)/r.width*100);}
-    f.addEventListener('pointerdown',function(e){drag=true;f.setPointerCapture(e.pointerId);at(e.clientX);});
-    f.addEventListener('pointermove',function(e){if(drag)at(e.clientX);});
-    f.addEventListener('pointerup',function(){drag=false;});f.addEventListener('pointercancel',function(){drag=false;});
-    k.addEventListener('keydown',function(e){var p=parseFloat(f.style.getPropertyValue('--p'))||50;if(e.key==='ArrowLeft'){set(p-5);e.preventDefault();}if(e.key==='ArrowRight'){set(p+5);e.preventDefault();}});
-    set(50);
-  });
-  var tabs=v.querySelectorAll('.bav-tab'),pairs=v.querySelectorAll('.bav-pair');
-  [].forEach.call(tabs,function(t,i){t.addEventListener('click',function(){
-    [].forEach.call(tabs,function(x,j){x.classList.toggle('on',j===i);});
-    [].forEach.call(pairs,function(x,j){x.hidden=j!==i;x.classList.toggle('is-on',j===i);});});});
-})();
 </script>
 </body>""")
 
