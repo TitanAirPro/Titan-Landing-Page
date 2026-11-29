@@ -11,7 +11,7 @@ HOW TO PUT IT LIVE
 2. On the hosting, make that folder (in this example: chimney-fireplace).
 3. Upload index.html, img/ and js/ into it. Do not rename anything.
 4. Open the address on a phone and check: photos show, the map works,
-   the Call buttons dial (425) 307-9165.
+   the Call buttons dial (425) 493-4140.
 5. Check speed at https://pagespeed.web.dev (Mobile).
 
 GOOGLE ADS
@@ -19,7 +19,7 @@ GOOGLE ADS
 - Google tag: open index.html and paste the Google tag (gtag.js) snippet
   where it says  <!-- GOOGLE TAG: paste ... here -->  near the top.
 - Call tracking ("Calls from website"): every phone link on the page is
-  tel:+14253079165 and shows (425) 307-9165, so Google's forwarding-number
+  tel:+14254934140 and shows (425) 493-4140, so Google's forwarding-number
   snippet can swap them all. Count calls of 60 seconds or more.
 - Also set up "Calls from ads" (call assets), counted from 60 seconds.
 - Optional backup conversion "Click to call": create it in Google Ads
@@ -44,7 +44,7 @@ RULES FOR THIS PAGE (from the owner - don't change these)
 - No timing promises in ads or on the page (no "same-day", "today",
   "within X days").
 - Offer: FREE gas fireplace inspection. Button: "Call now to get scheduled".
-- Phone (425) 307-9165. Hours Sun-Fri 7:30 AM - 10:30 PM, closed Saturday.
+- Phone (425) 493-4140. Hours Sun-Fri 7:30 AM - 10:30 PM, closed Saturday.
 - 849 reviews / 4.9 stars and 2,012 jobs are company-wide, all services.
 - Any change to the page goes through the owner first.
 

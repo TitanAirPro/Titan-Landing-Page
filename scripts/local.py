@@ -413,4 +413,9 @@ for _a, _b in (('--display:"Barlow Condensed","Arial Narrow",sans-serif;', '--di
                ('--body:"Barlow","Helvetica Neue",Arial,sans-serif;', '--body:"Public Sans","Helvetica Neue",Arial,sans-serif;')):
     assert h.count(_a) == 1, _a
     h = h.replace(_a, _b)
+# ---------- phone number (owner, Nov 29): (425) 493-4140 everywhere ----------
+_n = h.count('307-9165') + h.count('3079165')
+assert _n >= 40, _n
+h = h.replace('307-9165', '493-4140').replace('3079165', '4934140')
+assert '307-9165' not in h and '3079165' not in h
 open(out, 'w').write(h)

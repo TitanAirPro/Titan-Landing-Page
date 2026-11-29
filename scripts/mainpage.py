@@ -34,8 +34,8 @@ rep('<title>Titan Chimney &amp; Fireplace | Gas Fireplace Service &amp; Repair</
     '<title>Titan Chimney &amp; Fireplace | Chimney Sweep, Inspection &amp; Fireplace Repair</title>')
 rep('og:title" content="Titan Chimney &amp; Fireplace | Gas Fireplace Service &amp; Repair"',
     'og:title" content="Titan Chimney &amp; Fireplace | Chimney Sweep, Inspection &amp; Fireplace Repair"')
-h, k = re.subn(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Chimney sweeping, inspections, and repairs for wood-burning chimneys and fireplaces in the Seattle area. Free visual inspection. Call (425) 307-9165 to get on the schedule.">', h); assert k == 1
-h, k = re.subn(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Chimney sweeping, inspections, and fireplace repair in the Seattle area. Call (425) 307-9165.">', h); assert k == 1
+h, k = re.subn(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Chimney sweeping, inspections, and repairs for wood-burning chimneys and fireplaces in the Seattle area. Free visual inspection. Call (425) 493-4140 to get on the schedule.">', h); assert k == 1
+h, k = re.subn(r'<meta property="og:description" content="[^"]*">', '<meta property="og:description" content="Chimney sweeping, inspections, and fireplace repair in the Seattle area. Call (425) 493-4140.">', h); assert k == 1
 h, k = re.subn(r'"description": "Gas fireplace repair,[^"]*"', '"description": "Chimney sweeping, inspections, and repairs for wood-burning chimneys and fireplaces in the Seattle area. Gas fireplace service too."', h); assert k == 1
 
 # ---------- header + hero ----------

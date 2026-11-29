@@ -65,12 +65,12 @@ aw, label, tap = T.get('conversion_id', '').strip(), T.get('calls_from_website_l
 if aw or label:
     if not re.fullmatch(r'AW-\d{6,12}', aw) or not re.fullmatch(r'[A-Za-z0-9_-]{6,40}', label):
         sys.exit('tracking.json: conversion_id must look like AW-123456789 and the label like AbC-D_efG-h12_34-567')
-    # Google swaps every "(425) 307-9165" and tel:+14253079165 on the page for ad visitors; calls from 60 s count
+    # Google swaps every "(425) 493-4140" and tel:+14254934140 on the page for ad visitors; calls from 60 s count
     tag = ('<!-- Google tag + "Calls from website" -->\n'
            '<script async src="https://www.googletagmanager.com/gtag/js?id=%s"></script>\n'
            '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
            "gtag('js',new Date());gtag('config','%s');"
-           "gtag('config','%s/%s',{'phone_conversion_number':'(425) 307-9165'});</script>") % (aw, aw, aw, label)
+           "gtag('config','%s/%s',{'phone_conversion_number':'(425) 493-4140'});</script>") % (aw, aw, aw, label)
     if tap:
         if not re.fullmatch(r'[A-Za-z0-9_-]{6,40}', tap): sys.exit('tracking.json: click_to_call_label looks wrong')
         # every tap on a call button also counts as a "Click to call" conversion (backup to the 60-second calls)

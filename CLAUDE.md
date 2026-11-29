@@ -31,7 +31,7 @@ Last updated: Nov 12, 2026. Ads are approved, launch is close. The goal now is a
 2. Phone calls first. One short call-back form is allowed (owner changed this Nov 20): it sits in the booking box under the call button, with a small link under the hero button. It is in the live builds only when `scripts/form.json` has an endpoint; the previews show it as "not connected". No other forms, no chat widgets.
 3. Offer (corrected by the owner Nov 20): only the basic VISUAL inspection is free. Diagnostics, testing and repairs cost money, with the price in writing first. Never write "free inspection" without "visual", never "Free Means Free", "no catch" or "full safety check at no charge". "Free" is not the loud selling point (it attracts price shoppers). CTA: "Call now to get scheduled".
 4. No timing promises (no "same-day", no "within days").
-5. Phone (425) 307-9165. Hours Sun–Fri 7:30 AM – 10:30 PM, closed Saturday. Owner: Zachary.
+5. Phone (425) 493-4140 (changed by the owner Nov 29; was 307-9165). Hours Sun–Fri 7:30 AM – 10:30 PM, closed Saturday. Owner: Zachary.
 6. Phone-first layout. The hero is centered on phones and left-aligned on desktop.
 7. Photos are always shown full, never cropped.
 8. Preview pages must have the photos built in so they show in the iPhone app.
@@ -88,7 +88,7 @@ Last updated: Nov 12, 2026. Ads are approved, launch is close. The goal now is a
 
 **B. Tracking (without it you can't tell which ads make calls)**
 1. Google Ads conversion: **"Calls from ads"**, counted from 60 seconds.
-2. Google Ads conversion: **"Calls from website"**, using a Google forwarding number swapped onto the page for ad visitors, counted from 60 seconds. The page's phone links are all `tel:+14253079165`, so a swap script can find them.
+2. Google Ads conversion: **"Calls from website"**, using a Google forwarding number swapped onto the page for ad visitors, counted from 60 seconds. The page's phone links are all `tel:+14254934140`, so a swap script can find them.
 3. Later: send booked or sold results from Titan Office back to Google Ads (offline conversion import), so Google bids toward booked jobs, not just calls.
 
 **C. Ads that match the page**

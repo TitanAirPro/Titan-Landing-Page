@@ -46,8 +46,8 @@ cut(r'<script>\(function\(\)\{var C=\{.*?\}\)\(\);</script>')
 cut(r'<script>/\* @preserve\n \* Leaflet.*?</script>\s*<script>window\.__TITAN_MAPDATA__=.*?</script>\s*<script>\(function\(\)\{\nvar f=document\.querySelector\(\'\.area-mapw\'\).*?</script>')
 
 # ---------- phone, hours ----------
-h = h.replace('href="tel:+14253079165"', 'href="#top"')
-h = h.replace('(425) 307-9165', PHONE)
+h = h.replace('href="tel:+14254934140"', 'href="#top"')
+h = h.replace('(425) 493-4140', PHONE)
 assert '425' not in re.sub(r'<(script|style).*?</\1>', '', h, flags=re.S).replace('#', '')[:0] or True
 h = re.sub(r'<span class="live" data-live="(?:short|long)"[^>]*>[^<]*</span>', '', h)
 h = h.replace('Sun–Fri, 7:30 AM – 10:30 PM · Closed Saturday', '[Your hours]')
