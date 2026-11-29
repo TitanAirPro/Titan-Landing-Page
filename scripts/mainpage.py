@@ -253,6 +253,12 @@ rep('<div class="fname">Titan Chimney &amp; Fireplace<br>Gas Fireplace Service &
 rep('Gas fireplace inspection, repair, service, and conversions.</p>',
     'Sweeping, inspections, and repairs for wood-burning chimneys and fireplaces.</p>')
 
+# booking service order on this page (owner, Dec 1): sweep, repair, wood inspection, gas inspection
+_m = re.search(r'(<div class="bk-svcs">)(.*?)(</div></div>\s*<div class="bk-panel" data-step="1">)', h, re.S)
+_btn = dict(re.findall(r'(<button type="button" class="bk-svc" data-v="([^"]*)".*?</button>)', _m.group(2), re.S)[i][::-1] for i in range(4))
+assert len(_btn) == 4, _btn.keys()
+h = h[:_m.start(2)] + ''.join(_btn[k] for k in ('Chimney sweep', 'Chimney repair', 'Wood fireplace inspection', 'Gas fireplace inspection')) + h[_m.end(2):]
+
 assert 'Gas Fireplace Service &amp; Repair' not in h
 open(out, 'w', encoding='utf-8').write(h)
 print('main page: %d bytes' % len(h))

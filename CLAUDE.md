@@ -67,6 +67,8 @@ Last updated: Nov 12, 2026. Ads are approved, launch is close. The goal now is a
 - **Gas page matches the chimney page** (owner, Nov 30), via `scripts/gaspage.py`, the LAST step for the gas page (the chimney page is made from the shared base `tmp/s3.html` before it): no problems subtitle, no 'Helpful' tip, "Our Work" before/after (wood-to-gas conversion, gas log set, gas fireplace cleaning) + 9 tap-to-call gas services + brands strip, FAQ cut to 7 (gas-smell answer always kept).
 - Chimney page before/after order (owner): chimney sweep, crown rebuild, chase cover replacement, flashing replacement, wood-to-gas conversion.
 
+- Dec 1: reviewer photo + name stacked and centered at a fixed spot at the bottom of every review card (no movement between reviews). Video capped so it fits one phone screen with the header and sticky bar. Chimney page booking order: chimney sweep, chimney repair, wood fireplace inspection, gas fireplace inspection (gas page keeps gas first).
+
 ## 4. Decisions already made
 
 - **No pellet stoves anywhere** (owner, Nov 30): don't mention them on any page, not even to say we don't do them. The map's service mix shows chimney 54% and gas fireplace 42% only.

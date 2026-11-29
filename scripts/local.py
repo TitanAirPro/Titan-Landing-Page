@@ -298,6 +298,7 @@ rep('<section class="sec cream" id="call">', _rev + '<section class="sec cream" 
 rep('\n/* footer */', """
 /* review slideshow: one card at a time, fixed height (the tallest card), no jumping */
 /* premium look (owner, Nov 30): dark band, big score, large quote */
+.vframe{width:min(100%,340px,calc((100svh - 230px) * 9 / 16))}
 .revsec{background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(255,122,28,.16),rgba(255,122,28,0) 70%),linear-gradient(180deg,#14223f 0%,#1d3157 100%);color:#dfe5f0;padding-top:64px!important;padding-bottom:64px}
 .revsec .sec-head h2{color:#fff}
 .rv-score{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:6px 0 0;color:#c9d2e3;font:500 1rem/1 var(--body)}
@@ -307,7 +308,11 @@ rep('\n/* footer */', """
 .revsec .rcard::before{content:"";position:absolute;top:-22px;left:50%;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M10 7H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v1a2 2 0 0 1-2 2H5v2h1a4 4 0 0 0 4-4V7zm10 0h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v1a2 2 0 0 1-2 2h-1v2h1a4 4 0 0 0 4-4V7z'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 8px 18px -6px rgba(255,122,28,.7)}
 .revsec .rcard .stars{color:#f5a623;font-size:1.25rem;letter-spacing:.14em}
 .revsec .rcard blockquote{font:600 1.22rem/1.5 var(--display);color:var(--navy)}
-.revsec .who{justify-content:center;border-top:0;padding-top:4px;text-align:left}
+.revsec .who{flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;border-top:0;padding-top:4px;text-align:center;min-height:118px}
+.revsec .who>div{display:grid;gap:3px}
+.revsec .rcard{grid-template-rows:auto 1fr auto}
+.revsec .rcard blockquote{display:flex;align-items:center;justify-content:center}
+.revsec .rsl-slide{transition:opacity .6s ease,visibility .6s}
 .revsec .av-img{width:56px;height:56px;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(255,122,28,.55)}
 .revsec .who b{font-size:1rem}.revsec .who small{font-size:.82rem}
 .revsec .rsl-arr{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;box-shadow:none}
