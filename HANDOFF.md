@@ -126,6 +126,7 @@ Last updated: Nov 12, 2026. Ads are approved, launch is close. The goal now is a
 1. Production build + tracking (sections 6A and 6B): needed before spend.
 2. Promise block + license number + "all services" label (6D).
 3. ~~The main chimney & fireplace page~~ BUILT Nov 15 (`scripts/mainpage.py`). Free chimney inspection confirmed Nov 20. Still needs: chimney reviews, chimney photos.
+3b. ON HOLD (owner said wait, Nov 29): a 4-step "process" section for chimney builds and repairs, like `research/refs/process-section-reference.png` (dark panel, 4 icons on a connecting line: inspection, planning, repair, final check). Main page only. Build only when the owner says go; use Titan's own words, no copied text.
 4. Ad copy check against the pages (message match), plus a phone booking script for whoever answers the calls.
 5. After 2 weeks of data: cut keywords with no booked calls and test a second hero headline.
 
