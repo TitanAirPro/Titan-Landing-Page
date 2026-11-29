@@ -71,6 +71,8 @@ Last updated: Nov 12, 2026. Ads are approved, launch is close. The goal now is a
 
 - Dec 1: the owner section ("My Name Is on Every Job") and the Where We Work job map section are REMOVED from both Titan pages (owner: corny, unnecessary), via `scripts/dropsections.py`. The map scripts are gone too; the live builds no longer have js/map.js. The 60-city list went with the map section (the footer still names the service area).
 
+- Dec 1 hero (`scripts/heroslim.py`, both pages): one-line kicker ("Seattle-Area Chimney Service" / "Seattle-Area Gas Fireplace Repair"; ad visitors "Chimney Service in <city>"), short gold line ("Swept, Inspected, and Fixed. No Surprise Bill." / "Get It Working Again. No Surprise Bill."), one offer line "Free visual inspection. Written price first.", button shows just "(425) 493-4140" on one line, note line "Open now · A real person answers". Goal: call button fully visible on the first phone screen.
+
 ## 4. Decisions already made
 
 - **No pellet stoves anywhere** (owner, Nov 30): don't mention them on any page, not even to say we don't do them. The map's service mix shows chimney 54% and gas fireplace 42% only.

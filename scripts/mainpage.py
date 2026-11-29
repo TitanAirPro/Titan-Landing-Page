@@ -261,6 +261,10 @@ h = h[:_m.start(2)] + ''.join(_btn[k] for k in ('Chimney sweep', 'Chimney repair
 
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); import dropsections
 h = dropsections.drop(h)  # owner + map sections removed (owner, Dec 1)
+import heroslim
+_e = h.rindex('</style>'); h = h[:_e] + '@media (max-width:640px){html[data-font] .hero .h1a{font-size:clamp(1.9rem,9.4vw,2.6rem)}}' + h[_e:]  # 'Chimney Problems?' on one line
+h = heroslim.slim(h, 'Seattle-Area Chimney &amp; Fireplace Service', 'Seattle-Area Chimney Service', 'Chimney & Fireplace Service in ', 'Chimney Service in ',
+                  'Swept, Inspected, and Fixed. No Surprise Bill.', 'Free visual inspection. Written price first.')
 assert 'Gas Fireplace Service &amp; Repair' not in h
 open(out, 'w', encoding='utf-8').write(h)
 print('main page: %d bytes' % len(h))

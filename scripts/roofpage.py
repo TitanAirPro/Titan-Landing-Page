@@ -53,7 +53,7 @@ h = re.sub(r'<span class="live" data-live="(?:short|long)"[^>]*>[^<]*</span>', '
 h = h.replace('Sun–Fri, 7:30 AM – 10:30 PM · Closed Saturday', '[Your hours]')
 h = h.replace('Sun–Fri, 7:30 AM – 10:30 PM', '[Your hours]')
 h = h.replace('Sun–Fri 7:30 AM – 10:30 PM<br>Closed Saturday', '[Your hours]')
-rep('<p class="cta-note"><span>Free visual inspection</span>', '<p class="cta-note"><span>Free roof inspection</span>')
+rep('<p class="cta-note">', '<p class="cta-note"><span>Free roof inspection</span>')
 
 # Titan's license number must not appear on another company's page
 h = h.replace('Lic. TITANAD757LQ', '[License #]').replace(' (WA License TITANAD757LQ)', '').replace(' · WA Contractor License TITANAD757LQ', '')
@@ -81,7 +81,7 @@ assert 'tech-fireplace' not in h
 rep('</style>', '@media (max-width:640px){html .hero .wrap{padding-top:34px}}\n</style>', h.count('</style>'))
 # flame icon on the 'Helpful' tip -> magnifier
 # (the main page no longer has this tip; the roofing draft adds its own below)
-rep('<p class="kicker">Seattle-Area Chimney &amp; Fireplace Service</p>', '<p class="kicker">Washington State Roof Replacement &amp; Repair</p>')
+sub(r'<p class="kicker">[^<]*</p>', '<p class="kicker">Washington State Roof Replacement &amp; Repair</p>')
 sub(r'<span class="h1a">.*?</span> <span class="h1b">.*?</span>', '<span class="h1a">Roof Leaking or Worn Out?</span> <span class="h1b">Get It Repaired or Replaced Without a Surprise Bill.</span>')
 sub(r'<p class="lede">.*?</p>', '<p class="lede">One call books your <b>free roof inspection</b>. We show you what we find and give you a written price before any work starts. No pressure.</p>')
 

@@ -76,5 +76,12 @@ assert 'I smell gas. What should I do?' in h
 
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); import dropsections
 h = dropsections.drop(h)  # owner + map sections removed (owner, Dec 1)
+import heroslim
+h = heroslim.slim(h, 'Seattle-Area Gas Fireplace Repair', 'Seattle-Area Gas Fireplace Repair', 'Gas Fireplace Repair in ', 'Gas Fireplace Repair in ',
+                  'Get It Working Again. No Surprise Bill.', 'Free visual inspection. Written price first.')
+# the preview-only ad-version switcher rewrites the hero on load: keep its default ("repair") in step
+for _a, _b in (('b:"Get It Working Again Without a Surprise Bill.",l:"One call books your visit. We look it over for free, and you get a written price before any testing or repair. No pressure."',
+                'b:"Get It Working Again. No Surprise Bill.",l:"Free visual inspection. Written price first."'),):
+    if _a in h: h = h.replace(_a, _b)
 open(out, 'w', encoding='utf-8').write(h)
 print('gas page: %d bytes' % len(h))
