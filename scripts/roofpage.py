@@ -127,7 +127,7 @@ cut(r'<figure class="area-mapw">.*?</figure>\s*')
 cut(r'<details class="cities">.*?</details>\s*')
 i = h.index('<div class="wrap owner">'); a = h.rfind('<section', 0, i); b = h.index('</section>', i) + len('</section>')
 h = h[:a] + h[b:]
-cut(r'<figure class="photo"><img src="img/sign\.jpg"[^>]*></figure>\s*')
+cut(r'<div class="signwrap"><figure class="photo sign-photo"><img src="img/sign\.jpg"[^>]*></figure></div>\s*')
 assert 'img/' not in h, re.findall(r'img/[a-z0-9-]+\.[a-z0-9]+', h)[:5]
 
 # ---------- band ----------

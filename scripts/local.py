@@ -363,6 +363,21 @@ for _a, _b, _n in (
     h = h.replace(_a, _b)
 h, _k = _re2.subn(r'<details><summary>What\'s the catch\?</summary>.*?</details>\s*', '', h, flags=_re2.S); assert _k == 1
 
+# ---------- sign photo moves up: right under the trust strip (owner, Nov 29) ----------
+_m = _re2.search(r'<figure class="photo"><img src="img/sign\.jpg"[^>]*></figure>\s*', h)
+assert _m and h.count('img/sign.jpg') == 1
+_sign = _m.group(0).strip()
+h = h[:_m.start()] + h[_m.end():]
+_i = h.index('<section class="sec" id="problems">')
+h = h[:_i] + '<div class="signwrap">' + _sign.replace('<figure class="photo">', '<figure class="photo sign-photo">') + '</div>\n' + h[_i:]
+rep('\n/* footer */', """
+/* sign photo under the trust strip; last section is text only */
+.signwrap{max-width:760px;margin:0 auto;padding:34px 16px 0}
+.sign-photo img{box-shadow:0 22px 44px -26px rgba(16,28,51,.55)}
+.final .final-grid{grid-template-columns:1fr;max-width:640px;margin-inline:auto}
+@media (max-width:640px){.signwrap{padding-top:26px}}
+""" + '\n/* footer */')
+
 # ---------- one font pair only: Zilla Slab headlines + Public Sans body (owner's pick, Nov 12) ----------
 import re as _re
 h, _k = _re.subn(r' <label style="margin-left:10px">Font: <select onchange="document.documentElement.dataset.font=this.value">.*?</select></label>', '', h, flags=_re.S)
