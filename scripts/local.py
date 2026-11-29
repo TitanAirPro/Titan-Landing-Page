@@ -378,6 +378,22 @@ rep('\n/* footer */', """
 @media (max-width:640px){.signwrap{padding-top:26px}}
 """ + '\n/* footer */')
 
+# ---------- photos: no right-click save, no drag, no long-press save (owner, Nov 29) ----------
+# Stops casual copying only; screenshots can't be blocked by any website.
+rep('\n/* footer */', """
+/* photos can't be dragged, selected or long-press saved */
+img,video,.slide{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+""" + '\n/* footer */')
+rep('</body>', """<script>
+(function(){
+  function onPhoto(e){var t=e.target;return t&&(t.tagName==='IMG'||t.tagName==='VIDEO'||(t.closest&&t.closest('.slide,.photo,.vframe')));}
+  document.addEventListener('contextmenu',function(e){if(onPhoto(e))e.preventDefault();});
+  document.addEventListener('dragstart',function(e){if(onPhoto(e))e.preventDefault();});
+  [].forEach.call(document.querySelectorAll('img'),function(i){i.setAttribute('draggable','false');});
+})();
+</script>
+</body>""")
+
 # ---------- one font pair only: Zilla Slab headlines + Public Sans body (owner's pick, Nov 12) ----------
 import re as _re
 h, _k = _re.subn(r' <label style="margin-left:10px">Font: <select onchange="document.documentElement.dataset.font=this.value">.*?</select></label>', '', h, flags=_re.S)
