@@ -140,6 +140,16 @@ by = {key(f): f.replace('class="slide is-on"', 'class="slide"') for f in figs}
 new = [by[k] for k in order]
 new[0] = new[0].replace('class="slide"', 'class="slide is-on"')
 h = h[:a] + '\n'.join(new) + h[b:]
+# owner's chimney photos (Nov 29) go first
+NEWC = [('c01', 1200, 1200, 'Two Titan technicians fitting a new chase cover on a chimney'),
+        ('c02', 1200, 1200, 'Titan technician sealing a chimney crown on the roof'),
+        ('c03', 1200, 670, 'Chimney camera inspection set up at a fireplace'),
+        ('c04', 1200, 670, 'Titan technician installing a new chimney cap'),
+        ('c05', 1200, 670, 'Titan technician inspecting a wood fireplace with floor protection down')]
+first = h.index('<figure class="slide is-on">')
+h = h.replace('<figure class="slide is-on">', '<figure class="slide">', 1)
+add = '\n'.join('<figure class="slide%s"><img src="img/%s.jpg" alt="%s" width="%d" height="%d"></figure>' % (' is-on' if i == 0 else '', n, alt, w, ht) for i, (n, w, ht, alt) in enumerate(NEWC))
+h = h[:first] + add + '\n' + h[first:]
 
 rep('</svg>Gas fireplace specialists</li>', '</svg>Chimney and wood fireplace specialists</li>')
 
