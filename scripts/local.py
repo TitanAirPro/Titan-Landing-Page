@@ -290,13 +290,31 @@ for _p in (r'<div class="spot"><div class="rcard">.*?</small></div></div></div><
     h, _k = _re2.subn(_p, '', h, count=1, flags=_re2.S); assert _k == 1, _p[:40]
 assert '<div class="rcard">' not in h
 _rev = ('<section class="sec revsec" id="reviews">\n<div class="wrap">\n<div class="sec-head">\n<h2>What Our Customers Say</h2>\n'
-        '<p>4.9 stars from 849 reviews.</p>\n</div>\n<div class="rsl" aria-roledescription="carousel" aria-label="Customer reviews">\n'
+        '<p class="rv-score"><b>4.9</b><span class="rv-stars" aria-hidden="true">★★★★★</span><span>from 849 reviews</span></p>\n</div>\n<div class="rsl" aria-roledescription="carousel" aria-label="Customer reviews">\n'
         '<button type="button" class="rsl-arr rsl-prev" aria-label="Previous review">&#8249;</button>\n<div class="rsl-track">'
         + ''.join('<div class="rsl-slide%s" role="group" aria-label="Review %d of 4">%s</div>' % (' is-on' if n == 0 else '', n + 1, c) for n, c in enumerate(_cards))
         + '</div>\n<button type="button" class="rsl-arr rsl-next" aria-label="Next review">&#8250;</button>\n<div class="rsl-dots"></div>\n</div>\n</div>\n</section>\n')
 rep('<section class="sec cream" id="call">', _rev + '<section class="sec cream" id="call">')
 rep('\n/* footer */', """
 /* review slideshow: one card at a time, fixed height (the tallest card), no jumping */
+/* premium look (owner, Nov 30): dark band, big score, large quote */
+.revsec{background:radial-gradient(ellipse 60% 70% at 50% 0%,rgba(255,122,28,.16),rgba(255,122,28,0) 70%),linear-gradient(180deg,#14223f 0%,#1d3157 100%);color:#dfe5f0;padding-top:64px!important;padding-bottom:64px}
+.revsec .sec-head h2{color:#fff}
+.rv-score{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:6px 0 0;color:#c9d2e3;font:500 1rem/1 var(--body)}
+.rv-score b{font:700 2.6rem/1 var(--display);color:#fff}
+.rv-stars{color:#ffc24b;font-size:1.35rem;letter-spacing:.08em}
+.revsec .rcard{position:relative;background:#fff;border:0;border-radius:20px;padding:40px 40px 30px;box-shadow:0 30px 60px -30px rgba(0,0,0,.55);text-align:center;gap:18px}
+.revsec .rcard::before{content:"";position:absolute;top:-22px;left:50%;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M10 7H6a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v1a2 2 0 0 1-2 2H5v2h1a4 4 0 0 0 4-4V7zm10 0h-4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h2v1a2 2 0 0 1-2 2h-1v2h1a4 4 0 0 0 4-4V7z'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 8px 18px -6px rgba(255,122,28,.7)}
+.revsec .rcard .stars{color:#f5a623;font-size:1.25rem;letter-spacing:.14em}
+.revsec .rcard blockquote{font:600 1.22rem/1.5 var(--display);color:var(--navy)}
+.revsec .who{justify-content:center;border-top:0;padding-top:4px;text-align:left}
+.revsec .av-img{width:56px;height:56px;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(255,122,28,.55)}
+.revsec .who b{font-size:1rem}.revsec .who small{font-size:.82rem}
+.revsec .rsl-arr{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff;box-shadow:none}
+.revsec .rsl-arr:hover{background:rgba(255,255,255,.2)}
+.revsec .rsl-dots button{background:rgba(255,255,255,.3)}.revsec .rsl-dots button.on{background:var(--orange)}
+.revsec .rsl{padding-top:22px}.revsec .rsl-arr{top:calc(50% - 10px)}
+@media (max-width:640px){.revsec .rcard{padding:34px 20px 24px}.revsec .rcard blockquote{font-size:1.05rem}.rv-score b{font-size:2.2rem}}
 .revsec{padding-top:8px}
 .rsl{position:relative;max-width:720px;margin:0 auto;padding:0 56px}
 .rsl-track{display:grid}
