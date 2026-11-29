@@ -191,19 +191,6 @@ rep('<div class="fname">Titan Chimney &amp; Fireplace<br>Gas Fireplace Service &
 rep('Gas fireplace inspection, repair, service, and conversions.</p>',
     'Sweeping, inspections, and repairs for wood-burning chimneys and fireplaces.</p>')
 
-# ---------- all reviews together, between the problem cards and the steps (owner, Nov 30) ----------
-cards = re.findall(r'<div class="rcard">.*?</small></div></div></div>', h, flags=re.S)
-assert len(cards) == 4, len(cards)
-cut(r'<div class="spot"><div class="rcard">.*?</small></div></div></div></div>\s*')
-cut(r'<div class="spot spot-dark"><div class="rcard">.*?</small></div></div></div></div>\s*')
-cut(r'<div class="revs revs-tight">.*?</small></div></div></div></div>\s*')
-assert '<div class="rcard">' not in h
-REVSEC = ('<section class="sec revsec" id="reviews">\n<div class="wrap">\n<div class="sec-head">\n'
-          '<h2>What Our Customers Say</h2>\n<p>4.9 stars from 849 reviews.</p>\n</div>\n'
-          '<div class="revs revs-all">' + ''.join(cards) + '</div>\n</div>\n</section>\n')
-rep('<section class="sec cream" id="call">', REVSEC + '<section class="sec cream" id="call">')
-_e = h.rindex('</style>'); h = h[:_e] + '.revsec{padding-top:8px}.revs-all{max-width:980px;margin:0 auto}' + h[_e:]
-
 assert 'Gas Fireplace Service &amp; Repair' not in h
 open(out, 'w', encoding='utf-8').write(h)
 print('main page: %d bytes' % len(h))

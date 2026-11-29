@@ -12,7 +12,7 @@ Last updated: Nov 12, 2026. Ads are approved, launch is close. The goal now is a
   - Chimney repairs the owner listed Nov 20 (shown in the repair card and a 'Chimney repairs we do' strip): crown, flashing, brickwork, tuckpointing, waterproofing, damper installation, cap replacement, chase covers, storm collars, pipe replacement, new installations, and more.
   - Nov 20: headline is "Chimney Problems? Get It Swept, Inspected, and Fixed Without a Surprise Bill." The steps section says "Here's Exactly What Happens When You Call." (owner: don't shout 'free' on this page; it attracts price shoppers).
   - Crew slideshow (Nov 29): ONLY the owner's own chimney photos c01..c10 (`site/variant-src/img/c*.jpg`, alt texts in `scripts/mainpage.py`); the old gas photos are off this page. c06..c10 are listed and appear automatically once their files are added (c10 = roofing crew around a chimney, owner said include it). Fixed 4:3 frame for every photo (owner, Nov 30: a frame that changes size looked sloppy); photos show in full, leftover space is a soft blur of the same photo.
-  - Nov 30: all 4 reviews sit together in one 'What Our Customers Say' section between the problem cards and the steps. Problems subtitle and the 'Helpful, not required' tip are removed (owner: not needed).
+  - Nov 30: problems subtitle and 'Helpful' tip removed. Problems subtitle and the 'Helpful, not required' tip are removed (owner: not needed).
   - CONFIRMED by the owner Nov 20: the inspection is free for chimneys and wood fireplaces too. Reviews and photos on it are still the gas page's.
 - **Roofing page DRAFT (a separate roofing company in Washington), built Nov 15:** https://claude.ai/artifact/Vtkv9jxP92K7hMBU4SRFJv
   - made by `scripts/roofpage.py` from the main page; output `site/roofing-built/index.html` (no live build yet)
@@ -30,7 +30,7 @@ Last updated: Nov 12, 2026. Ads are approved, launch is close. The goal now is a
 ## 2. Standing rules (from you, never break)
 
 1. Treat the current version as exact. Change only what you ask for, keep everything else identical, and update the same preview link.
-2. Phone calls first. One short call-back form is allowed (owner changed this Nov 20): it sits in the booking box under the call button, with a small link under the hero button. It is in the live builds only when `scripts/form.json` has an endpoint; the previews show it as "not connected". No other forms, no chat widgets.
+2. Phone calls first. One short online booking request form is allowed (owner changed this Nov 20; made a booking request Nov 30: name, phone, service [gas fireplace inspection / wood fireplace inspection / chimney sweep / chimney repair], optional preferred day and time, optional note; we call to confirm): it sits in the booking box under the call button, with a small link under the hero button. It is in the live builds only when `scripts/form.json` has an endpoint; the previews show it as "not connected". No other forms, no chat widgets.
 3. Offer (corrected by the owner Nov 20): only the basic VISUAL inspection is free. Diagnostics, testing and repairs cost money, with the price in writing first. Never write "free inspection" without "visual", never "Free Means Free", "no catch" or "full safety check at no charge". "Free" is not the loud selling point (it attracts price shoppers). CTA: "Call now to get scheduled".
 4. No timing promises (no "same-day", no "within days").
 5. Phone (425) 493-4140 (changed by the owner Nov 29; was 307-9165). Hours Sun–Fri 7:30 AM – 10:30 PM, closed Saturday. Owner: Zachary.
@@ -56,6 +56,10 @@ Last updated: Nov 12, 2026. Ads are approved, launch is close. The goal now is a
   - known city (Nov 15): the map glides from the region to the visitor's city (centered, dark name tag), title "Our Jobs in and Around <city>" with the job count in that view; reduced-motion visitors get the zoomed view at once
   - the numbers are your 2,012 spread by the locations of 341 jobs in the older data copy (the note under the map saying so was removed Nov 12 at the owner's request)
 - **Type:** Zilla Slab headlines with Public Sans body, the only fonts (owner picked them Nov 12; the font switcher and other fonts were removed). The preview bar keeps only the ad-version switcher, for testing.
+
+## 3b. Both Titan pages, Nov 30
+- **Reviews:** one slideshow ("What Our Customers Say"), right after the problem cards, one card at a time with a fixed height, arrows, dots, swipe, auto-advance every 6 s. Reviews appear nowhere else (Jessica's short quote in the hero stays).
+- **Online booking** (`scripts/booking.py`): its own "Book Online" section after the steps. Service (gas fireplace inspection / wood fireplace inspection / chimney sweep / chimney repair) -> day (next 4 weeks from tomorrow, no Saturdays) and preferred time window -> name, phone, optional email, address, city, ZIP, optional note -> summary -> "Request Appointment". A request only: we call to confirm. No prices. Links: "Prefer to book online? Pick a time" under the hero button and in the booking box. Live builds include it only when `scripts/form.json` has an endpoint.
 
 ## 4. Decisions already made
 

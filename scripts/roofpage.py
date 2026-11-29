@@ -59,8 +59,8 @@ rep('<p class="cta-note"><span>Free visual inspection</span>', '<p class="cta-no
 h = h.replace('Lic. TITANAD757LQ', '[License #]').replace(' (WA License TITANAD757LQ)', '').replace(' · WA Contractor License TITANAD757LQ', '')
 assert 'TITANAD' not in h
 
-cut(r'\s*<form class="cb" id="callback".*?</form>')
-cut(r'\s*<a class="cb-link" href="#callback">.*?</a>')
+cut(r'<section class="sec book" id="book">.*?</section>\s*')
+cut(r'\s*<a class="cb-link[^"]*" href="#book">.*?</a>', 2)
 
 # ---------- draft bar ----------
 rep('<header class="top">', '<div class="pv">DRAFT roofing page. Anything in [brackets] needs your real info. No reviews, numbers or photos are shown until you send real ones.</div>\n<header class="top">')

@@ -266,57 +266,64 @@ for _a, _b, _n in (
 ):
     assert h.count(_a) == _n, (_a, h.count(_a))
     h = h.replace(_a, _b)
-# ---------- call-back form (owner asked Nov 20; calls stay first, the form is the second way in) ----------
-FORM = ('<form class="cb" id="callback" data-endpoint="" novalidate>'
-        '<h4>Can\'t call right now?</h4><p>Leave your number and we\'ll call you back.</p>'
-        '<label>Name<input name="name" autocomplete="name" required></label>'
-        '<label>Phone<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>'
-        '<label>What\'s going on? <i>(optional)</i><textarea name="message" rows="2"></textarea></label>'
-        '<input class="cb-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">'
-        '<button class="btn cb-btn" type="submit">Request a Call Back</button>'
-        '<p class="cb-note" role="status" hidden></p></form>')
+import re as _re2
+# ---------- online booking (owner, Nov 20 -> Nov 30): its own step-by-step section; calls stay first ----------
+import booking
 _t = "<b>Helpful, not required:</b> the brand name. It's usually on a sticker behind the lower grille.</span></div>"
-rep(_t, _t + '\n        ' + FORM)
+rep(_t, _t + '\n        <a class="cb-link bk-link" href="#book">Prefer to book online? Pick a time</a>')
 _c = '<span>Free inspection</span><span>A real person answers</span></p>'
-rep(_c, _c + '\n          <a class="cb-link" href="#callback">Can\'t call now? Request a call back</a>')
+rep(_c, _c + '\n          <a class="cb-link" href="#book">Prefer to book online? Pick a time</a>')
+rep('<section class="sec vid" id="video">', booking.html() + '<section class="sec vid" id="video">')
 rep('\n/* footer */', """
-/* call-back form */
-.cb{width:100%;display:grid;gap:10px;text-align:left;margin-top:4px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);scroll-margin-top:90px}
-.cb h4{margin:0;color:#fff;font:700 1.15rem/1.2 var(--display);text-align:center}
-.cb>p{margin:0 0 2px;text-align:center;font-size:.9rem;color:#c9d2e3}
-.cb label{display:grid;gap:5px;font:600 .82rem/1.2 var(--body);color:#dfe5f0}
-.cb label i{font-style:normal;font-weight:400;color:#a9b4ca}
-.cb input,.cb textarea{font:400 1rem/1.3 var(--body);color:#1d3157;background:#fff;border:1px solid #c7cedb;border-radius:9px;padding:11px 12px;width:100%;box-sizing:border-box}
-.cb input:focus,.cb textarea:focus{outline:2px solid var(--orange);outline-offset:1px}
-.cb textarea{resize:vertical}
-.cb .cb-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.cb-btn{width:100%;justify-content:center;background:#fff;color:var(--navy);border:0;border-radius:10px;padding:13px 16px;font:700 1rem/1 var(--body);cursor:pointer}
-.cb-btn[disabled]{opacity:.6;cursor:default}
-.cb-note{margin:0;text-align:center;font:600 .9rem/1.4 var(--body);color:#8ff0bb}
-.cb-note.err{color:#ffc9b8}
-.cb.done>*:not(.cb-note){display:none}
 .cb-link{display:inline-block;margin-top:2px;font:600 .84rem/1.3 var(--body);color:#dfe5f0;text-decoration:underline;text-underline-offset:3px}
+.plan-call .bk-link{justify-self:center}
 @media (max-width:640px){.cb-link{align-self:center;text-align:center}}
+""" + booking.CSS + '\n/* footer */')
+rep('</body>', booking.JS + '</body>')
+
+# ---------- reviews: one slideshow right after the problem cards (owner, Nov 30) ----------
+_cards = _re2.findall(r'<div class="rcard">.*?</small></div></div></div>', h, flags=_re2.S)
+assert len(_cards) == 4, len(_cards)
+for _p in (r'<div class="spot"><div class="rcard">.*?</small></div></div></div></div>\s*',
+           r'<div class="spot spot-dark"><div class="rcard">.*?</small></div></div></div></div>\s*',
+           r'<div class="revs revs-tight">.*?</small></div></div></div></div>\s*'):
+    h, _k = _re2.subn(_p, '', h, count=1, flags=_re2.S); assert _k == 1, _p[:40]
+assert '<div class="rcard">' not in h
+_rev = ('<section class="sec revsec" id="reviews">\n<div class="wrap">\n<div class="sec-head">\n<h2>What Our Customers Say</h2>\n'
+        '<p>4.9 stars from 849 reviews.</p>\n</div>\n<div class="rsl" aria-roledescription="carousel" aria-label="Customer reviews">\n'
+        '<button type="button" class="rsl-arr rsl-prev" aria-label="Previous review">&#8249;</button>\n<div class="rsl-track">'
+        + ''.join('<div class="rsl-slide%s" role="group" aria-label="Review %d of 4">%s</div>' % (' is-on' if n == 0 else '', n + 1, c) for n, c in enumerate(_cards))
+        + '</div>\n<button type="button" class="rsl-arr rsl-next" aria-label="Next review">&#8250;</button>\n<div class="rsl-dots"></div>\n</div>\n</div>\n</section>\n')
+rep('<section class="sec cream" id="call">', _rev + '<section class="sec cream" id="call">')
+rep('\n/* footer */', """
+/* review slideshow: one card at a time, fixed height (the tallest card), no jumping */
+.revsec{padding-top:8px}
+.rsl{position:relative;max-width:720px;margin:0 auto;padding:0 56px}
+.rsl-track{display:grid}
+.rsl-slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.rsl-slide.is-on{opacity:1;visibility:visible}
+.rsl-slide .rcard{height:100%;box-sizing:border-box}
+.rsl-arr{position:absolute;top:calc(50% - 30px);width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font:700 1.5rem/1 var(--body);cursor:pointer;box-shadow:0 6px 16px -10px rgba(29,49,87,.5)}
+.rsl-prev{left:0}.rsl-next{right:0}
+.rsl-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.rsl-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#d5dae3;cursor:pointer}
+.rsl-dots button.on{background:var(--orange);width:22px;border-radius:5px}
+@media (max-width:640px){.rsl{padding:0}.rsl-arr{display:none}}
+@media (prefers-reduced-motion:reduce){.rsl-slide{transition:none}}
 """ + '\n/* footer */')
 rep('</body>', """<script>
 (function(){
-  var f=document.getElementById('callback');if(!f)return;
-  var note=f.querySelector('.cb-note'),btn=f.querySelector('.cb-btn');
-  function say(t,err){note.hidden=false;note.textContent=t;note.classList.toggle('err',!!err);}
-  f.addEventListener('submit',function(e){
-    e.preventDefault();
-    var name=f.elements.name.value.trim(),phone=f.elements.phone.value.trim();
-    if(f.elements.company.value)return;
-    if(!name){say('Please add your name.',1);f.elements.name.focus();return;}
-    if(phone.replace(/\\D/g,'').length<10){say('Please add a phone number with area code.',1);f.elements.phone.focus();return;}
-    var ep=f.getAttribute('data-endpoint');
-    if(!ep){say('Preview only: this form is not connected yet.',1);return;}
-    var d=new FormData(f);d.delete('company');d.append('page',document.title);if(window.__TITAN_CITY)d.append('city',window.__TITAN_CITY.c);
-    btn.disabled=true;btn.textContent='Sending...';
-    fetch(ep,{method:'POST',headers:{'Accept':'application/json'},body:d}).then(function(r){
-      if(!r.ok)throw 0;f.classList.add('done');say('Thanks, '+name+'. We will call you back at '+phone+'.');
-    }).catch(function(){btn.disabled=false;btn.textContent='Request a Call Back';say('That did not go through. Please call (425) 307-9165.',1);});
-  });
+  var r=document.querySelector('.rsl');if(!r)return;
+  var s=[].slice.call(r.querySelectorAll('.rsl-slide')),dots=r.querySelector('.rsl-dots'),i=0,tm=0;
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  s.forEach(function(_,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Review '+(k+1));b.onclick=function(){go(k);restart();};dots.appendChild(b);});
+  function go(k){s[i].classList.remove('is-on');dots.children[i].classList.remove('on');i=(k+s.length)%s.length;s[i].classList.add('is-on');dots.children[i].classList.add('on');}
+  function restart(){clearInterval(tm);if(!still)tm=setInterval(function(){go(i+1);},6000);}
+  r.querySelector('.rsl-prev').onclick=function(){go(i-1);restart();};r.querySelector('.rsl-next').onclick=function(){go(i+1);restart();};
+  var x0=null;r.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  r.addEventListener('touchend',function(e){if(x0==null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40){go(i+(d<0?1:-1));restart();}x0=null;});
+  r.addEventListener('mouseenter',function(){clearInterval(tm);});r.addEventListener('mouseleave',restart);
+  go(0);restart();
 })();
 </script>
 </body>""")
@@ -327,7 +334,6 @@ rep('<span>Licensed &amp; insured<small>Full coverage</small></span>', '<span>Li
 rep('<div class="copy">© Titan Chimney &amp; Fireplace</div>', '<div class="copy">© Titan Chimney &amp; Fireplace · WA Contractor License %s</div>' % LICENSE)
 rep('</svg>Licensed and insured Titan technicians</li>', '</svg>Licensed and insured Titan technicians (WA License %s)</li>' % LICENSE)
 
-import re as _re2
 # ---------- the offer, said accurately (owner, Nov 20) ----------
 # Only the basic VISUAL inspection is free. Diagnostics, testing and repairs cost money, priced in writing first.
 # "Free" is no longer the loud selling point (it attracts price shoppers): no "Free Means Free", no "What's the catch?".
@@ -415,7 +421,7 @@ for _a, _b in (('--display:"Barlow Condensed","Arial Narrow",sans-serif;', '--di
     h = h.replace(_a, _b)
 # ---------- phone number (owner, Nov 29): (425) 493-4140 everywhere ----------
 _n = h.count('307-9165') + h.count('3079165')
-assert _n >= 40, _n
+assert _n >= 30, _n
 h = h.replace('307-9165', '493-4140').replace('3079165', '4934140')
 assert '307-9165' not in h and '3079165' not in h
 open(out, 'w').write(h)

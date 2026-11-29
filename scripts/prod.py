@@ -87,8 +87,8 @@ if EP:
     if not re.fullmatch(r'https://[^\s"<>]+', EP): sys.exit('form.json: endpoint must be an https address')
     s, k = re.subn(r'id="callback" data-endpoint=""', 'id="callback" data-endpoint="%s"' % EP, s); assert k == 1
 else:
-    s, k = re.subn(r'\s*<form class="cb" id="callback".*?</form>', '', s, flags=re.S); assert k == 1
-    s, k = re.subn(r'\s*<a class="cb-link" href="#callback">.*?</a>', '', s, flags=re.S); assert k == 1
+    s, k = re.subn(r'<section class="sec book" id="book">.*?</section>\s*', '', s, flags=re.S); assert k == 1
+    s, k = re.subn(r'\s*<a class="cb-link[^"]*" href="#book">.*?</a>', '', s, flags=re.S); assert k == 2
 
 # 7. speed: photos load when they scroll near, phones get smaller WebP files, a lighter hero photo on phones
 PHOTOS = {}  # name -> width of the original
