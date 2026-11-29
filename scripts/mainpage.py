@@ -141,7 +141,8 @@ NEWC = [('c01', 'Two Titan technicians fitting a new chase cover on a chimney'),
         ('c07', 'Titan technician applying a waterproofing treatment to a brick chimney'),
         ('c08', 'Titan technician photographing a brick chimney during an inspection'),
         ('c09', 'Titan technicians installing a chimney liner and cap'),
-        ('c10', 'Titan crew replacing roof decking and flashing around a brick chimney')]
+        ('c10', 'Titan crew replacing roof decking and flashing around a brick chimney'),
+        ('c11', 'Titan Chimney & Fireplace technician talking with a homeowner beside the company van')]
 from PIL import Image as _Im
 have = [(n, alt) + _Im.open(os.path.join(IMG, n + '.jpg')).size for n, alt in NEWC if os.path.exists(os.path.join(IMG, n + '.jpg'))]
 assert len(have) >= 5, have
@@ -149,6 +150,7 @@ figs = re.findall(r'<figure class="slide(?: is-on)?"><img src="img/w\d\d\.jpg"[^
 assert len(figs) == 13
 a = h.index(figs[0]); b = h.index(figs[-1]) + len(figs[-1])
 h = h[:a] + '\n'.join('<figure class="slide%s"><img src="img/%s.jpg" alt="%s" width="%d" height="%d"></figure>' % (' is-on' if k == 0 else '', n, alt, w, ht) for k, (n, alt, w, ht) in enumerate(have)) + h[b:]
+_e = h.rindex('</style>'); h = h[:_e] + '.slides-track{aspect-ratio:1200/670}' + h[_e:]  # frame = the wide photos' shape
 # fixed 4:3 frame for every photo (owner, Nov 30: changing size looked sloppy). Photos show in full; leftover space is a soft blur of the same photo.
 
 rep('</svg>Gas fireplace specialists</li>', '</svg>Chimney and wood fireplace specialists</li>')
