@@ -241,7 +241,7 @@ rep('<div class="copy">© Titan Gas Fireplace Service &amp; Repair</div>', '<div
 rep("I run Titan Gas Fireplace. We focus on gas fireplaces: pilots, valves, ignition, service, conversions, and new installs.",
     "I run Titan Chimney &amp; Fireplace. Our gas fireplace work covers pilots, valves, ignition, service, conversions, and new installs.")
 rep('alt="Zachary, owner of Titan Gas Fireplace, outside the shop"', 'alt="Zachary, owner of Titan Chimney &amp; Fireplace, outside the shop"')
-rep('alt="Titan Gas Fireplace sign"', 'alt="Titan sign on the shop wall"')
+rep('alt="Titan Gas Fireplace sign"', 'alt="Titan Chimney &amp; Fireplace sign on the shop wall"')  # new sign photo Nov 29
 # the longer name still fits beside the Call button on small phones
 rep('\n/* footer */', '\n@media (max-width:389px){.logo{gap:7px}.logo b{font-size:.9rem}.logo small{font-size:.5rem;letter-spacing:.04em}.mark{width:34px;height:29px}}\n@media (max-width:350px){.logo{gap:5px}.logo b{font-size:.74rem}.logo small{font-size:.42rem}.mark{width:30px;height:26px}}\n@media (max-width:350px){.mbar a.btn-call.btn-big .l1{font-size:1.08rem}}\n' + '\n/* footer */')
 # footer: no 'Owner: Zachary' line under the phone number (owner asked, Nov 15)
