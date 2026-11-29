@@ -467,5 +467,15 @@ document.addEventListener('contextmenu',function(e){if(onPhoto(e))e.preventDefau
 document.addEventListener('dragstart',function(e){if(onPhoto(e))e.preventDefault();});
 [].forEach.call(document.querySelectorAll('img'),function(i){i.setAttribute('draggable','false');});
 })();</script>
+<script>
+(function(){
+  var t=document.querySelector('.slides-track');if(!t)return;
+  t.style.aspectRatio='auto';t.style.transition='height .45s ease';
+  function fit(){var i=t.querySelector('.slide.is-on img');if(!i||!t.clientWidth)return;
+    t.style.height=Math.round(t.clientWidth*(+i.getAttribute('height'))/(+i.getAttribute('width')))+'px';}
+  new MutationObserver(fit).observe(t,{subtree:true,attributes:true,attributeFilter:['class']});
+  addEventListener('resize',fit);fit();
+})();
+</script>
 </body>
 </html>

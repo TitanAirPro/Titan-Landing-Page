@@ -240,19 +240,6 @@
 <figure class="slide"><img src="img/c03.jpg" alt="Chimney camera inspection set up at a fireplace" width="1200" height="670"></figure>
 <figure class="slide"><img src="img/c04.jpg" alt="Titan technician installing a new chimney cap" width="1200" height="670"></figure>
 <figure class="slide"><img src="img/c05.jpg" alt="Titan technician inspecting a wood fireplace with floor protection down" width="1200" height="670"></figure>
-<figure class="slide"><img src="img/w04.jpg" alt="Titan crew on a Seattle-area roof servicing a chimney" width="1200" height="900"></figure>
-<figure class="slide"><img src="img/w12.jpg" alt="Titan tech cleaning a brick fireplace" width="1200" height="900"></figure>
-<figure class="slide"><img src="img/w11.jpg" alt="Titan tech inspecting a fireplace insert" width="1200" height="900"></figure>
-<figure class="slide"><img src="img/w01.jpg" alt="Titan tech relighting a gas fireplace after a repair" width="1200" height="900"></figure>
-<figure class="slide"><img src="img/w09.jpg" alt="Titan tech cleaning fireplace glass" width="1200" height="900"></figure>
-<figure class="slide"><img src="img/w02.jpg" alt="Titan tech working on a gas fireplace with floor protection down" width="1200" height="900"></figure>
-<figure class="slide"><img src="img/w03.jpg" alt="Titan tech repairing a Heat & Glo gas fireplace" width="1200" height="900"></figure>
-<figure class="slide"><img src="img/w05.jpg" alt="Titan tech replacing gas fireplace parts" width="1200" height="900"></figure>
-<figure class="slide"><img src="img/w06.jpg" alt="Titan tech testing a gas valve with shoe covers on" width="1200" height="900"></figure>
-<figure class="slide"><img src="img/w07.jpg" alt="Titan tech walking a homeowner through a gas insert" width="1200" height="900"></figure>
-<figure class="slide"><img src="img/w08.jpg" alt="Titan tech working under a gas fireplace burner" width="1200" height="900"></figure>
-<figure class="slide"><img src="img/w10.jpg" alt="Gas fireplace repair setup with parts and tools on a tarp" width="1200" height="900"></figure>
-<figure class="slide"><img src="img/w13.jpg" alt="Fireplace glass and new gasket during a repair" width="1200" height="900"></figure>
 </div>
 <div class="slides-dots"></div>
 </div>
@@ -669,5 +656,15 @@ document.addEventListener('contextmenu',function(e){if(onPhoto(e))e.preventDefau
 document.addEventListener('dragstart',function(e){if(onPhoto(e))e.preventDefault();});
 [].forEach.call(document.querySelectorAll('img'),function(i){i.setAttribute('draggable','false');});
 })();</script>
+<script>
+(function(){
+  var t=document.querySelector('.slides-track');if(!t)return;
+  t.style.aspectRatio='auto';t.style.transition='height .45s ease';
+  function fit(){var i=t.querySelector('.slide.is-on img');if(!i||!t.clientWidth)return;
+    t.style.height=Math.round(t.clientWidth*(+i.getAttribute('height'))/(+i.getAttribute('width')))+'px';}
+  new MutationObserver(fit).observe(t,{subtree:true,attributes:true,attributeFilter:['class']});
+  addEventListener('resize',fit);fit();
+})();
+</script>
 </body>
 </html>

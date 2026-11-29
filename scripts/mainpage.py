@@ -130,26 +130,39 @@ for t0, p0, b0, t1, p1, b1 in CARDS:
     seg = seg.replace('</svg>' + b0 + '</a>', '</svg>' + b1 + '</a>')
     h = h[:i] + seg + h[j:]
 
-# ---------- crew slideshow: chimney photos first ----------
+# ---------- crew slideshow: ONLY the owner's own chimney photos (Nov 29) ----------
+# c01..c10 in scripts order; a photo is used only once its file is in site/variant-src/img.
+import os
+IMG = os.path.join(os.path.dirname(os.path.abspath(src)), 'img')
+NEWC = [('c01', 'Two Titan technicians fitting a new chase cover on a chimney'),
+        ('c02', 'Titan technician sealing a chimney crown on the roof'),
+        ('c03', 'Chimney camera inspection set up at a fireplace'),
+        ('c04', 'Titan technician installing a new chimney cap'),
+        ('c05', 'Titan technician inspecting a wood fireplace with floor protection down'),
+        ('c06', 'Titan technician sealing the pipe on a new metal chase cover'),
+        ('c07', 'Titan technician applying a waterproofing treatment to a brick chimney'),
+        ('c08', 'Titan technician photographing a brick chimney during an inspection'),
+        ('c09', 'Titan technicians installing a chimney liner and cap'),
+        ('c10', 'Titan crew replacing roof decking and flashing around a brick chimney')]
+from PIL import Image as _Im
+have = [(n, alt) + _Im.open(os.path.join(IMG, n + '.jpg')).size for n, alt in NEWC if os.path.exists(os.path.join(IMG, n + '.jpg'))]
+assert len(have) >= 5, have
 figs = re.findall(r'<figure class="slide(?: is-on)?"><img src="img/w\d\d\.jpg"[^>]*></figure>', h)
 assert len(figs) == 13
 a = h.index(figs[0]); b = h.index(figs[-1]) + len(figs[-1])
-key = lambda f: re.search(r'img/(w\d\d)', f).group(1)
-order = ['w04', 'w12', 'w11', 'w01', 'w09', 'w02', 'w03', 'w05', 'w06', 'w07', 'w08', 'w10', 'w13']
-by = {key(f): f.replace('class="slide is-on"', 'class="slide"') for f in figs}
-new = [by[k] for k in order]
-new[0] = new[0].replace('class="slide"', 'class="slide is-on"')
-h = h[:a] + '\n'.join(new) + h[b:]
-# owner's chimney photos (Nov 29) go first
-NEWC = [('c01', 1200, 1200, 'Two Titan technicians fitting a new chase cover on a chimney'),
-        ('c02', 1200, 1200, 'Titan technician sealing a chimney crown on the roof'),
-        ('c03', 1200, 670, 'Chimney camera inspection set up at a fireplace'),
-        ('c04', 1200, 670, 'Titan technician installing a new chimney cap'),
-        ('c05', 1200, 670, 'Titan technician inspecting a wood fireplace with floor protection down')]
-first = h.index('<figure class="slide is-on">')
-h = h.replace('<figure class="slide is-on">', '<figure class="slide">', 1)
-add = '\n'.join('<figure class="slide%s"><img src="img/%s.jpg" alt="%s" width="%d" height="%d"></figure>' % (' is-on' if i == 0 else '', n, alt, w, ht) for i, (n, w, ht, alt) in enumerate(NEWC))
-h = h[:first] + add + '\n' + h[first:]
+h = h[:a] + '\n'.join('<figure class="slide%s"><img src="img/%s.jpg" alt="%s" width="%d" height="%d"></figure>' % (' is-on' if k == 0 else '', n, alt, w, ht) for k, (n, alt, w, ht) in enumerate(have)) + h[b:]
+# each photo fills its frame exactly: the frame takes the shape of the photo showing (no bars, no cropping)
+rep('</body>', """<script>
+(function(){
+  var t=document.querySelector('.slides-track');if(!t)return;
+  t.style.aspectRatio='auto';t.style.transition='height .45s ease';
+  function fit(){var i=t.querySelector('.slide.is-on img');if(!i||!t.clientWidth)return;
+    t.style.height=Math.round(t.clientWidth*(+i.getAttribute('height'))/(+i.getAttribute('width')))+'px';}
+  new MutationObserver(fit).observe(t,{subtree:true,attributes:true,attributeFilter:['class']});
+  addEventListener('resize',fit);fit();
+})();
+</script>
+</body>""")
 
 rep('</svg>Gas fireplace specialists</li>', '</svg>Chimney and wood fireplace specialists</li>')
 
