@@ -192,6 +192,7 @@ _BA = baviews.pairs('pairs', IMG)
 SVC = [('Chimney sweep &amp; cleaning', 'Soot and creosote cleaned out, floor protected', 'wrench'),
        ('Chimney inspection', 'Free visual inspection, written price for anything more', 'search'),
        ('Chimney repair', 'Crowns, flashing, brickwork, tuckpointing', 'shield'),
+       ('Brickwork &amp; tuckpointing', 'Loose bricks and worn mortar joints repaired', 'building'),  # 10th tile, owner Dec 1 (even rows)
        ('Waterproofing', 'Stops water from soaking into the brick', 'cloud'),
        ('Caps, chase covers &amp; storm collars', 'Keeps rain, birds, and debris out', 'home'),
        ('Dampers &amp; pipe replacement', 'Damper installation and new chimney pipe', 'gear'),

@@ -29,6 +29,7 @@ SVC = [('Gas fireplace repair', "Won't turn on, won't stay lit, or clicks but wo
        ('Pilot light &amp; ignition', 'Thermocouples, thermopiles, igniters, and gas valves', 'spark'),
        ('Service &amp; cleaning', 'Burner, pilot, logs, and glass cleaned and checked', 'wrench'),
        ('Gas log sets', 'Logs cleaned, repaired, or replaced', 'home'),
+       ('Glass &amp; gaskets', 'Cloudy glass cleaned, worn gaskets replaced', 'cloud'),  # 10th tile, Dec 1 (even rows)
        ('Remotes, switches &amp; blowers', 'Remotes, wall switches, thermostats, and fans', 'fan'),
        ('Gas inserts &amp; installs', 'New fireplaces and inserts, venting, and gas line', 'box'),
        ('Wood-to-gas conversion', 'Permits, plans, parts, and the full install', 'swap'),

@@ -207,6 +207,7 @@ def cards(h):
 #services .svl-i{padding:10px 12px;gap:10px}
 #services .svl-ic{width:30px;height:30px}#services .svl-ic .ico{width:16px;height:16px}
 #services .svl-i b{font-size:.92rem}
+#services .svl-grid{grid-template-columns:1fr 1fr;max-width:760px;margin:0 auto}
 @media (max-width:640px){
 .svcard{padding:14px}
 .svcard h3{font-size:1.15rem;margin-bottom:10px}
