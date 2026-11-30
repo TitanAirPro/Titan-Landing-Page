@@ -105,8 +105,8 @@ v.addEventListener('ended',function(){f.classList.remove('live','paused');bar.st
 def reorder(h):
     """Owner, Dec 1: section order on both pages. Problem cards removed; the services list gets its own
     section near the end (kept for search relevance); the before/after photos stay as "Our Work".
-    top, video, reviews, Our Work, steps, Book Online, crew, [amber band + Sound scene], price, [mural],
-    questions, services, [lighthouse scene], final call"""
+    top, video, reviews, Our Work, steps, Book Online, price, crew, [amber band + Sound scene], questions,
+    [mural], services, [lighthouse scene], final call"""
     def span(start):
         a = h.index(start); return a, h.index('</section>', a) + len('</section>')
     S = {}
@@ -134,6 +134,7 @@ def reorder(h):
     sec['work'] = w
     svc = ('<section class="sec svc2" id="services">\n<div class="wrap">\n<div class="sec-head"><h2>Services We Do</h2><p>Tap any service to call us about it.</p></div>\n'
            + svl.replace('<h3>Services we do</h3>', '') + '\n' + (brands.group(0) if brands else '') + '\n</div>\n</section>')
-    mid = '\n'.join([sec['video'], sec['reviews'], sec['work'], sec['call'], sec['book'], sec['crew'], band.strip(),
-                     sec['price'], mural.strip(), sec['faq'], svc, night.strip()])
+    # owner, Dec 1: the price promise goes right under Book Online
+    mid = '\n'.join([sec['video'], sec['reviews'], sec['work'], sec['call'], sec['book'], sec['price'], sec['crew'], band.strip(),
+                     sec['faq'], mural.strip(), svc, night.strip()])
     return h[:top_end] + '\n' + mid + '\n' + h[final:]
