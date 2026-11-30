@@ -189,7 +189,8 @@ def reorder(h):
 # job name, photos, 3 short points, Call + Book buttons. Points are written plainly in Titan's words.
 POINTS = {
     'Chimney sweep': ('Smoke or a smoky smell in the room', 'Soot or black flakes in the firebox', 'No cleaning in the last year'),
-    'Crown rebuild': ('Cracks or crumbling on top of the chimney', 'Water stains near the fireplace', 'Bits of concrete on the roof'),
+    'Chimney restoration': ('Bricks crumbling, cracked, or stained', 'Worn-out mortar between the bricks', 'Old crown and flashing letting water in'),
+    'Crown rebuild': ('Cracks or crumbling on top of the chimney', 'Moss growing on top of the chimney', 'Water stains near the fireplace'),
     'Chase cover replacement': ('Rust stains running down the chimney', 'Water dripping into the firebox', 'Cover sagging or holding water'),
     'Flashing replacement': ('Water stains on the ceiling near the chimney', 'Damp smell after rain', 'Flashing that is lifted, rusted, or loose'),
     'Wood-to-gas conversion': ('Fire at the flip of a switch', 'No more wood, smoke, or ash', 'Permits, plans, parts, and the full install'),

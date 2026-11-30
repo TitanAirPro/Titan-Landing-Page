@@ -10,11 +10,19 @@
       "h": 816
     },
     {
+      "before": "ba-restore-before.jpg",
+      "after": "ba-restore-after.jpg",
+      "label": "Chimney restoration",
+      "bw": 1088,
+      "aw": 1088,
+      "h": 816
+    },
+    {
       "before": "ba-crown-before.jpg",
       "after": "ba-crown-after.jpg",
       "label": "Crown rebuild",
-      "bw": 651,
-      "aw": 651,
+      "bw": 612,
+      "aw": 609,
       "h": 816
     },
     {
