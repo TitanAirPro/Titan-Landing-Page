@@ -97,11 +97,12 @@ v.addEventListener('ended',function(){f.classList.remove('live','paused');bar.st
 """ + h[_b:]
     # owner, Dec 1: steps section shorter and punchier (people don't read long lines); less gap above it on phones
     h, k = re.subn(r'(<h2>Here\'s Exactly What Happens When You Call\.</h2>)\n<p>[^<]*</p>', r'\1', h, count=1); assert k == 1
-    h, k = re.subn(r'<ol class="plan-steps">.*?</ol>', '<ol class="plan-steps">'
-                   '<li><div><h3>You call</h3><p>A real person answers.</p></div></li>'
-                   '<li><div><h3>We book your visit</h3><p>Before you hang up.</p></div></li>'
-                   '<li><div><h3>We show you what we find</h3><p>Then a written price. If it&rsquo;s fine, we say so.</p></div></li>'
-                   '</ol>', h, count=1, flags=re.S); assert k == 1
+    _what = 'your gas fireplace and its vent' if 'Gas Fireplace Service &amp; Repair' in h[:h.index('</header>')] else 'your fireplace and chimney'
+    h, k = re.subn(r'<ol class="plan-steps">.*?</ol>', lambda m: '<ol class="plan-steps">'
+                   '<li><div><h3>You call</h3><p>A real local person answers. <b>Not a call center.</b></p></div></li>'
+                   '<li><div><h3>We book your visit</h3><p>We go over your situation, match you with the right technician, and set a day and time.</p></div></li>'
+                   '<li><div><h3>Inspection time</h3><p>Our specialist checks %s, then gives you everything you need to make a smart decision.</p></div></li>'
+                   '</ol>' % _what, h, count=1, flags=re.S); assert k == 1
     h, k = re.subn(r'<span><b>Make the visit count:</b>[^<]*</span>',
                    '<span><b>Tip:</b> if someone else helps decide, have them there. You&rsquo;ll get every answer in one visit.</span>', h, count=1); assert k == 1
     _e = h.rindex('</style>')
@@ -115,6 +116,7 @@ html .plan-steps li{padding:11px 14px;grid-template-columns:32px 1fr;gap:12px;al
 html .plan-steps li::before{width:32px;height:32px;font-size:1rem}
 html .plan-steps h3{font-size:1.05rem;margin-bottom:1px}
 html .plan-steps p{font-size:.88rem;line-height:1.35}
+html .plan-steps p b{color:var(--navy)}
 }
 """ + h[_e:]
     if hero_img:
