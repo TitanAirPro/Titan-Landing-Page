@@ -60,7 +60,10 @@ h = h.replace('Lic. TITANAD757LQ', '[License #]').replace(' (WA License TITANAD7
 assert 'TITANAD' not in h
 
 cut(r'<section class="sec book" id="book">.*?</section>\s*')
-cut(r'\s*<a class="cb-link[^"]*" href="#book">.*?</a>', 2)
+cut(r'\s*<a class="cb-link[^"]*" href="#book">.*?</a>')
+cut(r'<a class="btn btn-book" href="#book">.*?</a>')
+cut(r'<div class="wwc">.*?</div><p class="wwc-badge">.*?</p></div>\s*')
+h = h.replace('No-Mess Guarantee<small>Floors covered, cleaned up after</small>', 'Clean job site<small>Yard cleaned up after</small>').replace(" That's our No-Mess Guarantee.", '')
 
 # ---------- draft bar ----------
 rep('<header class="top">', '<div class="pv">DRAFT roofing page. Anything in [brackets] needs your real info. No reviews, numbers or photos are shown until you send real ones.</div>\n<header class="top">')

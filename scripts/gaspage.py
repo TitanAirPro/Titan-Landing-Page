@@ -83,5 +83,7 @@ h = heroslim.slim(h, 'Seattle-Area Gas Fireplace Repair', 'Seattle-Area Gas Fire
 for _a, _b in (('b:"Get It Working Again Without a Surprise Bill.",l:"One call books your visit. We look it over for free, and you get a written price before any testing or repair. No pressure."',
                 'b:"Get It Working Again. No Surprise Bill.",l:"Free visual inspection. Written price first."'),):
     if _a in h: h = h.replace(_a, _b)
+import conv
+h = conv.apply(h, ['Burner &amp; flame', 'Pilot &amp; ignition', 'Logs &amp; embers', 'Glass &amp; gasket', 'Vent &amp; vent cap', 'Gas valve &amp; controls', 'Remote &amp; switch', 'Blower fan', 'Soot &amp; odor signs'], 'Turning on your gas fireplace this season? Have it checked first.')
 open(out, 'w', encoding='utf-8').write(h)
 print('gas page: %d bytes' % len(h))

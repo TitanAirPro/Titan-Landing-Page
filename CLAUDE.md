@@ -74,6 +74,8 @@ Last updated: Nov 12, 2026. Ads are approved, launch is close. The goal now is a
 
 - Dec 1 hero (`scripts/heroslim.py`, both pages): one-line kicker ("Seattle-Area Chimney Service" / "Seattle-Area Gas Fireplace Repair"; ad visitors "Chimney Service in <city>"), short gold line ("Swept, Inspected, and Fixed. No Surprise Bill." / "Get It Working Again. No Surprise Bill."), one offer line "Free visual inspection. Written price first.", button shows just "(425) 493-4140" on one line, note line "Open now · A real person answers". Goal: call button fully visible on the first phone screen.
 
+- Dec 1 (`scripts/conv.py`, both pages, from the competitor study): hero has two buttons side by side (Call (425) 493-4140 + Book Online / Pick a time); trust strip "No-Mess Guarantee" (replaced "Upfront price") and "Licensed, bonded & insured · L&I Lic."; a "What We Check on Your Visit" checklist (9 items per page) + "You get: photos, honest explanation, written price; approve right there or take your time" + No-Mess Guarantee badge, with one small season line. Titan has NO third-party certification (no CSIA/NFI) and NO stated workmanship warranty: never claim either. "Meet your technician" was skipped (owner).
+
 ## 4. Decisions already made
 
 - **No pellet stoves anywhere** (owner, Nov 30): don't mention them on any page, not even to say we don't do them. The map's service mix shows chimney 54% and gas fireplace 42% only.

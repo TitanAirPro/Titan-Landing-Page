@@ -42,6 +42,27 @@
   .hero .cta-note{font-size:.8rem}
   .hero-proof{margin-top:2px}
 }
+
+/* hero: two buttons */
+.hero-btns{display:grid;grid-template-columns:1.55fr 1fr;gap:10px;width:100%;max-width:520px}
+.hero-btns .btn-call{width:100%}
+.btn-book{display:grid;align-content:center;justify-items:center;gap:3px;text-decoration:none;border:2px solid rgba(255,255,255,.75);border-radius:14px;color:#fff;background:rgba(255,255,255,.06);padding:10px 12px;transition:background .15s,border-color .15s}
+.btn-book:hover{background:rgba(255,255,255,.14);border-color:#fff}
+.btn-book .l1{font:700 1.15rem/1.1 var(--display)}.btn-book .l2{font:500 .8rem/1 var(--body);color:#c9d2e3}
+@media (max-width:640px){.hero-btns{grid-template-columns:1.6fr 1fr;gap:8px}.hero-cta .hero-btns .btn-big .l1{font-size:1.18rem}.hero-btns .btn-big .l2{font-size:.72rem}.btn-book .l1{font-size:1rem}.btn-book .l2{font-size:.7rem}}
+/* what we check */
+.wwc{margin:30px auto 0;max-width:820px;background:#fff;border:1px solid var(--cream-line);border-radius:18px;padding:26px 28px;box-shadow:0 20px 40px -30px rgba(29,49,87,.45)}
+.wwc-season{margin:0 0 6px;font:italic 500 .92rem/1.4 var(--body);color:var(--muted);text-align:center}
+.wwc h3{margin:0 0 16px;text-align:center;font:700 1.35rem/1.2 var(--display);color:var(--navy)}
+.wwc-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px}
+.wwc-list li{display:flex;align-items:center;gap:9px;font:600 .95rem/1.3 var(--body);color:var(--navy)}
+.wwc-list svg{width:20px;height:20px;flex:none;color:#fff;background:var(--orange);border-radius:50%;padding:3px;box-sizing:border-box}
+.wwc-get{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--cream);font-size:.95rem;line-height:1.5;color:var(--text);text-align:center}
+.wwc-get b{color:var(--navy)}
+.wwc-badge{margin:14px 0 0;text-align:center;font-size:.9rem;color:var(--muted)}
+.wwc-badge span{display:inline-block;margin-right:6px;padding:4px 10px;border-radius:999px;background:var(--navy);color:#fff;font:700 .78rem/1.3 var(--body);letter-spacing:.02em}
+@media (max-width:860px){.wwc-list{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.wwc{padding:22px 18px}.wwc h3{font-size:1.2rem}.wwc-list{gap:9px 12px}.wwc-list li{font-size:.88rem}}
 </style>
 </head>
 <body>
@@ -63,9 +84,8 @@
 <h1><span class="h1a">Gas Fireplace Won't Light?</span> <span class="h1b">Get It Working Again. No Surprise Bill.</span></h1>
 <p class="lede">Free visual inspection. Written price first.</p>
 <div class="hero-cta">
-<a class="btn btn-call btn-big" href="tel:+14254934140"><span class="l1"><svg class="ico"><use href="#i-phone"/></svg>(425) 493-4140</span><span class="l2">Call now to get scheduled</span></a>
+<div class="hero-btns"><a class="btn btn-call btn-big" href="tel:+14254934140"><span class="l1"><svg class="ico"><use href="#i-phone"/></svg>(425) 493-4140</span><span class="l2">Call now to get scheduled</span></a><a class="btn btn-book" href="#book"><span class="l1">Book Online</span><span class="l2">Pick a time</span></a></div>
 <p class="cta-note"><span class="live" data-live="long">Sun–Fri 7:30 AM – 10:30 PM</span><span>A real person answers</span></p>
-<a class="cb-link" href="#book">Prefer to book online? Pick a time</a>
 </div>
 <figure class="hero-proof"><span class="stars" aria-label="5 stars">★★★★★</span><blockquote>&ldquo;They found nothing wrong and didn't even charge us. Integrity like this is rare.&rdquo; <cite>— Jessica B.</cite></blockquote></figure>
 </div>
@@ -99,9 +119,9 @@
 <div class="trust">
 <ul>
 <li><span class="ib"><svg class="ico"><use href="#i-search"/></svg></span><span>Free visual inspection<small>Written price for anything more</small></span></li>
-<li><span class="ib"><svg class="ico"><use href="#i-doc"/></svg></span><span>Upfront price<small>In writing, before any work</small></span></li>
+<li><span class="ib"><svg class="ico"><use href="#i-doc"/></svg></span><span>No-Mess Guarantee<small>Floors covered, cleaned up after</small></span></li>
 <li><span class="ib"><svg class="ico"><use href="#i-pin"/></svg></span><span>Local team<small data-city="{c} &amp; nearby">Our own technicians</small></span></li>
-<li><span class="ib"><svg class="ico"><use href="#i-shield"/></svg></span><span>Licensed &amp; insured<small>Lic. TITANAD757LQ</small></span></li>
+<li><span class="ib"><svg class="ico"><use href="#i-shield"/></svg></span><span>Licensed, bonded &amp; insured<small>L&amp;I Lic. TITANAD757LQ</small></span></li>
 </ul>
 </div>
 <div class="signwrap"><figure class="photo sign-photo"><img srcset="img/sign-640.webp 640w, img/sign.webp 1376w" sizes="(max-width:860px) 100vw, 600px" decoding="async" src="img/sign.jpg" alt="Titan Chimney &amp; Fireplace sign on the shop wall" loading="lazy" width="1024" height="572"></figure></div>
@@ -153,6 +173,7 @@
 <div class="tip"><svg class="ico"><use href="#i-users"/></svg><span><b>Make the visit count:</b> if someone else in the home helps decide, have them there or on the phone. You'll get every answer in one visit.</span></div>
 <a class="cb-link bk-link" href="#book">Prefer to book online? Pick a time</a>
 </div>
+<div class="wwc"><p class="wwc-season">Turning on your gas fireplace this season? Have it checked first.</p><h3>What We Check on Your Visit</h3><ul class="wwc-list"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Burner &amp; flame</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pilot &amp; ignition</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Logs &amp; embers</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Glass &amp; gasket</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Vent &amp; vent cap</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Gas valve &amp; controls</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Remote &amp; switch</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Blower fan</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Soot &amp; odor signs</li></ul><div class="wwc-get"><b>You get:</b> photos of anything we find, an honest explanation, and a written price. Approve the work right there, or take your time to decide. No pressure.</div><p class="wwc-badge"><span>No-Mess Guarantee</span> Floors covered, cleaned up after, every visit.</p></div>
 </div>
 </div>
 </section>
@@ -275,7 +296,7 @@
 <li><span class="x">✕</span><div><strong>We never invent problems.</strong><span>If a part has years left, you'll hear that from us.</span></div></li>
 <li><span class="x">✕</span><div><strong>We never add surprise fees.</strong><span>The price we quote is the price you pay.</span></div></li>
 <li><span class="x">✕</span><div><strong>We never push you to decide.</strong><span>Take your time. We'll be here.</span></div></li>
-<li><span class="x">✕</span><div><strong>We never leave a mess.</strong><span>Floor protection on every job. We leave it cleaner than we found it.</span></div></li>
+<li><span class="x">✕</span><div><strong>We never leave a mess. That's our No-Mess Guarantee.</strong><span>Floor protection on every job. We leave it cleaner than we found it.</span></div></li>
 </ul>
 </div>
 </section>

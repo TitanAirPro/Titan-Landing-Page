@@ -265,6 +265,8 @@ import heroslim
 _e = h.rindex('</style>'); h = h[:_e] + '@media (max-width:640px){html[data-font] .hero .h1a{font-size:clamp(1.9rem,9.4vw,2.6rem)}}' + h[_e:]  # 'Chimney Problems?' on one line
 h = heroslim.slim(h, 'Seattle-Area Chimney &amp; Fireplace Service', 'Seattle-Area Chimney Service', 'Chimney & Fireplace Service in ', 'Chimney Service in ',
                   'Swept, Inspected, and Fixed. No Surprise Bill.', 'Free visual inspection. Written price first.')
+import conv
+h = conv.apply(h, ['Firebox', 'Damper', 'Flue opening', 'Chimney crown', 'Chimney cap', 'Flashing', 'Brick &amp; mortar', 'Chase cover', 'Water &amp; soot signs'], 'Using your fireplace this season? Have it checked before the first fire.')
 assert 'Gas Fireplace Service &amp; Repair' not in h
 open(out, 'w', encoding='utf-8').write(h)
 print('main page: %d bytes' % len(h))
