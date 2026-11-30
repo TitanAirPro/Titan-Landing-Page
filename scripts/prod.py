@@ -111,12 +111,13 @@ assert s.count(OLD_BG) == 1
 s = s.replace(OLD_BG, "var bgs=function(){s.forEach(function(f){var im=f.querySelector('img');if(im)f.style.setProperty('--bg','url(\"'+im.getAttribute('src').replace('.jpg','-640.webp')+'\")');});};"
   "if(window.IntersectionObserver){var bo=new IntersectionObserver(function(e){if(e[0].isIntersecting){bgs();bo.disconnect();}},{rootMargin:'800px'});bo.observe(root);}else bgs();")
 # phone hero: an 800 px wide copy (the hero rule inside @media (max-width:640px) is the second one)
-hi = [m.start() for m in re.finditer(r'url\("img/tech-fireplace\.jpg"\)', s)]
+HERO = re.search(r'<link rel="preload" as="image" href="img/([a-z0-9-]+)\.jpg" fetchpriority="high">', s).group(1)  # tech-fireplace, or c11 (van) on the chimney page
+hi = [m.start() for m in re.finditer(r'url\("img/%s\.jpg"\)' % HERO, s)]
 assert len(hi) == 2 and s.rfind('@media (max-width:640px)', 0, hi[1]) > s.rfind('}}', 0, hi[1])
-s = s[:hi[1]] + 'url("img/tech-fireplace-800.jpg")' + s[hi[1] + len('url("img/tech-fireplace.jpg")'):]
-s, k = re.subn(r'<link rel="preload" as="image" href="img/tech-fireplace\.jpg" fetchpriority="high">',
-    '<link rel="preload" as="image" href="img/tech-fireplace-800.jpg" fetchpriority="high" media="(max-width:640px)">'
-    '<link rel="preload" as="image" href="img/tech-fireplace.jpg" fetchpriority="high" media="(min-width:641px)">', s)
+s = s[:hi[1]] + 'url("img/%s-800.jpg")' % HERO + s[hi[1] + len('url("img/%s.jpg")' % HERO):]
+s, k = re.subn(r'<link rel="preload" as="image" href="img/%s\.jpg" fetchpriority="high">' % HERO,
+    '<link rel="preload" as="image" href="img/%s-800.jpg" fetchpriority="high" media="(max-width:640px)">'
+    '<link rel="preload" as="image" href="img/%s.jpg" fetchpriority="high" media="(min-width:641px)">' % (HERO, HERO), s)
 assert k == 1
 
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(s)
@@ -142,8 +143,8 @@ for name, w in sorted(PHOTOS.items()):
     im = Image.open(os.path.join(SRC, 'img', name + '.jpg')).convert('RGB')
     im.save(os.path.join(out_img, name + '.webp'), 'WEBP', quality=78, method=6)
     im.resize((640, round(im.height * 640 / im.width)), Image.LANCZOS).save(os.path.join(out_img, name + '-640.webp'), 'WEBP', quality=78, method=6)
-im = Image.open(os.path.join(SRC, 'img', 'tech-fireplace.jpg')).convert('RGB')
-im.resize((800, round(im.height * 800 / im.width)), Image.LANCZOS).save(os.path.join(out_img, 'tech-fireplace-800.jpg'), 'JPEG', quality=78, optimize=True, progressive=True)
+im = Image.open(os.path.join(SRC, 'img', HERO + '.jpg')).convert('RGB')
+im.resize((800, round(im.height * 800 / im.width)), Image.LANCZOS).save(os.path.join(out_img, HERO + '-800.jpg'), 'JPEG', quality=78, optimize=True, progressive=True)
 readme = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prod_README.txt'), encoding='utf-8').read()
 if MAIN:
     for a, b in (('TITAN GAS FIREPLACE - LANDING PAGE (live version)', 'TITAN CHIMNEY & FIREPLACE - MAIN LANDING PAGE (live version)'),

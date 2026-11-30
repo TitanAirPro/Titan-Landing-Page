@@ -38,7 +38,7 @@ def html():
 <label><span>Name</span><input name="name" autocomplete="name" required></label>
 <label><span>Phone</span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
 <label><span>Email <i>(optional)</i></span><input name="email" type="email" autocomplete="email"></label>
-<label><span>Street address</span><input name="address" autocomplete="street-address" required></label>
+<label><span>Street address <i>(optional)</i></span><input name="address" autocomplete="street-address"></label>
 <label><span>City</span><input name="city" autocomplete="address-level2" required></label>
 <label><span>ZIP code</span><input name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" required></label>
 <label class="bk-wide"><span>Anything we should know? <i>(optional)</i></span><textarea name="message" rows="3"></textarea></label>
@@ -186,14 +186,13 @@ JS = r'''<script>
     if(!val('name')){err(2,'Please add your name.');f.elements.name.focus();return;}
     if(val('phone').replace(/\D/g,'').length<10){err(2,'Please add a phone number with area code.');f.elements.phone.focus();return;}
     if(val('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))){err(2,'Please check your email address.');f.elements.email.focus();return;}
-    if(!val('address')){err(2,'Please add your street address.');f.elements.address.focus();return;}
     if(!val('city')){err(2,'Please add your city.');f.elements.city.focus();return;}
     if(!/^\d{5}$/.test(val('zip'))){err(2,'Please add a 5-digit ZIP code.');f.elements.zip.focus();return;}
     err(2,'');go(3);});
   function dayText(){return st.day?DW[st.day.getDay()]+', '+MON[st.day.getMonth()]+' '+st.day.getDate():'';}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function summary(){var rows=[['Service',st.service],['Preferred time',dayText()+', '+st.win],['Name',val('name')],['Phone',val('phone')]];
-    if(val('email'))rows.push(['Email',val('email')]);rows.push(['Address',val('address')+', '+val('city')+', WA '+val('zip')]);if(val('message'))rows.push(['Note',val('message')]);
+    if(val('email'))rows.push(['Email',val('email')]);rows.push(['Address',(val('address')?val('address')+', ':'')+val('city')+', WA '+val('zip')]);if(val('message'))rows.push(['Note',val('message')]);
     f.querySelector('.bk-sum').innerHTML=rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd>';}).join('');}
   f.addEventListener('submit',function(e){e.preventDefault();if(st.step!==3)return;if(f.elements.company.value)return;
     var ep=f.getAttribute('data-endpoint');if(!ep){err(3,'Preview only: online booking is not connected yet.');return;}

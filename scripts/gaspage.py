@@ -85,5 +85,7 @@ for _a, _b in (('b:"Get It Working Again Without a Surprise Bill.",l:"One call b
     if _a in h: h = h.replace(_a, _b)
 import conv
 h = conv.apply(h, ['Burner &amp; flame', 'Pilot &amp; ignition', 'Logs &amp; embers', 'Glass &amp; gasket', 'Vent &amp; vent cap', 'Gas valve &amp; controls', 'Remote &amp; switch', 'Blower fan', 'Soot &amp; odor signs'], 'Turning on your gas fireplace this season? Have it checked first.')
+import ux2
+h = ux2.apply(h)
 open(out, 'w', encoding='utf-8').write(h)
 print('gas page: %d bytes' % len(h))

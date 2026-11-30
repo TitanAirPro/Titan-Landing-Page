@@ -162,3 +162,5 @@ The owner opens this repo in Claude Code and types one line. The session must th
 4. Continue with section 8: call tracking, then the page accuracy items (6D). Ask only for the inputs in section 7 that the next task needs.
 
 Replies to the owner: bottom line first, short plain words, exact button names, one clear path, and end every reply with "What this step does / What actually changes".
+
+- Dec 1 (`scripts/ux2.py`, both pages, from the ServiceTitan article): "Our Work" (before/after + services) moved right after the reviews; phone call bar shows "★★★★★ 4.9 · 849 reviews"; two "We never..." lines removed (push you to decide, leave a mess). Booking: street address optional (city + ZIP still required). Chimney page only: headline "Chimney Inspection, Sweep & Repair in <city>" ("in the Seattle Area" without a city), gold line "Done Right by a Local Crew. No Surprise Bill.", kicker line removed; hero background is the Titan van photo (c11) instead of the kneeling tech (gas page keeps the tech photo).

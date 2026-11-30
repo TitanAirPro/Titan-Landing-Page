@@ -262,11 +262,23 @@ h = h[:_m.start(2)] + ''.join(_btn[k] for k in ('Chimney sweep', 'Chimney repair
 sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__))); import dropsections
 h = dropsections.drop(h)  # owner + map sections removed (owner, Dec 1)
 import heroslim
-_e = h.rindex('</style>'); h = h[:_e] + '@media (max-width:640px){html[data-font] .hero .h1a{font-size:clamp(1.9rem,9.4vw,2.6rem)}}' + h[_e:]  # 'Chimney Problems?' on one line
 h = heroslim.slim(h, 'Seattle-Area Chimney &amp; Fireplace Service', 'Seattle-Area Chimney Service', 'Chimney & Fireplace Service in ', 'Chimney Service in ',
                   'Swept, Inspected, and Fixed. No Surprise Bill.', 'Free visual inspection. Written price first.')
+# headline names the services and the visitor's city (owner, Dec 1): "Chimney Inspection, Sweep & Repair in Kent".
+# The city now lives in the headline, so the kicker line above it is dropped (it would say the same thing twice).
+h, _k = re.subn(r'<p class="kicker">[^<]*</p>', '', h, count=1); assert _k == 1
+h, _k = re.subn(r'<span class="h1a">[^<]*</span> <span class="h1b">[^<]*</span>',
+                '<span class="h1a">Chimney Inspection, Sweep &amp; Repair <span class="h1city">in the Seattle Area</span></span> '
+                '<span class="h1b">Done Right by a Local Crew. No Surprise Bill.</span>', h, count=1); assert _k == 1
+_a = 'var e=document.querySelector(".hero .kicker");if(e)e.textContent=x;'
+assert h.count(_a) == 1
+h = h.replace(_a, _a + 'var g=document.querySelector(".hero .h1city");if(g)g.textContent="in "+c;')
+h = h.replace('var x="Chimney Service in "+c', 'var x="Chimney Inspection, Sweep & Repair in "+c')
+_e = h.rindex('</style>'); h = h[:_e] + '.hero .h1city{white-space:nowrap}@media (max-width:640px){html[data-font] .hero .h1a{font-size:clamp(1.75rem,8.2vw,2.3rem);line-height:1.04}}' + h[_e:]
 import conv
 h = conv.apply(h, ['Firebox', 'Damper', 'Flue opening', 'Chimney crown', 'Chimney cap', 'Flashing', 'Brick &amp; mortar', 'Chase cover', 'Water &amp; soot signs'], 'Using your fireplace this season? Have it checked before the first fire.')
 assert 'Gas Fireplace Service &amp; Repair' not in h
+import ux2
+h = ux2.apply(h, 'img/c11.jpg')  # van photo as the hero background (owner, Dec 1)
 open(out, 'w', encoding='utf-8').write(h)
 print('main page: %d bytes' % len(h))
