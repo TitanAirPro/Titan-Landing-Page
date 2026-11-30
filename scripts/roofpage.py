@@ -62,7 +62,7 @@ assert 'TITANAD' not in h
 cut(r'<section class="sec book" id="book">.*?</section>\s*')
 cut(r'\s*<a class="cb-link[^"]*" href="#book">.*?</a>')
 cut(r'<a class="btn btn-book" href="#book">.*?</a>')
-cut(r'<div class="wwc">.*?</div><p class="wwc-badge">.*?</p></div>\s*')
+if 'class="wwc"' in h: cut(r'<div class="wwc">.*?</div><p class="wwc-badge">.*?</p></div>\s*')
 h = h.replace('No-Mess Guarantee<small>Floors covered, cleaned up after</small>', 'Clean job site<small>Yard cleaned up after</small>').replace(" That's our No-Mess Guarantee.", '')
 
 # ---------- draft bar ----------

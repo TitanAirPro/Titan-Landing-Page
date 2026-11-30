@@ -58,6 +58,13 @@ b.onclick=function(){var o=c.classList.toggle('open');b.textContent=o?'Show less
 new MutationObserver(function(){if(!sl.classList.contains('is-on')&&c.classList.contains('open')){c.classList.remove('open');b.textContent='Read full review';}}).observe(sl,{attributes:true,attributeFilter:['class']});});
 })();</script>
 """ + h[_b:]
+    # owner, Dec 1: the "What We Check on Your Visit" box is not wanted (both pages)
+    h, k = re.subn(r'<div class="wwc">.*?</div><p class="wwc-badge">.*?</p></div>\s*', '', h, count=1, flags=re.S); assert k == 1
+    # owner, Dec 1: the crew photos + "Local Technicians in Your Home" go where that box was: right after the steps (#call)
+    a = h.index('<section class="split">'); b = h.index('</section>', a) + len('</section>')
+    split = h[a:b]; h = h[:a] + h[b:].lstrip('\n')
+    c = h.index('<section class="sec cream" id="call">'); e = h.index('</section>', c) + len('</section>')
+    h = h[:e] + '\n' + split + h[e:]
     if hero_img:
         assert h.count('img/tech-fireplace.jpg') == 4
         h = h.replace('<link rel="preload" as="image" href="img/tech-fireplace.jpg"', '<link rel="preload" as="image" href="%s"' % hero_img)
