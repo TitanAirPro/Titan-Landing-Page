@@ -21,6 +21,43 @@ def apply(h, hero_img=None):
     # owner, Dec 1: two 'We never...' lines not needed
     for t in ("We never push you to decide.", "We never leave a mess. That's our No-Mess Guarantee."):
         h, k = re.subn(r'<li><span class="x">✕</span><div><strong>%s</strong>.*?</li>\n?' % re.escape(t), '', h, count=1, flags=re.S); assert k == 1, t
+    # owner, Dec 1: reviews take less room on phones (same look: navy band, white card, orange quote badge)
+    _e = h.rindex('</style>')
+    h = h[:_e] + """@media (max-width:640px){
+html .revsec{padding-top:34px!important;padding-bottom:34px}
+html .revsec .sec-head{margin-bottom:6px;gap:4px}
+html .revsec .sec-head h2{font-size:1.55rem}
+html .rv-score{gap:8px;font-size:.88rem}
+html .rv-score b{font-size:1.6rem}
+html .rv-stars{font-size:1rem}
+html .revsec .rsl{padding-top:20px}
+html .revsec .rcard{padding:24px 18px 16px;gap:10px;border-radius:16px}
+html .revsec .rcard::before{top:-16px;width:34px;height:34px;margin-left:-17px;background-size:16px}
+html .revsec .rcard .stars{font-size:.95rem;letter-spacing:.12em}
+html .revsec .rcard blockquote{font-size:1rem;line-height:1.42}
+html .revsec .who{flex-direction:row;justify-content:center;align-items:center;gap:10px;min-height:0;padding-top:12px;border-top:1px solid #eef0f4;text-align:left}
+html .revsec .who>div{gap:1px}
+html .revsec .av-img{width:42px;height:42px;box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(255,122,28,.55)}
+html .revsec .who b{font-size:.95rem}
+html .revsec .who small{font-size:.78rem}
+html .revsec .rsl-dots{margin-top:12px}
+html .revsec .rcard blockquote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;align-self:center}
+html .revsec .rcard.open blockquote{display:block;-webkit-line-clamp:unset}
+.rv-more{display:block;margin:-4px auto 0;padding:4px 8px;border:0;background:none;font:700 .85rem/1 var(--body);color:var(--orange-dark);cursor:pointer}
+}
+@media (min-width:641px){.rv-more{display:none}}
+""" + h[_e:]
+    # long reviews on phones: first 5 lines, "Read full review" shows the rest (the words are never changed)
+    _b = h.rindex('</body>')
+    h = h[:_b] + """<script>(function(){
+if(!matchMedia('(max-width:640px)').matches)return;var r=document.querySelector('.rsl');if(!r)return;
+[].forEach.call(r.querySelectorAll('.rcard'),function(c){var q=c.querySelector('blockquote');
+var sl=c.closest('.rsl-slide'),was=sl.classList.contains('is-on');sl.style.visibility='visible';var long=q.scrollHeight>q.clientHeight+2;sl.style.visibility='';if(!long)return;
+var b=document.createElement('button');b.type='button';b.className='rv-more';b.textContent='Read full review';q.after(b);
+b.onclick=function(){var o=c.classList.toggle('open');b.textContent=o?'Show less':'Read full review';if(o)r.dispatchEvent(new Event('mouseenter'));};
+new MutationObserver(function(){if(!sl.classList.contains('is-on')&&c.classList.contains('open')){c.classList.remove('open');b.textContent='Read full review';}}).observe(sl,{attributes:true,attributeFilter:['class']});});
+})();</script>
+""" + h[_b:]
     if hero_img:
         assert h.count('img/tech-fireplace.jpg') == 4
         h = h.replace('<link rel="preload" as="image" href="img/tech-fireplace.jpg"', '<link rel="preload" as="image" href="%s"' % hero_img)
