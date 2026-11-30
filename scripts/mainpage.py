@@ -282,5 +282,6 @@ import ux2
 open(__import__('os').path.join(__import__('os').path.dirname(sys.argv[1]), 'main-pre-reorder.html'), 'w', encoding='utf-8').write(h)  # roofing draft is built from this (before the Dec 1 Titan-only changes)
 h = ux2.apply(h, 'img/c11.jpg')  # van photo as the hero background (owner, Dec 1)
 h = ux2.reorder(h)
+h = ux2.cards(h)
 open(out, 'w', encoding='utf-8').write(h)
 print('main page: %d bytes' % len(h))

@@ -160,3 +160,59 @@ def reorder(h):
     mid = '\n'.join([sec['video'], sec['reviews'], sec['work'], sec['call'], sec['book'], sec['price'], sec['crew'], band.strip(),
                      sec['faq'], mural.strip(), svc, night.strip()])
     return h[:top_end] + '\n' + mid + '\n' + h[final:]
+
+
+# owner, Dec 1: before/after jobs become service cards (like the competitor's, but short):
+# job name, photos, 3 short points, Call + Book buttons. Points are written plainly in Titan's words.
+POINTS = {
+    'Chimney sweep': ('Smoke or a smoky smell in the room', 'Soot or black flakes in the firebox', 'No cleaning in the last year'),
+    'Crown rebuild': ('Cracks or crumbling on top of the chimney', 'Water stains near the fireplace', 'Bits of concrete on the roof'),
+    'Chase cover replacement': ('Rust stains running down the chimney', 'Water dripping into the firebox', 'Cover sagging or holding water'),
+    'Flashing replacement': ('Water stains on the ceiling near the chimney', 'Damp smell after rain', 'Flashing that is lifted, rusted, or loose'),
+    'Wood-to-gas conversion': ('Fire at the flip of a switch', 'No more wood, smoke, or ash', 'Permits, plans, parts, and the full install'),
+    'Gas log set cleaning &amp; repair': ('Soot on the logs or glass', 'Weak or uneven flames', 'Logs cracked, broken, or out of place'),
+    'Gas fireplace cleaning &amp; repair': ("Won't light, or the pilot goes out", 'Cloudy or dirty glass', "Clicks but won't light"),
+}
+CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+
+def cards(h):
+    def one(m):
+        fig = m.group(0)
+        cap = re.search(r'<figcaption>(.*?)</figcaption>', fig).group(1)
+        pts = POINTS[cap]
+        pair = re.search(r'<div class="bas-pair".*?</div></div>', fig, re.S).group(0)
+        return ('<article class="bas-job svcard"><h3>%s</h3>%s<ul class="sv-pts">%s</ul>'
+                '<div class="sv-btns"><a class="btn btn-call" href="tel:+14254934140"><svg class="ico"><use href="#i-phone"/></svg>Call Now</a>'
+                '<a class="btn sv-book" href="#book">Book Online</a></div></article>'
+                % (cap, pair, ''.join('<li>%s%s</li>' % (CHECK, p) for p in pts)))
+    h, k = re.subn(r'<figure class="bas-job">.*?</figure>', one, h, flags=re.S)
+    assert k >= 3, k
+    _e = h.rindex('</style>')
+    h = h[:_e] + """
+.svcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 18px 36px -28px rgba(29,49,87,.45)}
+.svcard h3{margin:0 0 12px;font:700 1.25rem/1.2 var(--display);color:var(--navy)}
+.sv-pts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+.sv-pts li{display:flex;gap:9px;align-items:flex-start;font:500 .95rem/1.35 var(--body);color:var(--text)}
+.sv-pts svg{width:18px;height:18px;flex:none;margin-top:1px;color:var(--orange)}
+.sv-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.sv-btns .btn{justify-content:center;padding:12px 10px;font-size:.98rem;width:100%;box-sizing:border-box}
+.sv-btns .btn .ico{width:18px;height:18px}
+.sv-book{background:#fff;color:var(--navy);border:2px solid var(--navy);font-family:var(--display);font-weight:700}
+.sv-book:hover{background:var(--navy);color:#fff}
+/* services list: names only, small tiles */
+#services .svl-i small,#services .svl-ph{display:none}
+#services .svl-i{padding:10px 12px;gap:10px}
+#services .svl-ic{width:30px;height:30px}#services .svl-ic .ico{width:16px;height:16px}
+#services .svl-i b{font-size:.92rem}
+@media (max-width:640px){
+.svcard{padding:14px}
+.svcard h3{font-size:1.15rem;margin-bottom:10px}
+.sv-pts li{font-size:.9rem}
+#services .svl-grid{grid-template-columns:1fr 1fr;gap:8px}
+#services .svl-i{padding:9px 10px;gap:8px}
+#services .svl-ic{width:26px;height:26px;border-radius:8px}
+#services .svl-i b{font-size:.84rem;line-height:1.2}
+}
+""" + h[_e:]
+    return h

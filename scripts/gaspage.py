@@ -88,5 +88,6 @@ h = conv.apply(h, ['Burner &amp; flame', 'Pilot &amp; ignition', 'Logs &amp; emb
 import ux2
 h = ux2.apply(h)
 h = ux2.reorder(h)
+h = ux2.cards(h)
 open(out, 'w', encoding='utf-8').write(h)
 print('gas page: %d bytes' % len(h))

@@ -105,6 +105,31 @@ html .plan-steps li::before{width:32px;height:32px;font-size:1rem}
 html .plan-steps h3{font-size:1.05rem;margin-bottom:1px}
 html .plan-steps p{font-size:.88rem;line-height:1.35}
 }
+
+.svcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 18px 36px -28px rgba(29,49,87,.45)}
+.svcard h3{margin:0 0 12px;font:700 1.25rem/1.2 var(--display);color:var(--navy)}
+.sv-pts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+.sv-pts li{display:flex;gap:9px;align-items:flex-start;font:500 .95rem/1.35 var(--body);color:var(--text)}
+.sv-pts svg{width:18px;height:18px;flex:none;margin-top:1px;color:var(--orange)}
+.sv-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.sv-btns .btn{justify-content:center;padding:12px 10px;font-size:.98rem;width:100%;box-sizing:border-box}
+.sv-btns .btn .ico{width:18px;height:18px}
+.sv-book{background:#fff;color:var(--navy);border:2px solid var(--navy);font-family:var(--display);font-weight:700}
+.sv-book:hover{background:var(--navy);color:#fff}
+/* services list: names only, small tiles */
+#services .svl-i small,#services .svl-ph{display:none}
+#services .svl-i{padding:10px 12px;gap:10px}
+#services .svl-ic{width:30px;height:30px}#services .svl-ic .ico{width:16px;height:16px}
+#services .svl-i b{font-size:.92rem}
+@media (max-width:640px){
+.svcard{padding:14px}
+.svcard h3{font-size:1.15rem;margin-bottom:10px}
+.sv-pts li{font-size:.9rem}
+#services .svl-grid{grid-template-columns:1fr 1fr;gap:8px}
+#services .svl-i{padding:9px 10px;gap:8px}
+#services .svl-ic{width:26px;height:26px;border-radius:8px}
+#services .svl-i b{font-size:.84rem;line-height:1.2}
+}
 </style>
 </head>
 <body>
@@ -245,7 +270,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <section class="sec svc2" id="work">
 <div class="wrap">
 <div class="sec-head"><h2>Our Work</h2><p>Gas fireplaces are our specialty. Real jobs from our crew, before and after.</p></div>
-<div class="bas"><figure class="bas-job"><div class="bas-pair" style="grid-template-columns:659fr 647fr"><div class="bas-ph" style="aspect-ratio:659/816"><img src="img/ba-convert-before.jpg" alt="Wood-to-gas conversion, before" loading="lazy"><span class="ba-tag ba-tb">Before</span></div><div class="bas-ph" style="aspect-ratio:647/816"><img src="img/ba-convert-after.jpg" alt="Wood-to-gas conversion, after" loading="lazy"><span class="ba-tag ba-ta">After</span></div></div><figcaption>Wood-to-gas conversion</figcaption></figure><figure class="bas-job"><div class="bas-pair" style="grid-template-columns:654fr 647fr"><div class="bas-ph" style="aspect-ratio:654/816"><img src="img/ba-logs-before.jpg" alt="Gas log set cleaning & repair, before" loading="lazy"><span class="ba-tag ba-tb">Before</span></div><div class="bas-ph" style="aspect-ratio:647/816"><img src="img/ba-logs-after.jpg" alt="Gas log set cleaning & repair, after" loading="lazy"><span class="ba-tag ba-ta">After</span></div></div><figcaption>Gas log set cleaning &amp; repair</figcaption></figure><figure class="bas-job"><div class="bas-pair" style="grid-template-columns:697fr 607fr"><div class="bas-ph" style="aspect-ratio:697/816"><img src="img/ba-gasglass-before.jpg" alt="Gas fireplace cleaning & repair, before" loading="lazy"><span class="ba-tag ba-tb">Before</span></div><div class="bas-ph" style="aspect-ratio:607/816"><img src="img/ba-gasglass-after.jpg" alt="Gas fireplace cleaning & repair, after" loading="lazy"><span class="ba-tag ba-ta">After</span></div></div><figcaption>Gas fireplace cleaning &amp; repair</figcaption></figure></div>
+<div class="bas"><article class="bas-job svcard"><h3>Wood-to-gas conversion</h3><div class="bas-pair" style="grid-template-columns:659fr 647fr"><div class="bas-ph" style="aspect-ratio:659/816"><img src="img/ba-convert-before.jpg" alt="Wood-to-gas conversion, before" loading="lazy"><span class="ba-tag ba-tb">Before</span></div><div class="bas-ph" style="aspect-ratio:647/816"><img src="img/ba-convert-after.jpg" alt="Wood-to-gas conversion, after" loading="lazy"><span class="ba-tag ba-ta">After</span></div></div><ul class="sv-pts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Fire at the flip of a switch</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>No more wood, smoke, or ash</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Permits, plans, parts, and the full install</li></ul><div class="sv-btns"><a class="btn btn-call" href="tel:+14254934140"><svg class="ico"><use href="#i-phone"/></svg>Call Now</a><a class="btn sv-book" href="#book">Book Online</a></div></article><article class="bas-job svcard"><h3>Gas log set cleaning &amp; repair</h3><div class="bas-pair" style="grid-template-columns:654fr 647fr"><div class="bas-ph" style="aspect-ratio:654/816"><img src="img/ba-logs-before.jpg" alt="Gas log set cleaning & repair, before" loading="lazy"><span class="ba-tag ba-tb">Before</span></div><div class="bas-ph" style="aspect-ratio:647/816"><img src="img/ba-logs-after.jpg" alt="Gas log set cleaning & repair, after" loading="lazy"><span class="ba-tag ba-ta">After</span></div></div><ul class="sv-pts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Soot on the logs or glass</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Weak or uneven flames</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Logs cracked, broken, or out of place</li></ul><div class="sv-btns"><a class="btn btn-call" href="tel:+14254934140"><svg class="ico"><use href="#i-phone"/></svg>Call Now</a><a class="btn sv-book" href="#book">Book Online</a></div></article><article class="bas-job svcard"><h3>Gas fireplace cleaning &amp; repair</h3><div class="bas-pair" style="grid-template-columns:697fr 607fr"><div class="bas-ph" style="aspect-ratio:697/816"><img src="img/ba-gasglass-before.jpg" alt="Gas fireplace cleaning & repair, before" loading="lazy"><span class="ba-tag ba-tb">Before</span></div><div class="bas-ph" style="aspect-ratio:607/816"><img src="img/ba-gasglass-after.jpg" alt="Gas fireplace cleaning & repair, after" loading="lazy"><span class="ba-tag ba-ta">After</span></div></div><ul class="sv-pts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Won't light, or the pilot goes out</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Cloudy or dirty glass</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Clicks but won't light</li></ul><div class="sv-btns"><a class="btn btn-call" href="tel:+14254934140"><svg class="ico"><use href="#i-phone"/></svg>Call Now</a><a class="btn sv-book" href="#book">Book Online</a></div></article></div>
 
 
 </div>
