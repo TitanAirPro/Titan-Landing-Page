@@ -65,6 +65,36 @@ new MutationObserver(function(){if(!sl.classList.contains('is-on')&&c.classList.
     split = h[a:b]; h = h[:a] + h[b:].lstrip('\n')
     c = h.index('<section class="sec cream" id="call">'); e = h.index('</section>', c) + len('</section>')
     h = h[:e] + '\n' + split + h[e:]
+    # owner, Dec 1: the iPhone's own video buttons stayed stuck on the video after "Tap for sound".
+    # No native controls: tap the video to pause/play (a short icon shows), thin progress line, "Watch again" at the end.
+    o = "v.muted=false;v.currentTime=0;v.loop=false;v.controls=true;v.play().catch(function(){});b.classList.add('off');"
+    assert h.count(o) == 1
+    h = h.replace(o, "v.muted=false;v.currentTime=0;v.loop=false;v.play().catch(function(){});b.classList.add('off');v.parentNode.classList.add('live');")
+    o = '<span>Tap for sound</span></button>'
+    assert h.count(o) == 1
+    h = h.replace(o, o + '<span class="vflash" aria-hidden="true"></span><span class="vbar" aria-hidden="true"><i></i></span>')
+    _e = h.rindex('</style>')
+    h = h[:_e] + """.vframe video{cursor:pointer}
+.vflash{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(16,28,51,.6) center/26px no-repeat;opacity:0;pointer-events:none;transition:opacity .35s}
+.vflash.show,.vframe.live.paused .vflash{opacity:1}
+.vframe.paused .vflash{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E")}
+.vframe:not(.paused) .vflash{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M6 5h4v14H6zM14 5h4v14h-4z'/%3E%3C/svg%3E")}
+.vbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25);opacity:0;transition:opacity .3s;pointer-events:none}
+.vbar i{display:block;height:100%;width:0;background:var(--orange)}
+.vframe.live .vbar{opacity:1}
+""" + h[_e:]
+    _b = h.rindex('</body>')
+    h = h[:_b] + """<script>(function(){
+var v=document.querySelector('.tvid'),b=document.querySelector('.vsound');if(!v||!b)return;var f=v.parentNode,fl=f.querySelector('.vflash'),bar=f.querySelector('.vbar i'),t=0;
+v.removeAttribute('controls');
+function flash(){fl.classList.add('show');clearTimeout(t);t=setTimeout(function(){fl.classList.remove('show');},650);}
+v.addEventListener('click',function(){if(!f.classList.contains('live')){b.click();return;}if(v.paused){v.play().catch(function(){});}else{v.pause();}flash();});
+v.addEventListener('pause',function(){if(f.classList.contains('live'))f.classList.add('paused');});
+v.addEventListener('play',function(){f.classList.remove('paused');});
+v.addEventListener('timeupdate',function(){if(v.duration)bar.style.width=(100*v.currentTime/v.duration)+'%';});
+v.addEventListener('ended',function(){f.classList.remove('live','paused');bar.style.width='0';b.querySelector('span').textContent='Watch again';b.classList.remove('off');});
+})();</script>
+""" + h[_b:]
     if hero_img:
         assert h.count('img/tech-fireplace.jpg') == 4
         h = h.replace('<link rel="preload" as="image" href="img/tech-fireplace.jpg"', '<link rel="preload" as="image" href="%s"' % hero_img)
