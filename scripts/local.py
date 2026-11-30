@@ -284,11 +284,12 @@ rep('</body>', booking.JS + '</body>')
 # ---------- reviews: one slideshow right after the problem cards (owner, Nov 30) ----------
 _cards = _re2.findall(r'<div class="rcard">.*?</small></div></div></div>', h, flags=_re2.S)
 assert len(_cards) == 4, len(_cards)
-# owner's newer reviews (Dec 1). Names not given yet: shown as "Titan customer" with the job (no invented names).
-_NEW = [('rv5', "I had my old fireplace flue to clean and shut off. They did a great job cleaning out the mossy flue line and tree droppings. Zachary also did a great job sealing off the chimney flue from the top and sealing the bottom (the opening in our wall). Really great guys to deal with! Give them a call! They are simply the best.", 'Flue cleaning &amp; sealing'),
-        ('rv6', "Zachary did a gas fireplace repair successfully. Was super nice to work with, know his thing. I already booked an appointment for him with in my mom&rsquo;s house, he&rsquo;s great. Thanks guys!", 'Gas fireplace repair'),
-        ('rv7', "Absolutely incredible experience from start to finish. The team inspected, provided inspection report. Did a great job! Was super nice to work with. I trust them and definitely recommend to anybody that needs a service for their chimney.", 'Chimney inspection')]
-_cards += ['<div class="rcard"><span class="stars">★★★★★</span><blockquote>%s</blockquote><div class="who"><img class="av-img" src="img/%s.png" alt="Titan customer" width="44" height="44" loading="lazy"><div><b>Titan customer</b><small>%s</small></div></div></div>' % (t, i, j) for i, t, j in _NEW]
+# owner's newer reviews (Dec 1), names from the owner
+_NEW = [  # (photo, text, job, name)
+        ('rv5', "I had my old fireplace flue to clean and shut off. They did a great job cleaning out the mossy flue line and tree droppings. Zachary also did a great job sealing off the chimney flue from the top and sealing the bottom (the opening in our wall). Really great guys to deal with! Give them a call! They are simply the best.", 'Flue cleaning &amp; sealing', 'Ashley Williams'),
+        ('rv7', "Zachary did a gas fireplace repair successfully. Was super nice to work with, know his thing. I already booked an appointment for him with in my mom&rsquo;s house, he&rsquo;s great. Thanks guys!", 'Gas fireplace repair', 'Jack Toland'),
+        ('rv6', "Absolutely incredible experience from start to finish. The team inspected, provided inspection report. Did a great job! Was super nice to work with. I trust them and definitely recommend to anybody that needs a service for their chimney.", 'Chimney inspection', 'Annie Garcia')]
+_cards += ['<div class="rcard"><span class="stars">★★★★★</span><blockquote>%s</blockquote><div class="who"><img class="av-img" src="img/%s.png" alt="%s" width="44" height="44" loading="lazy"><div><b>%s</b><small>%s</small></div></div></div>' % (t, i, nm, nm, j) for i, t, j, nm in _NEW]
 for _p in (r'<div class="spot"><div class="rcard">.*?</small></div></div></div></div>\s*',
            r'<div class="spot spot-dark"><div class="rcard">.*?</small></div></div></div></div>\s*',
            r'<div class="revs revs-tight">.*?</small></div></div></div></div>\s*'):
