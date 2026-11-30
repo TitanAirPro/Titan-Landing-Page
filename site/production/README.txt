@@ -58,7 +58,8 @@ RULES FOR THIS PAGE (from the owner - don't change these)
 - No CSIA/NFI certification and no workmanship warranty: never claim them.
 - Phone (425) 493-4140. Hours Sun-Fri 7:30 AM - 10:30 PM, closed Saturday.
 - 849 reviews / 4.9 stars are company-wide, all services.
-- Any change to the page goes through the owner first.
+- Ideas to improve the page are welcome: just give the owner a quick
+  heads-up in the WhatsApp group before you change or test something.
 
 OWNERSHIP AND USE
 These pages belong to Titan Chimney & Fireplace (design, layout, wording,
