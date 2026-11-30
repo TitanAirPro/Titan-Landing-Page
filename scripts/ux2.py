@@ -148,6 +148,10 @@ html .plan-steps p b{color:var(--navy)}
     o = 'Diagnostics, testing, and repairs cost money, and you get the price in writing first.'
     assert h.count(o) == 1
     h = h.replace(o, 'Extensive diagnostics and inspections, testing, and repairs cost money, and you get the price in writing first.')
+    # owner, Dec 1: the nearby list ends with "and more" ("Kent and nearby Des Moines, Auburn, SeaTac, Federal Way, and more")
+    o = 'n=r[1].slice(0,-1).join(", ")+", and "+r[1][r[1].length-1]'
+    assert h.count(o) == 1
+    h = h.replace(o, 'n=r[1].join(", ")+", and more"')
     if hero_img:
         assert h.count('img/tech-fireplace.jpg') == 4
         h = h.replace('<link rel="preload" as="image" href="img/tech-fireplace.jpg"', '<link rel="preload" as="image" href="%s"' % hero_img)
