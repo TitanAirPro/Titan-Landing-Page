@@ -70,3 +70,40 @@ new MutationObserver(function(){if(!sl.classList.contains('is-on')&&c.classList.
         h = h.replace('<link rel="preload" as="image" href="img/tech-fireplace.jpg"', '<link rel="preload" as="image" href="%s"' % hero_img)
         h, k = re.subn(r'url\("img/tech-fireplace\.jpg"\)', 'url("%s")' % hero_img, h); assert k == 2
     return h
+
+
+def reorder(h):
+    """Owner, Dec 1: section order on both pages. Problem cards removed; the services list gets its own
+    section near the end (kept for search relevance); the before/after photos stay as "Our Work".
+    top, video, reviews, Our Work, steps, Book Online, crew, [amber band + Sound scene], price, [mural],
+    questions, services, [lighthouse scene], final call"""
+    def span(start):
+        a = h.index(start); return a, h.index('</section>', a) + len('</section>')
+    S = {}
+    for k, v in (('problems', '<section class="sec" id="problems">'), ('video', '<section class="sec vid" id="video">'),
+                 ('reviews', '<section class="sec revsec" id="reviews">'), ('work', '<section class="sec svc2" id="work">'),
+                 ('call', '<section class="sec cream" id="call">'), ('book', '<section class="sec book" id="book">'),
+                 ('crew', '<section class="split">'), ('price', '<section class="sec deep" id="price">')):
+        S[k] = span(v)
+    i = h.index('<h2>Questions People Ask Before They Call</h2>'); S['faq'] = (h.rfind('<section', 0, i), h.index('</section>', i) + len('</section>'))
+    sec = {k: h[a:b] for k, (a, b) in S.items()}
+    top_end = h.index('</div>', h.index('<div class="signwrap">')) + len('</div>')
+    assert h.index('<section class="sec" id="problems">') == h.index('<section', top_end)
+    band = h[h.index('<div class="band">'):S['price'][0]]
+    mural = h[S['price'][1]:S['faq'][0]]
+    final = h.index('<section class="sec final">')
+    night = h[S['faq'][1]:final]
+    assert 'pnw-sound' in band and 'wa-mural' in mural and 'pnw-night' in night
+    assert band.count('<section') == mural.count('<section') == night.count('<section') == 0
+    # split Our Work: photos stay; the tap-to-call list (+ gas brands) becomes "Services We Do"
+    w = sec['work']
+    svl = re.search(r'<div class="svl">.*?</p></div>', w, re.S).group(0)
+    brands = re.search(r'<div class="brands">.*?</p></div>', w, re.S)
+    w = w.replace(svl, '')
+    if brands: w = w.replace(brands.group(0), '')
+    sec['work'] = w
+    svc = ('<section class="sec svc2" id="services">\n<div class="wrap">\n<div class="sec-head"><h2>Services We Do</h2><p>Tap any service to call us about it.</p></div>\n'
+           + svl.replace('<h3>Services we do</h3>', '') + '\n' + (brands.group(0) if brands else '') + '\n</div>\n</section>')
+    mid = '\n'.join([sec['video'], sec['reviews'], sec['work'], sec['call'], sec['book'], sec['crew'], band.strip(),
+                     sec['price'], mural.strip(), sec['faq'], svc, night.strip()])
+    return h[:top_end] + '\n' + mid + '\n' + h[final:]

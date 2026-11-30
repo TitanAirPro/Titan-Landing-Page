@@ -87,5 +87,6 @@ import conv
 h = conv.apply(h, ['Burner &amp; flame', 'Pilot &amp; ignition', 'Logs &amp; embers', 'Glass &amp; gasket', 'Vent &amp; vent cap', 'Gas valve &amp; controls', 'Remote &amp; switch', 'Blower fan', 'Soot &amp; odor signs'], 'Turning on your gas fireplace this season? Have it checked first.')
 import ux2
 h = ux2.apply(h)
+h = ux2.reorder(h)
 open(out, 'w', encoding='utf-8').write(h)
 print('gas page: %d bytes' % len(h))

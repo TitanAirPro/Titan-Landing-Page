@@ -22,4 +22,4 @@ python3 "$S/prod.py" "$D/site/main-src" "$D/site/production-main" main
 
 # DRAFT roofing page (separate company; placeholders in [brackets] until the owner sends real info)
 mkdir -p "$D/site/roofing-built"
-python3 "$S/roofpage.py" "$D/site/main-src/index.html" "$D/site/roofing-built/index.html"
+python3 "$S/roofpage.py" "$T/main-pre-reorder.html" "$D/site/roofing-built/index.html"
