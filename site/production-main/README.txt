@@ -61,6 +61,16 @@ RULES FOR THIS PAGE (from the owner - don't change these)
 - 849 reviews / 4.9 stars are company-wide, all services.
 - Any change to the page goes through the owner first.
 
+OWNERSHIP AND USE
+These pages belong to Titan Chimney & Fireplace (design, layout, wording,
+photos, video, logo and code). Use them only to run Titan's ads.
+- Don't reuse the design, wording or code for any other client or business,
+  or as a template for other campaigns.
+- Photos, video, reviews and logo stay with Titan.
+- Not for portfolios unless the owner says OK in writing.
+- When the work ends, delete your copies and hand back logins and access.
+(c) 2026 Titan Chimney & Fireplace. All rights reserved.
+
 TWO PAGES
 This is the MAIN page: chimney sweeping, inspections, repairs, and wood and gas
 fireplaces. Point chimney, fireplace and general "near me" ad groups here.
