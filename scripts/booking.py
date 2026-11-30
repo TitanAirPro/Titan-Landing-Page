@@ -6,10 +6,10 @@ the live builds leave the whole section out until that endpoint is set.
 """
 
 SERVICES = [
-    ('Gas fireplace inspection', 'A visual check of your gas fireplace', 'flame'),
-    ('Wood fireplace inspection', 'A visual check of your wood fireplace and chimney', 'home'),
-    ('Chimney sweep', 'Soot and buildup cleaned out, floor protected', 'wrench'),
-    ('Chimney repair', 'Crown, flashing, brickwork, caps, and more', 'shield'),
+    ('Gas fireplace inspection', 'Visual check of your gas fireplace', 'flame'),
+    ('Wood fireplace inspection', 'Visual check of fireplace &amp; chimney', 'home'),
+    ('Chimney sweep', 'Soot &amp; buildup cleaned out', 'wrench'),
+    ('Chimney repair', 'Crown, flashing, brick, caps &amp; more', 'shield'),
 ]
 WINDOWS = ['8 AM – 11 AM', '11 AM – 2 PM', '2 PM – 5 PM', '5 PM – 8 PM']
 
@@ -138,6 +138,16 @@ CSS = '''
   .bk-days{gap:4px}.bk-day{padding:8px 0}.bk-day b{font-size:.95rem}.bk-day small{font-size:.62rem}
   .bk-grid{grid-template-columns:1fr}
   .bk-nav-row .btn{flex:1}
+  /* compact on phones: the whole service step fits one screen (owner, Dec 1) */
+  .book .sec-head{margin-bottom:16px}.book .sec-head p{font-size:.92rem}
+  .bk{padding:16px 14px 16px}
+  .bk-steps{margin-bottom:14px}.bk-steps i{width:20px;height:20px}.bk-steps::before{top:9px}.bk-steps li{gap:5px;font-size:.66rem}
+  .bk h3{font-size:1.12rem;margin-bottom:10px}
+  .bk-svcs{gap:8px}
+  .bk-svc{padding:10px 12px;gap:11px;border-radius:12px}
+  .bk-ic{width:36px;height:36px;border-radius:10px}.bk-ic .ico{width:19px;height:19px}
+  .bk-svc b{font-size:.98rem}.bk-svc small{font-size:.8rem;margin-top:1px}
+  .bk-go{width:15px;height:15px}
 }
 '''
 
