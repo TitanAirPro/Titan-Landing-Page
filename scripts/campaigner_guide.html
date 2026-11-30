@@ -1,0 +1,177 @@
+<title>Titan Campaign Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one readable column, Titan navy + orange, steps and tables for scanning */
+:root{
+  --bg:#ffffff; --panel:#f5f7fb; --line:#e3e7ef; --fg:#1f2a3d; --muted:#5d6779;
+  --navy:#1d3157; --orange:#e8650c; --orange-soft:#fff1e6; --ok:#1f8a4c; --warn:#b4530a;
+  --code:#eef2f8;
+  --display:"Zilla Slab",Rockwell,Georgia,serif; --body:"Public Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0f1726;--panel:#162238;--line:#26344f;--fg:#e6ebf4;--muted:#a3aec2;--navy:#c9d6f0;--orange:#ff8a3d;--orange-soft:#2a1f17;--ok:#5fd394;--warn:#ffb067;--code:#1b2942;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1726;--panel:#162238;--line:#26344f;--fg:#e6ebf4;--muted:#a3aec2;--navy:#c9d6f0;--orange:#ff8a3d;--orange-soft:#2a1f17;--ok:#5fd394;--warn:#ffb067;--code:#1b2942;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+main{max-width:760px;margin:0 auto}
+header.top{padding-block:40px 24px;border-bottom:3px solid var(--orange);margin-bottom:28px}
+.eyebrow{font:700 .78rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--orange);margin:0 0 10px}
+h1{font:700 clamp(2rem,6vw,2.7rem)/1.08 var(--display);color:var(--navy);margin:0 0 12px;text-wrap:balance}
+h2{font:700 1.6rem/1.2 var(--display);color:var(--navy);margin:44px 0 12px;text-wrap:balance}
+h3{font:700 1.1rem/1.3 var(--body);color:var(--fg);margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:1.1rem;color:var(--muted)}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:4px 0}
+b,strong{color:var(--fg)}
+code{font:600 .9em var(--mono);background:var(--code);padding:2px 6px;border-radius:5px;word-break:break-word}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+.box.key{border-color:var(--orange);background:var(--orange-soft)}
+.box h3:first-child{margin-top:0}
+.copy{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+.copy code{background:none;padding:0;font-size:1rem;flex:1;min-width:0}
+.copy button{font:700 .85rem var(--body);border:0;border-radius:8px;padding:8px 14px;background:var(--orange);color:#fff;cursor:pointer}
+.copy button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;margin:0}
+.steps li::before{content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font:700 1rem var(--display)}
+.steps li>div{min-width:0}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--navy);background:var(--panel)}
+.flow{display:grid;gap:8px;margin:14px 0}
+.flow div{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;padding:10px 14px}
+.do{color:var(--ok);font-weight:700}.dont{color:var(--warn);font-weight:700}
+.cities{columns:3 150px;font-size:.92rem;color:var(--muted);margin:10px 0}
+.check li{list-style:none;margin-left:-22px;padding-left:28px;position:relative}
+.check li::before{content:"";position:absolute;left:2px;top:.35em;width:16px;height:16px;border:2px solid var(--orange);border-radius:4px}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style>
+
+<main>
+<header class="top">
+  <p class="eyebrow">For the Google Ads team</p>
+  <h1>Titan Chimney &amp; Fireplace: Landing Page Guide</h1>
+  <p class="lead">Two ready-to-upload landing pages, how the city-by-city headline works, and what to set in Google Ads. About 10 minutes to read, about 30 minutes to set up.</p>
+</header>
+
+<h2>What you're getting</h2>
+<p>The zip <code>titan-landing-pages-live.zip</code> has two folders. Each folder is one complete page: an <code>index.html</code> file and an <code>img</code> folder.</p>
+<div class="tbl"><table>
+<tr><th>Folder</th><th>Page</th><th>Send these ad groups here</th></tr>
+<tr><td><code>chimney-fireplace/</code></td><td><b>Main page.</b> Chimney sweeping, inspections, repairs, wood fireplaces (gas mentioned lightly).<br>Headline: "Chimney Inspection, Sweep &amp; Repair in <i>[City]</i>"</td><td>chimney sweep, chimney cleaning, chimney inspection, chimney repair, chimney crown / flashing / cap, wood fireplace, fireplace service near me, chimney service near me</td></tr>
+<tr><td><code>gas-fireplace/</code></td><td><b>Gas fireplace page.</b><br>Headline: "Gas Fireplace Won't Light?" with "Gas Fireplace Repair in <i>[City]</i>" above it</td><td>gas fireplace repair, gas fireplace service, pilot light, gas fireplace won't turn on, gas insert, wood-to-gas conversion</td></tr>
+</table></div>
+<p>Unsure where a keyword belongs? If it says "gas", use the gas page. Everything else goes to the main page.</p>
+
+<h2>Put it live in 5 steps</h2>
+<ol class="steps">
+<li><div><b>Pick two addresses</b> on the website, for example<br><code>https://YOURDOMAIN.com/chimney-fireplace/</code> and <code>https://YOURDOMAIN.com/gas-fireplace/</code></div></li>
+<li><div><b>Upload each folder as it is.</b> Keep <code>index.html</code> and <code>img/</code> together and don't rename anything.</div></li>
+<li><div><b>Paste the Google tag</b> into each <code>index.html</code>, right after the line that says <code>&lt;!-- GOOGLE TAG: paste ... here --&gt;</code> near the top.</div></li>
+<li><div><b>Add the Final URL suffix</b> (see the city section below). This step makes the city show up.</div></li>
+<li><div><b>Test on a phone:</b> photos load, the video plays, the Call buttons dial (425) 493-4140, and <code>?city=Kent</code> shows Kent. Then check speed at <a href="https://pagespeed.web.dev">pagespeed.web.dev</a> (Mobile). Turn on gzip/Brotli on the hosting if it isn't on already.</div></li>
+</ol>
+
+<h2>The city-by-city page (how it works)</h2>
+<p>Both pages show the city the person is searching in or from. Someone in Kent sees "Chimney Inspection, Sweep &amp; Repair in Kent". Someone in Everett sees "... in Everett". It's one page per service, not 60 pages. The page reads the city from the ad click and swaps in the name.</p>
+
+<div class="box key">
+<h3>The one setting you must add</h3>
+<p>In Google Ads, at the <b>account</b> level (or on each campaign): <b>Settings › Campaign URL options › Final URL suffix</b>, paste exactly:</p>
+<div class="copy"><code id="sfx">loc={loc_physical_ms}&amp;iloc={loc_interest_ms}</code><button type="button" data-copy="sfx">Copy</button></div>
+<p style="margin:0">Without it every visitor sees the general "Seattle Area" version. The page still works, it just isn't local.</p>
+</div>
+
+<h3>What happens on a click</h3>
+<div class="flow">
+<div>1. Someone searches "chimney repair kent" and clicks your ad.</div>
+<div>2. Google adds two location IDs to the page address: where the person <i>is</i> (<code>loc</code>) and the place they <i>searched for</i> (<code>iloc</code>).</div>
+<div>3. The page looks up the ID in its list of our 60 cities. <b>The searched-for city wins</b>: someone in Seattle searching "chimney sweep Bellevue" sees Bellevue. If there's no searched-for city, it uses where they are.</div>
+<div>4. The page swaps in the city name. Nothing reloads and there's no delay.</div>
+</div>
+
+<h3>What changes per city</h3>
+<div class="tbl"><table>
+<tr><th>Spot on the page</th><th>Click from Kent</th><th>No city known</th></tr>
+<tr><td>Main page headline</td><td>Chimney Inspection, Sweep &amp; Repair in Kent</td><td>... in the Seattle Area</td></tr>
+<tr><td>Gas page top line</td><td>Gas Fireplace Repair in Kent</td><td>Seattle-Area Gas Fireplace Repair</td></tr>
+<tr><td>Trust strip "Local team"</td><td>Kent &amp; nearby</td><td>Our own technicians</td></tr>
+<tr><td>Footer service area</td><td>Kent and nearby Des Moines, Auburn, SeaTac, and Federal Way</td><td>Snohomish, King, and Pierce counties</td></tr>
+<tr><td>Browser tab title</td><td>... in Kent | Titan Chimney &amp; Fireplace</td><td>Titan Chimney &amp; Fireplace | ...</td></tr>
+</table></div>
+<p>Only the city name changes. There are no claims of an office in any city, and everything else on the page is the same.</p>
+
+<h3>Test it yourself</h3>
+<p>Add <code>?city=</code> and a city name to the page address:</p>
+<div class="copy"><code id="t1">https://YOURDOMAIN.com/chimney-fireplace/?city=Bellevue</code><button type="button" data-copy="t1">Copy</button></div>
+<p>To test the real Google IDs, use for example <code>?loc=1027623</code> (Kent) or <code>?loc=1027583</code> (Everett).</p>
+
+<h3>The 60 cities the page knows</h3>
+<p>Use these for <b>Location targeting</b> with "Presence: people in or regularly in your targeted locations". A click from outside this list shows the "Seattle Area" version.</p>
+<div class="cities">Algona<br>Arlington<br>Auburn<br>Bellevue<br>Black Diamond<br>Bonney Lake<br>Bothell<br>Brier<br>Burien<br>Covington<br>Des Moines<br>Duvall<br>Edgewood<br>Edmonds<br>Everett<br>Federal Way<br>Fife<br>Fircrest<br>Frederickson<br>Gig Harbor<br>Graham<br>Granite Falls<br>Issaquah<br>Kenmore<br>Kent<br>Kirkland<br>Lake Forest Park<br>Lake Stevens<br>Lakewood<br>Lynnwood<br>Maple Valley<br>Marysville<br>Mercer Island<br>Mill Creek<br>Milton<br>Monroe<br>Mountlake Terrace<br>Mukilteo<br>Newcastle<br>Normandy Park<br>Orting<br>Pacific<br>Parkland<br>Puyallup<br>Redmond<br>Renton<br>Sammamish<br>SeaTac<br>Seattle<br>Shoreline<br>Smokey Point<br>Snohomish<br>South Hill<br>Spanaway<br>Steilacoom<br>Sumner<br>Tacoma<br>Tukwila<br>University Place<br>Woodinville</div>
+
+<h2>Tracking calls and bookings</h2>
+<div class="box">
+<h3>Calls from the website</h3>
+<p>Every phone number on both pages is the same link, <code>tel:+14254934140</code>, and shows <b>(425) 493-4140</b>. Google's forwarding-number snippet can swap all of them for ad visitors. Count calls of <b>60 seconds or more</b>.</p>
+<h3>Calls from ads</h3>
+<p>Add call assets with (425) 493-4140, counted from 60 seconds.</p>
+<h3>Online booking requests</h3>
+<p>The "Book Online" form shows <b>"Request received"</b> after it's sent. The page address doesn't change, so to count bookings, track clicks on the <b>"Request Appointment"</b> button (Google Tag Manager click trigger), or send the owner a conversion label and we'll build it into the page.</p>
+</div>
+
+<h2>Online booking: one thing to do after launch</h2>
+<p>Booking requests are emailed to the owner through FormSubmit. The <b>very first request</b> sends an activation email to the owner's inbox. The owner clicks <b>"Activate Form"</b>, then send one more test request. Until then, nothing is delivered. A booking is a request only: the office calls the customer to confirm the time.</p>
+
+<h2>Keep the ads matching the page</h2>
+<p>Google rewards ads that use the same words as the page (better landing page experience, lower cost per click). Customers also trust it more.</p>
+<div class="tbl"><table>
+<tr><th>Use these words</th><th>Main page</th><th>Gas page</th></tr>
+<tr><td>Headline ideas</td><td>Chimney Inspection, Sweep &amp; Repair · Chimney Repair in Your City · Done Right by a Local Crew · Free Visual Inspection · Written Price First · 4.9★ From 849 Reviews · Not a Call Center</td><td>Gas Fireplace Won't Light? · Gas Fireplace Repair · Pilot Light Repair · Free Visual Inspection · Written Price First · 4.9★ From 849 Reviews</td></tr>
+<tr><td>Callouts</td><td colspan="2">Free visual inspection · Written price first · 4.9★ from 849 reviews · Licensed, bonded &amp; insured · No-Mess Guarantee · Local crew</td></tr>
+</table></div>
+
+<h3>Rules from the owner (please don't break these)</h3>
+<ul>
+<li><span class="do">Do</span> say <b>"free visual inspection"</b>. <span class="dont">Don't</span> write just "free inspection". Extensive diagnostics and inspections, testing and repairs cost money, with a written price first. Don't make "free" the loudest word.</li>
+<li><span class="dont">No timing promises:</span> no "same-day", "today", "within X days", "24/7".</li>
+<li><span class="dont">No certifications or warranties:</span> Titan has no CSIA/NFI certification and no stated workmanship warranty. It is licensed, bonded and insured (WA L&amp;I TITANAD757LQ).</li>
+<li><span class="dont">No pellet stoves</span> anywhere.</li>
+<li>849 reviews / 4.9★ is company-wide, all services.</li>
+<li>Button wording on the page: "Call now to get scheduled".</li>
+</ul>
+
+<h3>Ad schedule</h3>
+<p>Run ads <b>Sunday to Friday, 7:30 AM to 10:30 PM</b> (Pacific). Closed Saturday. Calls outside those hours go unanswered and waste money. The page has a small winter-hours line at the top: "open till 10:30 PM, Sun–Fri, for urgent calls".</p>
+
+<h2>Go-live checklist</h2>
+<ul class="check">
+<li>Both folders uploaded, both addresses open on a phone</li>
+<li>Google tag pasted into both <code>index.html</code> files</li>
+<li>Final URL suffix added: <code>loc={loc_physical_ms}&amp;iloc={loc_interest_ms}</code></li>
+<li><code>?city=Kent</code> shows Kent on both pages</li>
+<li>Call buttons dial (425) 493-4140; call tracking set (60 s)</li>
+<li>One test booking sent, owner clicked "Activate Form", second test arrived</li>
+<li>Gas ad groups → gas page; everything else → main page</li>
+<li>Ad schedule Sun–Fri 7:30 AM–10:30 PM; location = the 60 cities, "Presence"</li>
+<li>Ad text uses "free visual inspection" and no timing promises</li>
+</ul>
+
+<footer>
+<p><b>Titan Chimney &amp; Fireplace</b> · (425) 493-4140 · Sun–Fri 7:30 AM – 10:30 PM, closed Saturday · WA L&amp;I TITANAD757LQ</p>
+<p>Any change to the page wording goes through the owner first. Each folder also has a short README.txt with the same essentials.</p>
+</footer>
+</main>
+
+<script>
+document.querySelectorAll('[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-copy')),t=el.textContent;
+    function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)},sel);}else sel();
+  });
+});
+</script>
