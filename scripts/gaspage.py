@@ -90,5 +90,7 @@ import ux2
 h = ux2.apply(h)
 h = ux2.reorder(h)
 h = ux2.cards(h)
+# gas hero on phones: call buttons fully on the first screen (owner goal), also with the winter line on top
+_e = h.rindex('</style>'); h = h[:_e] + '@media (max-width:640px){html[data-font] .hero .h1a{font-size:clamp(2rem,9.2vw,2.4rem);line-height:1.02}html[data-font] .hero .h1b{font-size:clamp(1rem,5vw,1.35rem);white-space:normal}html .hero .wrap{padding-top:calc(55.86vw - 56px)}html .hero-copy{gap:8px}}@media (max-width:640px) and (max-height:600px){html .hero .wrap{padding-top:calc(55.86vw - 96px)}html[data-font] .hero .h1a{font-size:1.75rem}}' + h[_e:]
 open(out, 'w', encoding='utf-8').write(h)
 print('gas page: %d bytes' % len(h))

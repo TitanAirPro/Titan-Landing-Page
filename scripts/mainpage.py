@@ -273,9 +273,9 @@ h, _k = re.subn(r'<span class="h1a">[^<]*</span> <span class="h1b">[^<]*</span>'
                 '<span class="h1b">Done Right by a Local Crew. No Surprise Bill.</span>', h, count=1); assert _k == 1
 _a = 'var e=document.querySelector(".hero .kicker");if(e)e.textContent=x;'
 assert h.count(_a) == 1
-h = h.replace(_a, _a + 'var g=document.querySelector(".hero .h1city");if(g)g.textContent="in "+c;')
+h = h.replace(_a, _a + 'var g=document.querySelector(".hero .h1city");if(g){g.textContent="in "+c;if(c.length>12)document.querySelector(".hero").classList.add("longcity");}')
 h = h.replace('var x="Chimney Service in "+c', 'var x="Chimney Inspection, Sweep & Repair in "+c')
-_e = h.rindex('</style>'); h = h[:_e] + '.hero .h1city{white-space:nowrap}@media (max-width:640px){html[data-font] .hero .h1a{font-size:clamp(1.75rem,8.2vw,2.3rem);line-height:1.04}}' + h[_e:]
+_e = h.rindex('</style>'); h = h[:_e] + '.hero .h1city{white-space:nowrap}@media (max-width:640px){html[data-font] .hero .h1a{font-size:clamp(1.6rem,7.5vw,2.15rem);line-height:1.04}html[data-font] .hero.longcity .h1a{font-size:clamp(1.4rem,6.5vw,1.85rem)}}' + h[_e:]
 import conv
 h = conv.apply(h, ['Firebox', 'Damper', 'Flue opening', 'Chimney crown', 'Chimney cap', 'Flashing', 'Brick &amp; mortar', 'Chase cover', 'Water &amp; soot signs'], 'Using your fireplace this season? Have it checked before the first fire.')
 assert 'Gas Fireplace Service &amp; Repair' not in h

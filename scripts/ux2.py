@@ -119,6 +119,27 @@ html .plan-steps p{font-size:.88rem;line-height:1.35}
 html .plan-steps p b{color:var(--navy)}
 }
 """ + h[_e:]
+    # owner, Dec 1: FAQ. No "Do you come to my area?" (the page already shows the visitor's own city).
+    h, k = re.subn(r'<details><summary>Do you come to my area\?</summary>.*?</details>\s*', '', h, count=1, flags=re.S); assert k == 1
+    if 'Why does smoke come back into the room?' in h:   # chimney page
+        o = "<strong>We'll find the cause when we come out.</strong>"
+        i = h.index('Why does smoke come back into the room?'); j = h.index(o, i)
+        h = h[:j] + "<strong>We'll do our best to find the exact cause when we come to your house.</strong>" + h[j + len(o):]
+        o = '<details><summary>How often should a chimney be cleaned?</summary>'
+        assert h.count(o) == 1
+        h = h.replace(o, '<details><summary>Do you repair chimneys and fireplaces?</summary><p><strong>Absolutely.</strong> Fixing, repairing, rebuilding, touching up, '
+                      'maintaining, and preventing problems: we do everything chimney, from the bottom up. We have our own scaffolding, we\'re licensed, bonded, and insured, '
+                      'and our crew is trained and experienced. Whatever you need, you get a fair price and clean, professional work.</p></details>\n' + o)
+    # small winter-hours line at the very top (owner: explains why we answer so late)
+    o = '<header class="top">'
+    assert h.count(o) == 1
+    h = h.replace(o, '<div class="winter-bar"><span aria-hidden="true">❄</span> <b class="wb-l">Winter hours: we answer until 10:30 PM, Sunday to Friday, for urgent fireplace and chimney calls.</b><b class="wb-s">Winter hours: open till 10:30 PM, Sun–Fri, for urgent calls</b></div>\n' + o)
+    _e = h.rindex('</style>')
+    h = h[:_e] + ".winter-bar{background:var(--navy-deep);color:#e6ebf4;text-align:center;font:600 .8rem/1.35 var(--body);padding:7px 14px}.winter-bar span{color:#9fd3ff;margin-right:4px}\n.winter-bar b{font-weight:600}.wb-s{display:none}@media (max-width:340px){.winter-bar{font-size:.62rem}html .hero-cta .btn-big .l1{font-size:1.2rem}html .hero .btn-book{padding-left:8px;padding-right:8px}html .hero>.wrap,html .hero-copy{min-width:0;max-width:100%}}@media (max-width:640px){.winter-bar{font-size:.72rem;padding:5px 8px;white-space:nowrap;overflow:hidden}.wb-l{display:none}.wb-s{display:inline}}\n" + h[_e:]
+    # owner, Dec 1: no "60 cities" talk; the footer names the visitor's city and its neighbors
+    o = '<p data-city="{c} and nearby {n}, plus the rest of our 60 cities in Snohomish, King, and Pierce counties">60 cities in Snohomish, King, and Pierce counties'
+    assert h.count(o) == 1
+    h = h.replace(o, '<p data-city="{c} and nearby {n}">Snohomish, King, and Pierce counties')
     if hero_img:
         assert h.count('img/tech-fireplace.jpg') == 4
         h = h.replace('<link rel="preload" as="image" href="img/tech-fireplace.jpg"', '<link rel="preload" as="image" href="%s"' % hero_img)

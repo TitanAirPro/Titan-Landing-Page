@@ -30,7 +30,7 @@ def cut(pattern, text, flags=re.S, count=1, need=True):
 
 MAIN = len(sys.argv) > 3 and sys.argv[3] == 'main'   # the chimney & fireplace page (already has no preview bar or keyword swap)
 # 1. preview bar + its CSS
-if not MAIN: s = cut(r'<div class="pv">.*?</label></div>\s*(?=<header class="top">)', s)
+if not MAIN: s = cut(r'<div class="pv">.*?</label></div>\s*(?=<div class="winter-bar">|<header class="top">)', s)
 s = cut(r'\.pv\{[^}]*\}', s)
 s = cut(r'\.pv select\{[^}]*\}', s)
 assert 'class="pv"' not in s and '__titanApply(' not in s.replace('window.__titanApply', '')
@@ -148,11 +148,11 @@ im.resize((800, round(im.height * 800 / im.width)), Image.LANCZOS).save(os.path.
 readme = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'prod_README.txt'), encoding='utf-8').read()
 if MAIN:
     for a, b in (('TITAN GAS FIREPLACE - LANDING PAGE (live version)', 'TITAN CHIMNEY & FIREPLACE - MAIN LANDING PAGE (live version)'),
-                 ('The finished gas fireplace landing page for Titan Chimney & Fireplace.', 'The finished main landing page (chimneys + wood and gas fireplaces) for Titan Chimney & Fireplace.'),
+                 ('The finished gas fireplace landing page for Titan Chimney & Fireplace.', 'The finished main landing page (chimneys, wood and gas fireplaces) for Titan Chimney & Fireplace.'),
                  ('https://YOURDOMAIN.com/gas-fireplace/', 'https://YOURDOMAIN.com/chimney-fireplace/'),
                  ('(in this example: gas-fireplace)', '(in this example: chimney-fireplace)'),
-                 ('Gas Fireplace Repair in Kent', 'Chimney & Fireplace Service in Kent'),
-                 ('"Seattle-Area Gas Fireplace\n  Repair"', '"Seattle-Area Chimney &\n  Fireplace Service"')):
+                 ('"Gas Fireplace Repair in Kent" at the top', '"Chimney Inspection, Sweep & Repair in Kent"\nas the headline'),
+                 ('sees "Seattle-Area Gas Fireplace Repair".', 'sees "Chimney Inspection, Sweep & Repair in the Seattle Area".')):
         assert a in readme, a
         readme = readme.replace(a, b)
     i = readme.index('TWO PAGES')
