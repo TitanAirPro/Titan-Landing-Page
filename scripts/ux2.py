@@ -15,9 +15,13 @@ def apply(h, hero_img=None):
     # review line in the phone call bar
     o = '<div class="mbar">\n'
     assert h.count(o) == 1
-    h = h.replace(o, o + '<p class="mbar-rate" aria-label="Rated 4.9 out of 5 from 849 reviews"><span aria-hidden="true">★★★★★</span> <b>4.9</b> · 849 reviews</p>\n')
+    h = h.replace(o, o + '<p class="mbar-rate"><span class="mr-a" aria-label="Rated 4.9 out of 5 from 849 reviews"><span class="mr-st" aria-hidden="true">★★★★★</span> <b>4.9</b> · 849 reviews</span>'
+                  '<span class="mr-b"><span class="mr-sn" aria-hidden="true">❄</span> Winter hours: open till <b>10:30 PM</b>, Sun–Fri</span></p>\n')
+    # owner, Dec 1: the winter-hours line also rotates in the sticky call bar on phones (seen while scrolling)
+    _b = h.rindex('</body>')
+    h = h[:_b] + '<script>(function(){var r=document.querySelector(".mbar-rate");if(!r||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;setInterval(function(){r.classList.toggle("alt")},4000);})();</script>\n' + h[_b:]
     _e = h.rindex('</style>')
-    h = h[:_e] + '.mbar-rate{margin:-2px 0 6px;text-align:center;font:600 .8rem/1 var(--body);color:var(--muted)}.mbar-rate span{color:#f5a623;letter-spacing:.06em}.mbar-rate b{color:var(--navy)}\n' + h[_e:]
+    h = h[:_e] + '.mbar-rate{position:relative;height:1em;margin:-2px 0 6px;text-align:center;font:600 .8rem/1 var(--body);color:var(--muted);overflow:hidden}.mbar-rate>span{position:absolute;left:0;right:0;top:0;white-space:nowrap;transition:opacity .5s ease,transform .5s ease}.mbar-rate .mr-b{opacity:0;transform:translateY(6px)}.mbar-rate.alt .mr-a{opacity:0;transform:translateY(-6px)}.mbar-rate.alt .mr-b{opacity:1;transform:none}.mr-st{color:#f5a623;letter-spacing:.06em}.mr-sn{color:#3b8fd9}.mbar-rate b{color:var(--navy)}\n' + h[_e:]
     # owner, Dec 1: two 'We never...' lines not needed
     for t in ("We never push you to decide.", "We never leave a mess. That's our No-Mess Guarantee."):
         h, k = re.subn(r'<li><span class="x">✕</span><div><strong>%s</strong>.*?</li>\n?' % re.escape(t), '', h, count=1, flags=re.S); assert k == 1, t

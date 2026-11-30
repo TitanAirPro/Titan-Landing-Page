@@ -63,7 +63,7 @@
 .wwc-badge span{display:inline-block;margin-right:6px;padding:4px 10px;border-radius:999px;background:var(--navy);color:#fff;font:700 .78rem/1.3 var(--body);letter-spacing:.02em}
 @media (max-width:860px){.wwc-list{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.wwc{padding:22px 18px}.wwc h3{font-size:1.2rem}.wwc-list{gap:9px 12px}.wwc-list li{font-size:.88rem}}
-.mbar-rate{margin:-2px 0 6px;text-align:center;font:600 .8rem/1 var(--body);color:var(--muted)}.mbar-rate span{color:#f5a623;letter-spacing:.06em}.mbar-rate b{color:var(--navy)}
+.mbar-rate{position:relative;height:1em;margin:-2px 0 6px;text-align:center;font:600 .8rem/1 var(--body);color:var(--muted);overflow:hidden}.mbar-rate>span{position:absolute;left:0;right:0;top:0;white-space:nowrap;transition:opacity .5s ease,transform .5s ease}.mbar-rate .mr-b{opacity:0;transform:translateY(6px)}.mbar-rate.alt .mr-a{opacity:0;transform:translateY(-6px)}.mbar-rate.alt .mr-b{opacity:1;transform:none}.mr-st{color:#f5a623;letter-spacing:.06em}.mr-sn{color:#3b8fd9}.mbar-rate b{color:var(--navy)}
 @media (max-width:640px){
 html .revsec{padding-top:34px!important;padding-bottom:34px}
 html .revsec .sec-head{margin-bottom:6px;gap:4px}
@@ -467,7 +467,7 @@ html .plan-steps p b{color:var(--navy)}
 </div>
 </footer>
 <div class="mbar">
-<p class="mbar-rate" aria-label="Rated 4.9 out of 5 from 849 reviews"><span aria-hidden="true">★★★★★</span> <b>4.9</b> · 849 reviews</p>
+<p class="mbar-rate"><span class="mr-a" aria-label="Rated 4.9 out of 5 from 849 reviews"><span class="mr-st" aria-hidden="true">★★★★★</span> <b>4.9</b> · 849 reviews</span><span class="mr-b"><span class="mr-sn" aria-hidden="true">❄</span> Winter hours: open till <b>10:30 PM</b>, Sun–Fri</span></p>
 <a class="btn btn-call btn-big" href="tel:+14254934140"><span class="l1"><svg class="ico"><use href="#i-phone"/></svg>Call Now to Get Scheduled</span><span class="l2">(425) 493-4140<span class="live" data-live="short" hidden></span></span></a>
 </div>
 <script>(function(){
@@ -693,6 +693,7 @@ document.addEventListener('contextmenu',function(e){if(onPhoto(e))e.preventDefau
 document.addEventListener('dragstart',function(e){if(onPhoto(e))e.preventDefault();});
 [].forEach.call(document.querySelectorAll('img'),function(i){i.setAttribute('draggable','false');});
 })();</script>
+<script>(function(){var r=document.querySelector(".mbar-rate");if(!r||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;setInterval(function(){r.classList.toggle("alt")},4000);})();</script>
 <script>(function(){
 if(!matchMedia('(max-width:640px)').matches)return;var r=document.querySelector('.rsl');if(!r)return;
 [].forEach.call(r.querySelectorAll('.rcard'),function(c){var q=c.querySelector('blockquote');
