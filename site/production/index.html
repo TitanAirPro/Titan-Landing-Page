@@ -95,6 +95,17 @@ html .revsec .rcard.open blockquote{display:block;-webkit-line-clamp:unset}
 .vbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25);opacity:0;transition:opacity .3s;pointer-events:none}
 .vbar i{display:block;height:100%;width:0;background:var(--orange)}
 .vframe.live .vbar{opacity:1}
+@media (max-width:640px){
+html #work{padding-bottom:18px}
+html #call{padding-top:34px}
+html #call .sec-head{margin-bottom:16px}
+html .plan{gap:20px}
+html .plan-steps{gap:8px}
+html .plan-steps li{padding:11px 14px;grid-template-columns:32px 1fr;gap:12px;align-items:center}
+html .plan-steps li::before{width:32px;height:32px;font-size:1rem}
+html .plan-steps h3{font-size:1.05rem;margin-bottom:1px}
+html .plan-steps p{font-size:.88rem;line-height:1.35}
+}
 </style>
 </head>
 <body>
@@ -198,19 +209,14 @@ html .revsec .rcard.open blockquote{display:block;-webkit-line-clamp:unset}
 <div class="wrap">
 <div class="sec-head">
 <h2>Here's Exactly What Happens When You Call.</h2>
-<p>Three simple steps. The visual inspection is free. If it needs testing or repair, you get the price in writing first.</p>
 </div>
 <div class="plan">
-<ol class="plan-steps">
-<li><div><h3>You call, a real person answers</h3><p>Tell us what your fireplace is doing. We answer your questions right there on the phone.</p></div></li>
-<li><div><h3>We book your visit</h3><p>Pick a time that works for you. It's booked before you hang up.</p></div></li>
-<li><div><h3>We show you what we find</h3><p>Our technician checks it, walks you through it, and hands you a written price. If it's fine, we tell you it's fine.</p></div></li>
-</ol>
+<ol class="plan-steps"><li><div><h3>You call</h3><p>A real person answers.</p></div></li><li><div><h3>We book your visit</h3><p>Before you hang up.</p></div></li><li><div><h3>We show you what we find</h3><p>Then a written price. If it&rsquo;s fine, we say so.</p></div></li></ol>
 <div class="plan-call">
 <h3>Book Your Visit</h3>
 <a class="btn btn-call btn-big" href="tel:+14254934140"><span class="l1"><svg class="ico"><use href="#i-phone"/></svg>(425) 493-4140</span><span class="l2">Call now to get scheduled</span></a>
 <p class="hours"><span class="live" data-live="short" hidden></span>Sun–Fri, 7:30 AM – 10:30 PM</p>
-<div class="tip"><svg class="ico"><use href="#i-users"/></svg><span><b>Make the visit count:</b> if someone else in the home helps decide, have them there or on the phone. You'll get every answer in one visit.</span></div>
+<div class="tip"><svg class="ico"><use href="#i-users"/></svg><span><b>Tip:</b> if someone else helps decide, have them there. You&rsquo;ll get every answer in one visit.</span></div>
 <a class="cb-link bk-link" href="#book">Prefer to book online? Pick a time</a>
 </div>
 </div>

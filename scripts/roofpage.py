@@ -78,7 +78,7 @@ rep('<span class="hdr-proof"><span class="stars" aria-hidden="true">★★★★
 # ---------- hero ----------
 cut(r'<p class="rate"[^>]*>.*?</p>\s*')
 cut(r'<figure class="hero-proof">.*?</figure>\s*')
-cut(r'<p class="mbar-rate".*?</p>\s*')
+if 'mbar-rate' in h: cut(r'<p class="mbar-rate".*?</p>\s*')
 h = re.sub(r',url\("img/(?:tech-fireplace|c11)\.jpg"\) center/100% 100% no-repeat', '', h)
 assert 'tech-fireplace' not in h and 'img/c11.jpg")' not in h
 # no hero photo yet: close the gap it left on phones, mark the spot on desktop
