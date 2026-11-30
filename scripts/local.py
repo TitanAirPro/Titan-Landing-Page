@@ -284,6 +284,11 @@ rep('</body>', booking.JS + '</body>')
 # ---------- reviews: one slideshow right after the problem cards (owner, Nov 30) ----------
 _cards = _re2.findall(r'<div class="rcard">.*?</small></div></div></div>', h, flags=_re2.S)
 assert len(_cards) == 4, len(_cards)
+# owner's newer reviews (Dec 1). Names not given yet: shown as "Titan customer" with the job (no invented names).
+_NEW = [('rv5', "I had my old fireplace flue to clean and shut off. They did a great job cleaning out the mossy flue line and tree droppings. Zachary also did a great job sealing off the chimney flue from the top and sealing the bottom (the opening in our wall). Really great guys to deal with! Give them a call! They are simply the best.", 'Flue cleaning &amp; sealing'),
+        ('rv6', "Zachary did a gas fireplace repair successfully. Was super nice to work with, know his thing. I already booked an appointment for him with in my mom&rsquo;s house, he&rsquo;s great. Thanks guys!", 'Gas fireplace repair'),
+        ('rv7', "Absolutely incredible experience from start to finish. The team inspected, provided inspection report. Did a great job! Was super nice to work with. I trust them and definitely recommend to anybody that needs a service for their chimney.", 'Chimney inspection')]
+_cards += ['<div class="rcard"><span class="stars">★★★★★</span><blockquote>%s</blockquote><div class="who"><img class="av-img" src="img/%s.png" alt="Titan customer" width="44" height="44" loading="lazy"><div><b>Titan customer</b><small>%s</small></div></div></div>' % (t, i, j) for i, t, j in _NEW]
 for _p in (r'<div class="spot"><div class="rcard">.*?</small></div></div></div></div>\s*',
            r'<div class="spot spot-dark"><div class="rcard">.*?</small></div></div></div></div>\s*',
            r'<div class="revs revs-tight">.*?</small></div></div></div></div>\s*'):
@@ -292,7 +297,7 @@ assert '<div class="rcard">' not in h
 _rev = ('<section class="sec revsec" id="reviews">\n<div class="wrap">\n<div class="sec-head">\n<h2>What Our Customers Say</h2>\n'
         '<p class="rv-score"><b>4.9</b><span class="rv-stars" aria-hidden="true">★★★★★</span><span>from 849 reviews</span></p>\n</div>\n<div class="rsl" aria-roledescription="carousel" aria-label="Customer reviews">\n'
         '<button type="button" class="rsl-arr rsl-prev" aria-label="Previous review">&#8249;</button>\n<div class="rsl-track">'
-        + ''.join('<div class="rsl-slide%s" role="group" aria-label="Review %d of 4">%s</div>' % (' is-on' if n == 0 else '', n + 1, c) for n, c in enumerate(_cards))
+        + ''.join('<div class="rsl-slide%s" role="group" aria-label="Review %d of %d">%s</div>' % (' is-on' if n == 0 else '', n + 1, len(_cards), c) for n, c in enumerate(_cards))
         + '</div>\n<button type="button" class="rsl-arr rsl-next" aria-label="Next review">&#8250;</button>\n<div class="rsl-dots"></div>\n</div>\n</div>\n</section>\n')
 rep('<section class="sec cream" id="call">', _rev + '<section class="sec cream" id="call">')
 rep('\n/* footer */', """
