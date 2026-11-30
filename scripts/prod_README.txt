@@ -52,8 +52,9 @@ RULES FOR THIS PAGE (from the owner - don't change these)
 - No timing promises in ads or on the page (no "same-day", "today",
   "within X days").
 - Offer: only the basic VISUAL inspection is free. Always write
-  "free visual inspection", never just "free inspection". Diagnostics,
-  testing and repairs cost money, with a written price first.
+  "free visual inspection", never just "free inspection". Extensive
+  diagnostics and inspections, testing and repairs cost money, with a
+  written price first.
 - No CSIA/NFI certification and no workmanship warranty: never claim them.
 - Phone (425) 493-4140. Hours Sun-Fri 7:30 AM - 10:30 PM, closed Saturday.
 - 849 reviews / 4.9 stars are company-wide, all services.

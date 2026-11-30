@@ -140,6 +140,10 @@ html .plan-steps p b{color:var(--navy)}
     o = '<p data-city="{c} and nearby {n}, plus the rest of our 60 cities in Snohomish, King, and Pierce counties">60 cities in Snohomish, King, and Pierce counties'
     assert h.count(o) == 1
     h = h.replace(o, '<p data-city="{c} and nearby {n}">Snohomish, King, and Pierce counties')
+    # owner, Dec 1: "extensive" - only the basic visual look is free
+    o = 'Diagnostics, testing, and repairs cost money, and you get the price in writing first.'
+    assert h.count(o) == 1
+    h = h.replace(o, 'Extensive diagnostics and inspections, testing, and repairs cost money, and you get the price in writing first.')
     if hero_img:
         assert h.count('img/tech-fireplace.jpg') == 4
         h = h.replace('<link rel="preload" as="image" href="img/tech-fireplace.jpg"', '<link rel="preload" as="image" href="%s"' % hero_img)
